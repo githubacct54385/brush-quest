@@ -16,7 +16,15 @@ import {
 
 const TICK_MS = 100;
 
-export function BrushScreen({ onExit, totalSeconds = DEFAULT_TOTAL_SECONDS }: { onExit: () => void; totalSeconds?: number }) {
+export function BrushScreen({
+  onExit,
+  onComplete,
+  totalSeconds = DEFAULT_TOTAL_SECONDS,
+}: {
+  onExit: () => void;
+  onComplete: () => void;
+  totalSeconds?: number;
+}) {
   const [session, setSession] = useState<Session>(() => startSession(createSession(totalSeconds)));
   const last = useRef(performance.now());
 
@@ -35,17 +43,11 @@ export function BrushScreen({ onExit, totalSeconds = DEFAULT_TOTAL_SECONDS }: { 
 
   const quarter = currentQuarter(session);
 
-  if (session.status === 'done') {
-    return (
-      <section class="phone brush">
-        <h1>All done!</h1>
-        <p>Great brushing. Your teeth are sparkling.</p>
-        <button class="big" onClick={onExit}>
-          Finish
-        </button>
-      </section>
-    );
-  }
+  const done = session.status === 'done';
+  useEffect(() => {
+    if (done) onComplete();
+  }, [done]);
+  if (done) return null;
 
   return (
     <section class="phone brush">

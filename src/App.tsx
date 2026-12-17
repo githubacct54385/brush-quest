@@ -1,13 +1,86 @@
-import { useState } from 'preact/hooks';
+import { useMemo, useState } from 'preact/hooks';
 import { APP_NAME } from './appInfo';
+import { computeProgress, type RewardEvent } from './core/rewards';
+import {
+  ImportError,
+  addBrush,
+  exportData,
+  importData,
+  loadData,
+  localDateKey,
+  nextFreeSlot,
+  saveData,
+} from './core/store';
 import { BrushScreen } from './screens/BrushScreen';
+import { HomeSummary } from './screens/HomeSummary';
+import { ResultScreen } from './screens/ResultScreen';
 import { SESSION_LENGTH_OPTIONS, formatLength, loadSessionSeconds, saveSessionSeconds } from './settings';
 
-export function App() {
-  const [screen, setScreen] = useState<'home' | 'brush'>('home');
-  const [seconds, setSeconds] = useState(loadSessionSeconds);
+type Screen = 'home' | 'brush' | 'result';
 
-  if (screen === 'brush') return <BrushScreen totalSeconds={seconds} onExit={() => setScreen('home')} />;
+interface Result {
+  events: RewardEvent[];
+  saved: boolean;
+  alreadyDone: boolean;
+}
+
+function download(filename: string, text: string) {
+  const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+export function App() {
+  const [screen, setScreen] = useState<Screen>('home');
+  const [seconds, setSeconds] = useState(loadSessionSeconds);
+  const [data, setData] = useState(loadData);
+  const [result, setResult] = useState<Result | null>(null);
+  const [message, setMessage] = useState('');
+
+  const today = localDateKey(new Date());
+  const progress = useMemo(() => computeProgress(data.log, today), [data, today]);
+
+  const completeBrush = () => {
+    const now = new Date();
+    const entry = nextFreeSlot(data, now);
+    if (!entry) {
+      setResult({ events: [], saved: true, alreadyDone: true });
+      setScreen('result');
+      return;
+    }
+    const before = computeProgress(data.log, entry.date);
+    const next = addBrush(data, entry);
+    const after = computeProgress(next.log, entry.date);
+    const saved = saveData(next);
+    setData(next);
+    setResult({ events: after.events.slice(before.events.length), saved, alreadyDone: false });
+    setScreen('result');
+  };
+
+  const onImport = async (e: Event) => {
+    const input = e.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file) return;
+    try {
+      const imported = importData(await file.text());
+      setData(imported);
+      saveData(imported);
+      setMessage('Backup loaded.');
+    } catch (err) {
+      setMessage(err instanceof ImportError ? err.message : 'Could not read that file.');
+    }
+  };
+
+  if (screen === 'brush') {
+    return <BrushScreen totalSeconds={seconds} onExit={() => setScreen('home')} onComplete={completeBrush} />;
+  }
+  if (screen === 'result' && result) {
+    return <ResultScreen {...result} onDone={() => setScreen('home')} />;
+  }
 
   return (
     <main class="phone">
@@ -16,22 +89,37 @@ export function App() {
       <button class="big" onClick={() => setScreen('brush')}>
         Brush
       </button>
-      <fieldset class="length">
-        <legend>Brush length (grown-ups)</legend>
-        {SESSION_LENGTH_OPTIONS.map((s) => (
-          <button
-            key={s}
-            class={s === seconds ? 'chip chip-on' : 'chip'}
-            aria-pressed={s === seconds}
-            onClick={() => {
-              setSeconds(s);
-              saveSessionSeconds(s);
-            }}
-          >
-            {formatLength(s)}
+      <HomeSummary progress={progress} />
+      <details class="grownups">
+        <summary>Grown-ups</summary>
+        <fieldset class="length">
+          <legend>Brush length</legend>
+          {SESSION_LENGTH_OPTIONS.map((s) => (
+            <button
+              key={s}
+              class={s === seconds ? 'chip chip-on' : 'chip'}
+              aria-pressed={s === seconds}
+              onClick={() => {
+                setSeconds(s);
+                saveSessionSeconds(s);
+              }}
+            >
+              {formatLength(s)}
+            </button>
+          ))}
+        </fieldset>
+        <div class="backup">
+          <p>Backup stays on this device unless you save the file somewhere.</p>
+          <button class="chip" onClick={() => download('brush-quest-backup.json', exportData(data, seconds))}>
+            Save backup
           </button>
-        ))}
-      </fieldset>
+          <label class="chip">
+            Load backup
+            <input type="file" accept="application/json,.json" hidden onChange={onImport} />
+          </label>
+          {message && <p role="status">{message}</p>}
+        </div>
+      </details>
     </main>
   );
 }
