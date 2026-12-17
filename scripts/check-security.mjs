@@ -19,7 +19,7 @@ if (!html.includes(`content="${CSP}"`)) problems.push('index.html is missing the
 if (!/name="referrer" content="no-referrer"/.test(html)) problems.push('index.html is missing the no-referrer policy');
 
 // No inline scripts, inline handlers or inline styles in the HTML.
-for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\b[^>]*>/gi)) {
   if (!/\ssrc="/.test(m[1]) || m[2].trim()) problems.push('index.html has an inline <script>');
 }
 if (/\son[a-z]+\s*=/i.test(html)) problems.push('index.html has an inline event handler');
