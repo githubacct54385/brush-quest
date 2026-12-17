@@ -834,6 +834,8 @@ input[type='date'] {
   width: 100%;
   text-align: left;
   margin: 6px 0;
+}
+
 /* Creature reveal */
 .reveal-stage {
   position: relative;
