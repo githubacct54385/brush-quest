@@ -44,6 +44,8 @@ export class Sound {
   private nextTime = 0;
   private quarter = 0;
   muted = false;
+  /** True while the brush is paused: then we must not restart sound on our own. */
+  private paused = false;
   /** A silent looping <audio> element: on iPhones it moves audio to the media channel, which the silent switch does not mute. */
   private keepAlive: HTMLAudioElement | null = null;
 
@@ -133,8 +135,21 @@ export class Sound {
     }
     const text = voiceText(cue);
     if (text && this.opts.voice && !this.muted && 'speechSynthesis' in window) {
-      speak(text);
+      // iPhones can interrupt the audio while the voice talks, so bring sound back when it ends.
+      speak(text, undefined, () => this.recover());
+      setTimeout(() => this.recover(), 300);
     }
+  }
+
+  /**
+   * If the phone interrupted or suspended the audio (for example while the voice spoke), start it
+   * again: resume the context, restart the silent track, and let the music carry on from now.
+   */
+  recover() {
+    if (this.paused || !this.ctx) return;
+    if (this.ctx.state !== 'running') void this.ctx.resume();
+    if (this.keepAlive?.paused) void this.keepAlive.play().catch(() => undefined);
+    if (this.timer && this.nextTime < this.ctx.currentTime) this.nextTime = this.ctx.currentTime + 0.1;
   }
 
   setQuarter(quarter: number) {
@@ -149,6 +164,7 @@ export class Sound {
 
   private schedule() {
     if (!this.ctx) return;
+    if (this.ctx.state !== 'running') this.recover();
     while (this.nextTime < this.ctx.currentTime + 0.3) {
       const { melody, bass } = musicStep(this.step);
       const len = stepSeconds(this.quarter);
@@ -166,12 +182,14 @@ export class Sound {
 
   /** Pause everything (timer paused). */
   suspend() {
+    this.paused = true;
     this.stopMusic();
     if (this.ctx) void this.ctx.suspend();
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   }
 
   resume() {
+    this.paused = false;
     if (this.ctx) void this.ctx.resume();
     this.startMusic();
   }
