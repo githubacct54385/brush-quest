@@ -32,13 +32,41 @@ A phone-first, fully offline PWA that helps a 6-year-old brush his teeth well, t
 - A parent can also log a brush done without the timer.
 
 ## Rewards
-- Core loop: brush on schedule to build a streak. Reaching a streak milestone (for example 3, 7, 14, 21 days) unlocks a new creature, which goes straight into the collection.
-- Each creature has 2 or 3 simple forms. Continued brushing after unlocking levels it up to the next form (for example after a set number of further completed brushes).
-- Completing every brush in a day (morning and evening) counts as a full day and speeds up levelling. Full days are what extend the streak.
-- Rare reward for a 7-day streak.
-- One grace day: a single missed day does not break the streak.
-- Accessories and extra creature variants earned from milestones. A blocky build-your-own world is a possible later idea, not part of the core.
-- Milestone unlock: reaching a set milestone unlocks adult toothpaste. This is a real-world reward the parent hands over, and the app shows it as a celebration. The milestone is parent-configurable.
+Design goal: a 6-year-old gets something fun after every brush, not after days of waiting.
+
+- **First brush ever:** the starter creature (Chompy) joins his collection straight away.
+- **Every brush feeds his creatures.** Each completed brush gives 1 point to every creature he owns. Creatures change form after a handful of brushes (see the table), not after streak days.
+- **Every day:** a sticker for the first brush of the day. Completing both brushes (a full day) also gives an accessory for his creatures.
+- **Streak milestones** unlock a new creature as a bonus, rarer at later milestones. Unlocked creatures start at form 1 and then level up as above.
+- **Collection screen** shows every creature slot, with empty slots for creatures not yet unlocked, so he can see what is coming.
+- **Misses are gentle.** One grace day per week: a single missed day does not break the streak. After that, a missed day pauses the streak and drops it by 3 days, never to zero. Creatures, forms, stickers and accessories are never lost. A miss only slows the next milestone.
+- **Adult toothpaste:** a real-world reward the parent hands over, shown as a celebration. Default at streak day 14, parent-configurable.
+- Possible later idea: a blocky build-your-own world. Not part of the core.
+
+### Level-up thresholds
+Brushes counted from the brush after the creature unlocks (the starter counts from brush 1).
+- Common creature: form 2 after 4 brushes, form 3 after 12 brushes.
+- Rare creature (day 30 and later): form 2 after 8 brushes, form 3 after 24 brushes.
+
+### Progression table: a perfect streak (2 brushes a day)
+Tracks what he gets by the end of each day. "Brushes" is the running total.
+
+| Day | Brushes | New today | Collection after the day |
+|-----|---------|-----------|--------------------------|
+| 1 | 2 | Chompy joins after the very first brush. Sticker + accessory | Chompy F1 |
+| 2 | 4 | Chompy evolves to form 2 on the 4th brush. Sticker + accessory | Chompy F2 |
+| 3 | 6 | Streak 3: Sparkle Snail unlocks. Sticker + accessory | Chompy F2, Snail F1 |
+| 5 | 10 | Snail evolves to form 2. Sticker + accessory | Chompy F2, Snail F2 |
+| 7 | 14 | Streak 7: Bubblebop unlocks, plus a bonus week chest of stickers. Chompy reached form 3 on day 6 | Chompy F3, Snail F2, Bubblebop F1 |
+| 10 | 20 | Snail reached form 3 on day 9. Bubblebop reached form 2 on day 9 | Chompy F3, Snail F3, Bubblebop F2 |
+| 14 | 28 | Streak 14: Minty Moth unlocks. Adult toothpaste celebration. Bubblebop reached form 3 on day 13 | Chompy F3, Snail F3, Bubblebop F3, Moth F1 |
+| 21 | 42 | Streak 21: Gleamfin unlocks. Moth reached form 3 on day 20 | 4 creatures at F3, Gleamfin F1 |
+| 30 | 60 | Streak 30: Fuzzbeam (rare) unlocks. Gleamfin reached form 3 on day 27 | 5 creatures at F3, Fuzzbeam F1 |
+| 50 | 100 | Streak 50: Twirlfox (rare) unlocks. Fuzzbeam reached form 3 on day 42 | 6 creatures at F3, Twirlfox F1 |
+
+Every day in the table also gives a sticker and (with both brushes) an accessory. By day 50 that is 50 stickers and 50 accessories, so the art issue needs a large enough pool (target at least 40 stickers and 25 accessories, with duplicates shown as recolours).
+
+Later milestones fill the remaining slots (for example day 75, 100, 150, 200 and 365). The 12 starter creatures below are assigned to milestones in this order: Chompy, Sparkle Snail, Bubblebop, Minty Moth, Gleamfin, Fuzzbeam, Twirlfox, then the rest.
 
 ## Creature collection
 Original collectible creatures unlocked at streak milestones and levelled up by continued brushing. Concepts below are AI-generated starters, deliberately generic and unlike any existing franchise character. Names and details can change. Art is simple original SVG so it works offline.
@@ -56,9 +84,7 @@ Original collectible creatures unlocked at streak milestones and levelled up by 
 11. Wobblewhale: a tiny wobbly whale that sprays foam.
 12. Starnibble: a star-shaped critter that munches on sparkles.
 
-Unlock rule (initial): each streak milestone unlocks the next creature in a fixed order, with no duplicates. Each creature has 2 or 3 forms that unlock as the child keeps brushing. Milestones and level-up thresholds are parent-configurable. The grace day protects the streak from a single miss.
-
-Every creature needs original art for each form (see the art issue). Forms are simple, for example small, medium, and grand versions of the same design.
+Unlock order, forms and thresholds are defined in the Rewards section. Every creature needs original art for each form (see the art issue). Forms are simple, for example small, medium and grand versions of the same design.
 
 ## Parent area
 - Hidden behind a simple gate that a 6-year-old cannot easily pass.

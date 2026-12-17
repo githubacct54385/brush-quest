@@ -8,9 +8,9 @@
 6. Spit-step screen and parent toggle (confirm guidance with dentist)
 7. Music during brushing: licensed or generated loops, mute control
 8. Local data layer: brush log, settings, export/import
-9. Rewards engine: streak milestones unlock creatures, level-up thresholds, full-day bonus, grace day (with unit tests)
+9. Rewards engine: starter creature on first brush, per-brush levelling, streak-milestone unlocks, daily sticker and accessory, gentle misses (with unit tests)
 10. Creature unlock celebration and level-up (form change) animations
-11. Accessories and creature variants earned from milestones
+11. Daily stickers and accessories: pool of 40+ stickers and 25+ accessories, with collection and dress-up
 12. Adult-toothpaste milestone and celebration
 13. Parent area with gate: settings, mark missed brush, log a brush
 14. Kid-friendly UI polish: big targets, icon-first, sound cues
