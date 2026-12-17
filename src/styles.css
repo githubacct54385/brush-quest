@@ -615,3 +615,203 @@ input[type='date'] {
     transform: translate(300px, 60px);
   }
 }
+
+/* Brushing screen: the water and reef show through; controls sit on white cards. */
+.phone.dive {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  padding: 10px 14px 84px;
+  overflow: hidden;
+  border-radius: 0;
+  background: none;
+}
+
+.dive-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dive .quarter-label {
+  margin: 0;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 90%);
+  font-size: 1.4rem;
+}
+
+.dive .mute {
+  align-self: auto;
+}
+
+.scene {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 140px;
+  margin: 8px 0;
+}
+
+.tooth {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.bug {
+  transition:
+    opacity 0.4s,
+    transform 0.4s;
+}
+
+.bug-gone {
+  opacity: 0;
+}
+
+.bug-body {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wiggle 0.5s ease-in-out infinite alternate;
+}
+
+.bug-gone .bug-body {
+  animation: none;
+}
+
+@keyframes wiggle {
+  from {
+    transform: rotate(-12deg);
+  }
+  to {
+    transform: rotate(12deg);
+  }
+}
+
+.spark {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.spark-on {
+  opacity: 1;
+  animation: twinkle 1.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.scrubber {
+  position: absolute;
+  top: 8%;
+  left: 4%;
+  display: flex;
+  align-items: flex-end;
+  width: 46%;
+  animation: scrub 0.7s ease-in-out infinite alternate;
+}
+
+.scrub-creature {
+  width: 62%;
+}
+
+.brush-tool {
+  width: 50%;
+  margin-left: -14%;
+  transform-origin: 20% 50%;
+  animation: brush-tilt 0.35s ease-in-out infinite alternate;
+}
+
+@keyframes scrub {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(70%, 18%);
+  }
+}
+
+@keyframes brush-tilt {
+  from {
+    transform: rotate(-10deg);
+  }
+  to {
+    transform: rotate(10deg);
+  }
+}
+
+.scene-paused .scrubber,
+.scene-paused .brush-tool,
+.scene-paused .bug-body,
+.scene-paused .spark-on {
+  animation-play-state: paused;
+}
+
+.dive-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 12px;
+}
+
+.mouth-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 36%;
+  padding: 8px;
+  border-radius: 18px;
+  background: rgb(255 255 255 / 90%);
+}
+
+.mouth-card .mouth {
+  width: 100%;
+}
+
+.mouth-card .dots {
+  margin: 6px 0 0;
+}
+
+.dive .ring {
+  width: 40%;
+  max-width: 150px;
+  margin: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 92%);
+}
+
+.dive .buddy-says {
+  margin: 8px 0;
+  text-align: center;
+}
+
+.dive .pause-panel {
+  display: flex;
+  gap: 8px;
+}
+
+.dive button.big {
+  margin: 0;
+}
+
+.dive button.big.pause {
+  background: #fff;
+  color: #0b3a4d;
+}
+
+.dive .pause-panel button.big {
+  flex: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrubber,
+  .brush-tool,
+  .bug-body,
+  .spark-on {
+    animation: none;
+  }
+}
