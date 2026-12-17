@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatLength, isValidLength, loadSessionSeconds, saveSessionSeconds, type KeyValueStore } from './settings';
+import { formatLength, isValidLength, loadSessionSeconds, loadSound, saveSessionSeconds, saveSound, type KeyValueStore } from './settings';
 
 function fakeStore(initial: Record<string, string> = {}): KeyValueStore & { data: Record<string, string> } {
   const data = { ...initial };
@@ -47,5 +47,21 @@ describe('session length setting', () => {
     expect(formatLength(30)).toBe('30s');
     expect(formatLength(90)).toBe('1m 30s');
     expect(formatLength(120)).toBe('2 min');
+  });
+});
+
+describe('sound settings', () => {
+  it('defaults to music and voice on', () => {
+    expect(loadSound(fakeStore())).toEqual({ music: true, voice: true });
+  });
+  it('round-trips', () => {
+    const store = fakeStore();
+    saveSound({ music: false, voice: true }, store);
+    expect(loadSound(store)).toEqual({ music: false, voice: true });
+  });
+  it('ignores corrupt or wrong-typed values', () => {
+    expect(loadSound(fakeStore({ 'brush-quest:sound': '{oops' }))).toEqual({ music: true, voice: true });
+    expect(loadSound(fakeStore({ 'brush-quest:sound': '{"music":"no","voice":false}' }))).toEqual({ music: true, voice: false });
+    expect(loadSound(fakeStore({ 'brush-quest:sound': 'null' }))).toEqual({ music: true, voice: true });
   });
 });

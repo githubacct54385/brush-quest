@@ -35,3 +35,34 @@ export function saveSessionSeconds(seconds: number, store: KeyValueStore = local
 export function formatLength(seconds: number): string {
   return seconds < 60 ? `${seconds}s` : seconds % 60 === 0 ? `${seconds / 60} min` : `${Math.floor(seconds / 60)}m ${seconds % 60}s`;
 }
+
+const SOUND_KEY = 'brush-quest:sound';
+
+export interface SoundSettings {
+  music: boolean;
+  voice: boolean;
+}
+
+export const DEFAULT_SOUND: SoundSettings = { music: true, voice: true };
+
+export function loadSound(store: KeyValueStore = localStorage): SoundSettings {
+  try {
+    const raw = store.getItem(SOUND_KEY);
+    if (raw === null) return DEFAULT_SOUND;
+    const v = JSON.parse(raw) as Record<string, unknown>;
+    return {
+      music: typeof v.music === 'boolean' ? v.music : DEFAULT_SOUND.music,
+      voice: typeof v.voice === 'boolean' ? v.voice : DEFAULT_SOUND.voice,
+    };
+  } catch {
+    return DEFAULT_SOUND;
+  }
+}
+
+export function saveSound(s: SoundSettings, store: KeyValueStore = localStorage): void {
+  try {
+    store.setItem(SOUND_KEY, JSON.stringify({ music: s.music, voice: s.voice }));
+  } catch {
+    // Storage can be unavailable. The choice just won't persist.
+  }
+}

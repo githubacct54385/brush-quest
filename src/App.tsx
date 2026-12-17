@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'preact/hooks';
+import { useMemo, useRef, useState } from 'preact/hooks';
 import { APP_NAME } from './appInfo';
+import { Sound } from './audio';
 import { computeProgress, type RewardEvent } from './core/rewards';
 import {
   ImportError,
@@ -14,7 +15,14 @@ import {
 import { BrushScreen } from './screens/BrushScreen';
 import { HomeSummary } from './screens/HomeSummary';
 import { ResultScreen } from './screens/ResultScreen';
-import { SESSION_LENGTH_OPTIONS, formatLength, loadSessionSeconds, saveSessionSeconds } from './settings';
+import {
+  SESSION_LENGTH_OPTIONS,
+  formatLength,
+  loadSessionSeconds,
+  loadSound,
+  saveSessionSeconds,
+  saveSound,
+} from './settings';
 
 type Screen = 'home' | 'brush' | 'result';
 
@@ -39,6 +47,15 @@ export function App() {
   const [data, setData] = useState(loadData);
   const [result, setResult] = useState<Result | null>(null);
   const [message, setMessage] = useState('');
+  const [soundOpts, setSoundOpts] = useState(loadSound);
+  const sound = useRef<Sound | null>(null);
+
+  // Created from the Brush tap, because phones only allow audio after a tap.
+  const startBrush = () => {
+    sound.current = new Sound(soundOpts);
+    sound.current.unlock();
+    setScreen('brush');
+  };
 
   const today = localDateKey(new Date());
   const progress = useMemo(() => computeProgress(data.log, today), [data, today]);
@@ -75,8 +92,8 @@ export function App() {
     }
   };
 
-  if (screen === 'brush') {
-    return <BrushScreen totalSeconds={seconds} onExit={() => setScreen('home')} onComplete={completeBrush} />;
+  if (screen === 'brush' && sound.current) {
+    return <BrushScreen sound={sound.current} totalSeconds={seconds} onExit={() => setScreen('home')} onComplete={completeBrush} />;
   }
   if (screen === 'result' && result) {
     return <ResultScreen {...result} onDone={() => setScreen('home')} />;
@@ -86,7 +103,7 @@ export function App() {
     <main class="phone">
       <h1>{APP_NAME}</h1>
       <p>Brush your teeth. Grow your creatures.</p>
-      <button class="big" onClick={() => setScreen('brush')}>
+      <button class="big" onClick={startBrush}>
         Brush
       </button>
       <HomeSummary progress={progress} />
@@ -105,6 +122,23 @@ export function App() {
               }}
             >
               {formatLength(s)}
+            </button>
+          ))}
+        </fieldset>
+        <fieldset class="length">
+          <legend>Sound</legend>
+          {(['music', 'voice'] as const).map((k) => (
+            <button
+              key={k}
+              class={soundOpts[k] ? 'chip chip-on' : 'chip'}
+              aria-pressed={soundOpts[k]}
+              onClick={() => {
+                const next = { ...soundOpts, [k]: !soundOpts[k] };
+                setSoundOpts(next);
+                saveSound(next);
+              }}
+            >
+              {k === 'music' ? 'Music' : 'Voice'}
             </button>
           ))}
         </fieldset>

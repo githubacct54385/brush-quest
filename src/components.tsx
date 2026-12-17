@@ -22,7 +22,37 @@ export function MouthDiagram({ active }: { active: number }) {
           rx={22}
         />
       ))}
+      {/* Sparkles twinkle on the quarter being brushed. */}
+      {[0, 1, 2].map((i) => (
+        <circle
+          key={`${active}-${i}`}
+          class="sparkle"
+          style={{ animationDelay: `${i * 0.4}s` }}
+          cx={cells[active].x + 28 + i * 22}
+          cy={cells[active].y + (i % 2 === 0 ? 34 : 66)}
+          r={6}
+        />
+      ))}
     </svg>
+  );
+}
+
+/** Friendly blob buddy that bounces while he brushes. Creature art comes later. */
+export function Buddy({ message }: { message: string }) {
+  return (
+    <div class="buddy-wrap">
+      <svg class="buddy" viewBox="0 0 100 90" aria-hidden="true">
+        <ellipse cx="50" cy="52" rx="38" ry="32" fill="#8fd3ff" />
+        <circle cx="38" cy="46" r="6" fill="#23407a" />
+        <circle cx="62" cy="46" r="6" fill="#23407a" />
+        <circle cx="40" cy="44" r="2" fill="#fff" />
+        <circle cx="64" cy="44" r="2" fill="#fff" />
+        <path d="M36 62 Q50 76 64 62" fill="none" stroke="#23407a" stroke-width="4" stroke-linecap="round" />
+      </svg>
+      <p class="buddy-says" role="status" aria-live="polite">
+        {message}
+      </p>
+    </div>
   );
 }
 
