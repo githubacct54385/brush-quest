@@ -22,12 +22,14 @@ const TICK_MS = 100;
 export function BrushScreen({
   sound,
   buddy,
+  onVoice,
   onExit,
   onComplete,
   totalSeconds = DEFAULT_TOTAL_SECONDS,
 }: {
   sound: Sound;
   buddy?: { id: string; form: 1 | 2 | 3 };
+  onVoice: (voice: boolean) => void;
   onExit: () => void;
   onComplete: () => void;
   totalSeconds?: number;
@@ -36,6 +38,7 @@ export function BrushScreen({
   const [message, setMessage] = useState('');
   const [muted, setMuted] = useState(sound.muted);
   const [audio, setAudio] = useState(sound.state());
+  const [voiceOn, setVoiceOn] = useState(sound.voiceOn);
   const live = useRef(session);
   const last = useRef(performance.now());
 
@@ -115,6 +118,18 @@ export function BrushScreen({
         <h2 class="quarter-label">{QUARTERS[quarter].label}</h2>
         <button class="mute" aria-pressed={muted} onClick={toggleMute}>
           {muted ? 'Sound off' : audio === 'running' ? 'Sound on' : 'Sound blocked'}
+        </button>
+        <button
+          class="mute"
+          aria-pressed={voiceOn}
+          onClick={() => {
+            const next = !voiceOn;
+            sound.setVoice(next);
+            setVoiceOn(next);
+            onVoice(next);
+          }}
+        >
+          {voiceOn ? 'Voice on' : 'Voice off'}
         </button>
       </div>
       {!muted && audio !== 'running' && (
