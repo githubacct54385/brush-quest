@@ -1,5 +1,6 @@
 import type { BathroomData } from '../core/bathroom';
 import { useState } from 'preact/hooks';
+import { VoicePicker } from './VoicePicker';
 import { ImportError, addBrush, clearAll, daySummaries, exportData, importData, localDateKey, removeDays, type BrushData } from '../core/store';
 import type { Slot } from '../core/rewards';
 import { RAMP_EVERY_DAYS, SIDE_OPTIONS, totalSeconds, type LengthSettings } from '../core/length';
@@ -139,6 +140,8 @@ export function ParentScreen({
           </button>
         ))}
       </fieldset>
+
+      <VoicePicker />
 
       <h2>Bathroom mode</h2>
       <p>

@@ -1006,3 +1006,25 @@ input[type='date'] {
     display: none;
   }
 }
+
+/* Voice picker */
+.voices {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+  width: 100%;
+}
+.voices li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0;
+}
+.rate {
+  display: block;
+  margin: 8px 0;
+}
+.rate input {
+  display: block;
+  width: 100%;
+}
