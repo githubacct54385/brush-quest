@@ -119,13 +119,17 @@ describe('time of day', () => {
     expect(slotFor(at(11))).toBe('morning');
     expect(slotFor(at(12))).toBe('evening');
   });
-  it('picks the time-of-day slot, else the other, else nothing', () => {
+  it('logs the time-of-day slot once; extra brushes in that slot earn nothing', () => {
     let d = emptyData();
     expect(nextFreeSlot(d, at(8))).toEqual(entry('2026-01-05', 'morning'));
     d = addBrush(d, entry('2026-01-05', 'morning'));
-    expect(nextFreeSlot(d, at(9))).toEqual(entry('2026-01-05', 'evening'));
+    // A second morning brush does not fill the evening slot.
+    expect(nextFreeSlot(d, at(9))).toBeNull();
+    expect(nextFreeSlot(d, at(20))).toEqual(entry('2026-01-05', 'evening'));
     d = addBrush(d, entry('2026-01-05', 'evening'));
     expect(nextFreeSlot(d, at(20))).toBeNull();
+    // Next day is fresh.
+    expect(nextFreeSlot(d, new Date(2026, 0, 6, 8))).toEqual(entry('2026-01-06', 'morning'));
   });
 });
 

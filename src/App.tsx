@@ -2,13 +2,14 @@ import { useMemo, useRef, useState } from 'preact/hooks';
 import { APP_NAME } from './appInfo';
 import { Sound } from './audio';
 import { SIDE_OPTIONS, effectiveSideSeconds, totalSeconds } from './core/length';
-import { computeProgress, type RewardEvent } from './core/rewards';
+import { computeProgress, type RewardEvent, type Slot } from './core/rewards';
 import {
   addBrush,
   daySummaries,
   loadData,
   localDateKey,
   nextFreeSlot,
+  slotFor,
   saveData,
   type BrushData,
 } from './core/store';
@@ -21,6 +22,8 @@ import { formatSide } from './settings';
 import { HomeSummary } from './screens/HomeSummary';
 import { BathroomScreen } from './screens/BathroomScreen';
 import { addEntry, loadBathroom, saveBathroom, type BathroomData } from './core/bathroom';
+import { RevealScreen } from './screens/RevealScreen';
+import { revealsFor } from './core/reveal';
 import { ResultScreen } from './screens/ResultScreen';
 import {
   loadLength,
@@ -29,12 +32,13 @@ import {
   saveSound,
 } from './settings';
 
-type Screen = 'home' | 'bathroom' | 'brush' | 'result' | 'collection' | 'gate' | 'parent';
+type Screen = 'home' | 'bathroom' | 'brush' | 'reveal' | 'result' | 'collection' | 'gate' | 'parent';
 
 interface Result {
   events: RewardEvent[];
   saved: boolean;
-  alreadyDone: boolean;
+  /** The slot that was already brushed, when this brush earns nothing. */
+  alreadyDone: Slot | null;
 }
 
 export function App() {
@@ -69,7 +73,7 @@ export function App() {
     const now = new Date();
     const entry = nextFreeSlot(data, now);
     if (!entry) {
-      setResult({ events: [], saved: true, alreadyDone: true });
+      setResult({ events: [], saved: true, alreadyDone: slotFor(now) });
       setScreen('result');
       return;
     }
@@ -78,8 +82,9 @@ export function App() {
     const after = computeProgress(next.log, entry.date);
     const saved = saveData(next);
     setData(next);
-    setResult({ events: after.events.slice(before.events.length), saved, alreadyDone: false });
-    setScreen('result');
+    const events = after.events.slice(before.events.length);
+    setResult({ events, saved, alreadyDone: null });
+    setScreen(revealsFor(events).length > 0 ? 'reveal' : 'result');
   };
 
   const changeData = (next: BrushData) => {
@@ -121,6 +126,9 @@ export function App() {
     );
   }
   if (screen === 'collection') return <CollectionScreen progress={progress} onBack={() => setScreen('home')} />;
+  if (screen === 'reveal' && result) {
+    return <RevealScreen reveals={revealsFor(result.events)} onDone={() => setScreen('result')} />;
+  }
   if (screen === 'result' && result) {
     return <ResultScreen {...result} onDone={() => setScreen('home')} />;
   }

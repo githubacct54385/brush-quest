@@ -58,6 +58,13 @@ describe('first brush', () => {
     const e: BrushEntry = { date: START, slot: 'morning' };
     expect(computeProgress([e, e], START).totalBrushes).toBe(1);
   });
+
+  it('counts at most one morning and one evening brush per day', () => {
+    const many: BrushEntry[] = Array.from({ length: 6 }, (_, i) => ({ date: START, slot: i % 2 ? 'evening' : 'morning' }));
+    expect(computeProgress(many, START).totalBrushes).toBe(2);
+    const once = computeProgress(log(1), START);
+    expect(computeProgress([...log(1), ...log(1)], START)).toEqual(once);
+  });
 });
 
 describe('perfect streak progression table (SPEC.md)', () => {

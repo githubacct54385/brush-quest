@@ -63,14 +63,17 @@ export function BrushScreen({
     return () => clearInterval(id);
   }, [running]);
 
+  const finished = useRef(false);
   useEffect(() => {
     sound.startMusic();
-    return () => sound.close();
+    // Leaving after the brush finished must not cut off the final chime and spoken cheer.
+    return () => (finished.current ? sound.finish() : sound.close());
   }, []);
 
   const done = session.status === 'done';
   useEffect(() => {
     if (done) {
+      finished.current = true;
       sound.stopMusic();
       onComplete();
     }

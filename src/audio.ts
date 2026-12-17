@@ -1,6 +1,9 @@
 import { musicStep, stepSeconds } from './core/music';
 import { QUARTERS, type SessionCue } from './core/session';
 
+/** How long the finish chime is given to play before the audio is released. */
+export const FINISH_GRACE_MS = 4000;
+
 export interface SoundOptions {
   music: boolean;
   voice: boolean;
@@ -131,6 +134,19 @@ export class Sound {
     this.startMusic();
   }
 
+  /**
+   * Called when the brush finishes on its own. Lets the final chime and the spoken
+   * "All done!" play out, then releases the audio. (close() would cut them off.)
+   */
+  finish() {
+    this.stopMusic();
+    const ctx = this.ctx;
+    this.ctx = null;
+    this.master = null;
+    if (ctx) setTimeout(() => void ctx.close(), FINISH_GRACE_MS);
+  }
+
+  /** Stops everything right now, for example when he leaves with Stop. */
   close() {
     this.stopMusic();
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
