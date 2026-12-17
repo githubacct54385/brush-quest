@@ -1,3 +1,4 @@
+import { addDays } from './dates';
 import { localDateKey } from './store';
 import type { KeyValueStore } from '../settings';
 
@@ -83,4 +84,20 @@ export function saveBathroom(data: BathroomData, store: KeyValueStore = localSto
   } catch {
     return false;
   }
+}
+
+export interface BathroomSummary {
+  /** The helper level of the most recent entry, or null if none yet. */
+  last: Level | null;
+  /** Entries in the last 7 days (today and the six days before). */
+  thisWeek: number;
+}
+
+/** A calm summary for the home tile: where he was last time and how often this week. A log, not a grade. */
+export function bathroomSummary(entries: readonly BathroomEntry[], today: string): BathroomSummary {
+  const from = addDays(today, -6);
+  return {
+    last: entries[entries.length - 1]?.level ?? null,
+    thisWeek: entries.filter((e) => e.date >= from && e.date <= today).length,
+  };
 }

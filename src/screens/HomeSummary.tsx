@@ -6,9 +6,6 @@ export function HomeSummary({ progress, onCollection }: { progress: Progress; on
   const next = progress.next;
   return (
     <section class="summary" aria-label="Your progress">
-      <p class="streak">
-        Streak: <strong>{progress.streak}</strong> {progress.streak === 1 ? 'day' : 'days'}
-      </p>
       {progress.creatures.length > 0 && (
         <button class="friends" onClick={onCollection} aria-label="See my friends">
           {progress.creatures.map((c) => (

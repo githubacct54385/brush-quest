@@ -93,7 +93,7 @@ Shown whenever a new creature unlocks, including the starter on the first brush.
 Level-ups to a new form use a shorter version of the same reveal. The reveal can be skipped with a tap after the first second, and respects reduced motion.
 
 ## Bathroom mode
-A second routine beside brushing. The home screen has two big options: **Brush** and **Bathroom**. Both feed the same creature collection.
+A second routine beside brushing. The home screen shows **Brush** and **Bathroom** as two equal tiles side by side, siblings of each other. Each has its own icon, title and small summary (Brush: streak; Bathroom: last helper level and how many times this week, in calm colours). If the parent turns Bathroom off, Brush takes the full width. Both feed the same creature collection.
 
 Brushing is active: he watches the screen and gets motivated while he brushes. Bathroom mode is the opposite: a quiet, low-pressure screen that answers "did you do it or not". It has no timer, and no animations or sounds on the screen. It stays quiet and plain. The only fun moment is a short, low-key reward reveal at the end (sticker or creature progress), which can be skipped with a tap.
 
