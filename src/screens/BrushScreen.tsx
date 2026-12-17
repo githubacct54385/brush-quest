@@ -18,6 +18,8 @@ import {
 } from '../core/session';
 
 const TICK_MS = 100;
+/** How long the big quarter banner stays up. */
+const BANNER_MS = 2200;
 
 export function BrushScreen({
   sound,
@@ -39,6 +41,7 @@ export function BrushScreen({
   const [muted, setMuted] = useState(sound.muted);
   const [audio, setAudio] = useState(sound.state());
   const [voiceOn, setVoiceOn] = useState(sound.voiceOn);
+  const [banner, setBanner] = useState(true);
   const live = useRef(session);
   const last = useRef(performance.now());
 
@@ -66,6 +69,14 @@ export function BrushScreen({
     }, TICK_MS);
     return () => clearInterval(id);
   }, [running]);
+
+  // A big banner names the part of the mouth for a moment each time it changes, so no sound is needed.
+  const quarterNow = currentQuarter(session);
+  useEffect(() => {
+    setBanner(true);
+    const id = setTimeout(() => setBanner(false), BANNER_MS);
+    return () => clearTimeout(id);
+  }, [quarterNow]);
 
   // Phones sometimes keep audio blocked until another tap, so watch for it and offer a button.
   useEffect(() => {
@@ -109,6 +120,11 @@ export function BrushScreen({
   const helper = buddy ?? { id: 'chompy', form: 1 as const };
   return (
     <section class="phone dive">
+      {banner && (
+        <div class="quarter-banner" role="status" aria-live="polite">
+          {QUARTERS[quarter].label}
+        </div>
+      )}
       <div class="bubbles" aria-hidden="true">
         <span class="bubble b1" />
         <span class="bubble b2" />

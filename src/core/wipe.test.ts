@@ -41,7 +41,7 @@ describe('wipeEverything', () => {
     expect(loadWorn(s)).toEqual({});
     expect(loadVoiceSettings(s)).toEqual(DEFAULT_VOICE);
     expect(loadLength(s).sideSeconds).toBe(15);
-    expect(loadSound(s)).toEqual({ music: true, voice: true });
+    expect(loadSound(s)).toEqual({ music: true, voice: false });
     expect(loadMotion(s)).toBe('auto');
   });
 
