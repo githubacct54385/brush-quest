@@ -159,3 +159,54 @@ button.big:active {
   background: #3f7be8;
   color: #fff;
 }
+
+.summary {
+  margin-top: 20px;
+}
+
+.friends,
+.rewards {
+  margin: 8px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.friends li {
+  display: inline-block;
+  margin: 4px;
+  padding: 6px 12px;
+  border-radius: 14px;
+  background: #e3ebfa;
+}
+
+.rewards li {
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 16px;
+  background: #fff4c7;
+  font-weight: 700;
+}
+
+.note {
+  color: #a33;
+}
+
+.grownups {
+  margin-top: 28px;
+}
+
+.grownups summary {
+  color: #55638a;
+  font-size: 0.9rem;
+}
+
+.backup {
+  margin-top: 16px;
+  font-size: 0.85rem;
+  color: #55638a;
+}
+
+label.chip {
+  display: inline-block;
+  padding: 10px 12px;
+}
