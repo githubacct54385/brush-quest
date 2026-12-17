@@ -1,9 +1,23 @@
-import { defineConfig } from 'vitest/config';
-import preact from '@preact/preset-vite';
+import { defineConfig, type Plugin } from 'vitest/config';
+import { CSP } from './scripts/csp.mjs';
+
+/** Adds the Content Security Policy to the production build only (dev needs inline HMR scripts). */
+function csp(): Plugin {
+  return {
+    name: 'brush-quest-csp',
+    apply: 'build',
+    transformIndexHtml: () => [
+      { tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: CSP }, injectTo: 'head-prepend' },
+      { tag: 'meta', attrs: { name: 'referrer', content: 'no-referrer' }, injectTo: 'head-prepend' },
+    ],
+  };
+}
 
 // GitHub Pages serves the site at /brush-quest/.
 export default defineConfig({
   base: '/brush-quest/',
-  plugins: [preact()],
+  plugins: [csp()],
+  // Preact's automatic JSX runtime, without a plugin (fewer dependencies to trust).
+  oxc: { jsx: { runtime: 'automatic', importSource: 'preact' } },
   test: { environment: 'node' },
 });
