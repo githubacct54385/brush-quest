@@ -129,3 +129,33 @@ button.big:active {
     transition: none;
   }
 }
+
+.length {
+  margin: 28px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.length legend {
+  margin: 0 auto 8px;
+  font-size: 0.85rem;
+  color: #55638a;
+}
+
+.chip {
+  min-width: 64px;
+  min-height: 44px;
+  margin: 0 4px;
+  border: 2px solid #c6d4f2;
+  border-radius: 14px;
+  background: #fff;
+  color: #23407a;
+  font: inherit;
+  font-weight: 600;
+}
+
+.chip-on {
+  border-color: #3f7be8;
+  background: #3f7be8;
+  color: #fff;
+}
