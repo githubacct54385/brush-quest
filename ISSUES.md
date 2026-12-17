@@ -8,13 +8,13 @@
 6. Spit-step screen and parent toggle (confirm guidance with dentist)
 7. Music during brushing: licensed or generated loops, mute control
 8. Local data layer: brush log, settings, export/import
-9. Rewards engine: growth step per brush, full-day bonus, 7-day streak reward, grace day (with unit tests)
-10. Creature growth screen: egg, hatch and growth stages with animations
+9. Rewards engine: streak milestones unlock creatures, level-up thresholds, full-day bonus, grace day (with unit tests)
+10. Creature unlock celebration and level-up (form change) animations
 11. Accessories and creature variants earned from milestones
 12. Adult-toothpaste milestone and celebration
 13. Parent area with gate: settings, mark missed brush, log a brush
 14. Kid-friendly UI polish: big targets, icon-first, sound cues
 15. Docs: README, licences for audio and art, contributing
 16. Original art and naming guidelines: no Minecraft, Pokemon or Lego names or assets; create original creature art
-17. Creature collection: unlock rules and collection screen for the starter set of ~12 original creatures
-18. Create original SVG art for the starter creatures (simple, offline-friendly, no resemblance to existing characters)
+17. Creature collection: unlock rules and collection screen for the starter set of ~12 original creatures, each with 2 or 3 forms
+18. Create original SVG art for the starter creatures, 2 or 3 forms each (simple, offline-friendly, no resemblance to existing characters)

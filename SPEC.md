@@ -32,15 +32,16 @@ A phone-first, fully offline PWA that helps a 6-year-old brush his teeth well, t
 - A parent can also log a brush done without the timer.
 
 ## Rewards
-- Core loop: each completed brush gives the current creature one growth step (it hatches, then grows through a few stages). A fully grown creature joins the collection and a new egg appears.
-- Bonus growth step for completing every brush in a day (morning and evening).
+- Core loop: brush on schedule to build a streak. Reaching a streak milestone (for example 3, 7, 14, 21 days) unlocks a new creature, which goes straight into the collection.
+- Each creature has 2 or 3 simple forms. Continued brushing after unlocking levels it up to the next form (for example after a set number of further completed brushes).
+- Completing every brush in a day (morning and evening) counts as a full day and speeds up levelling. Full days are what extend the streak.
 - Rare reward for a 7-day streak.
 - One grace day: a single missed day does not break the streak.
 - Accessories and extra creature variants earned from milestones. A blocky build-your-own world is a possible later idea, not part of the core.
 - Milestone unlock: reaching a set milestone unlocks adult toothpaste. This is a real-world reward the parent hands over, and the app shows it as a celebration. The milestone is parent-configurable.
 
 ## Creature collection
-Original collectible creatures that the child grows by brushing. Rare creatures are earned for full-day streaks (every brush in a day, on consecutive days). Concepts below are AI-generated starters, deliberately generic and unlike any existing franchise character. Names and details can change. Art is simple original SVG so it works offline.
+Original collectible creatures unlocked at streak milestones and levelled up by continued brushing. Concepts below are AI-generated starters, deliberately generic and unlike any existing franchise character. Names and details can change. Art is simple original SVG so it works offline.
 
 1. Chompy: a round, grinning cloud with a tiny toothbrush tail.
 2. Sparkle Snail: a snail whose shell glitters like clean teeth.
@@ -55,7 +56,9 @@ Original collectible creatures that the child grows by brushing. Rare creatures 
 11. Wobblewhale: a tiny wobbly whale that sprays foam.
 12. Starnibble: a star-shaped critter that munches on sparkles.
 
-Unlock rule (initial): the creature in the egg grows over a set number of brushes (parent-configurable), and the next creature is chosen at random without duplicates. Rare creatures come from streak steps (for example 3, 7, 14 days).
+Unlock rule (initial): each streak milestone unlocks the next creature in a fixed order, with no duplicates. Each creature has 2 or 3 forms that unlock as the child keeps brushing. Milestones and level-up thresholds are parent-configurable. The grace day protects the streak from a single miss.
+
+Every creature needs original art for each form (see the art issue). Forms are simple, for example small, medium, and grand versions of the same design.
 
 ## Parent area
 - Hidden behind a simple gate that a 6-year-old cannot easily pass.
