@@ -931,6 +931,20 @@ input[type='date'] {
   }
 }
 
+/* Dress-up picker */
+.pick {
+  background: #fff;
+  border: 3px solid #a6d8de;
+  border-radius: 12px;
+  padding: 4px;
+  width: 100%;
+  cursor: pointer;
+}
+.pick-on {
+  border-color: #0b7f8f;
+  background: #d9f2f4;
+}
+
 /* Finishing sparkle burst on the result screen */
 .burst {
   position: relative;

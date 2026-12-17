@@ -1,5 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { CREATURES } from '../core/creatures';
+import type { AccessoryKind } from '../core/collectibles';
+import { AccessoryIcon } from './Collectibles';
 
 /**
  * Original creature art, drawn as simple SVG so it works offline and stays tiny.
@@ -193,6 +195,15 @@ const BODIES: Record<string, (form: Form) => ComponentChildren> = {
 };
 
 /** Ids that have art. Tested against the creature list so none is missed. */
+/** Where each accessory sits on a creature (in its 120 x 120 box): hats on top, glasses at the eyes, scarf at the neck. */
+const ACCESSORY_SPOT: Record<AccessoryKind, { x: number; y: number; width: number; height: number; viewBox: string }> = {
+  hat: { x: 34, y: 8, width: 52, height: 52, viewBox: '0 0 60 60' },
+  bow: { x: 72, y: 12, width: 30, height: 30, viewBox: '0 0 60 60' },
+  glasses: { x: 28, y: 28, width: 64, height: 64, viewBox: '0 0 60 60' },
+  scarf: { x: 30, y: 66, width: 60, height: 60, viewBox: '0 0 60 60' },
+  crown: { x: 38, y: 4, width: 44, height: 44, viewBox: '0 0 60 60' },
+};
+
 export const ART_IDS = Object.keys(BODIES);
 
 export function CreatureArt({
@@ -200,11 +211,14 @@ export function CreatureArt({
   form,
   silhouette = false,
   label,
+  accessory,
 }: {
   id: string;
   form: Form;
   silhouette?: boolean;
   label?: string;
+  /** An accessory the creature is wearing. */
+  accessory?: { kind: AccessoryKind; hex: string } | null;
 }) {
   const body = BODIES[id];
   const name = CREATURES.find((c) => c.id === id)?.name ?? 'Creature';
@@ -219,6 +233,11 @@ export function CreatureArt({
       {form === 3 && !silhouette && <circle cx="60" cy="60" r="56" fill="#fff3b0" opacity="0.5" />}
       <g transform={`translate(${60 - 60 * scale} ${66 - 60 * scale}) scale(${scale})`}>{body?.(form)}</g>
       {!silhouette && <Decor form={form} />}
+      {!silhouette && accessory && (
+        <svg {...ACCESSORY_SPOT[accessory.kind]} aria-hidden="true">
+          <AccessoryIcon kind={accessory.kind} hex={accessory.hex} label="" bare />
+        </svg>
+      )}
     </svg>
   );
 }

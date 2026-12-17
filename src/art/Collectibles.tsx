@@ -45,7 +45,8 @@ export function StickerIcon({ shape, hex, label }: { shape: StickerShape; hex: s
   );
 }
 
-export function AccessoryIcon({ kind, hex, label }: { kind: AccessoryKind; hex: string; label: string }) {
+/** With `bare`, returns just the shapes so it can sit inside another svg. */
+export function AccessoryIcon({ kind, hex, label, bare = false }: { kind: AccessoryKind; hex: string; label: string; bare?: boolean }) {
   const common = { fill: hex, stroke: INK, 'stroke-width': 3, 'stroke-linejoin': 'round' as const };
   let body;
   switch (kind) {
@@ -86,6 +87,7 @@ export function AccessoryIcon({ kind, hex, label }: { kind: AccessoryKind; hex: 
     default:
       body = <path d="M8 46 L12 16 L24 30 L30 12 L36 30 L48 16 L52 46z" {...common} />;
   }
+  if (bare) return <>{body}</>;
   return (
     <svg class="sticker" viewBox="0 0 60 60" role="img" aria-label={label}>
       {body}
