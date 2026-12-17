@@ -1,7 +1,8 @@
 import { useState } from 'preact/hooks';
 import { ImportError, addBrush, clearAll, daySummaries, exportData, importData, localDateKey, removeDays, type BrushData } from '../core/store';
 import type { Slot } from '../core/rewards';
-import { SESSION_LENGTH_OPTIONS, formatLength, type SoundSettings } from '../settings';
+import { RAMP_EVERY_DAYS, SIDE_OPTIONS, totalSeconds, type LengthSettings } from '../core/length';
+import { formatSide, type SoundSettings } from '../settings';
 
 function download(filename: string, text: string) {
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
@@ -21,17 +22,19 @@ type Confirm = null | 'selected' | 'all';
 
 export function ParentScreen({
   data,
-  seconds,
+  length,
+  side,
   sound,
-  onSeconds,
+  onLength,
   onSound,
   onData,
   onBack,
 }: {
   data: BrushData;
-  seconds: number;
+  length: LengthSettings;
+  side: number;
   sound: SoundSettings;
-  onSeconds: (s: number) => void;
+  onLength: (l: LengthSettings) => void;
   onSound: (s: SoundSettings) => void;
   onData: (d: BrushData) => void;
   onBack: () => void;
@@ -88,13 +91,35 @@ export function ParentScreen({
       {message && <p role="status" class="status">{message}</p>}
 
       <fieldset class="length">
-        <legend>Brush length</legend>
-        {SESSION_LENGTH_OPTIONS.map((s) => (
-          <button key={s} class={s === seconds ? 'chip chip-on' : 'chip'} aria-pressed={s === seconds} onClick={() => onSeconds(s)}>
-            {formatLength(s)}
+        <legend>Seconds each side</legend>
+        {SIDE_OPTIONS.map((s) => (
+          <button
+            key={s}
+            class={s === length.sideSeconds ? 'chip chip-on' : 'chip'}
+            aria-pressed={s === length.sideSeconds}
+            onClick={() => onLength({ ...length, sideSeconds: s, rampStart: length.ramp ? today : null })}
+          >
+            {formatSide(s)}
           </button>
         ))}
       </fieldset>
+      <p class="hint">
+        Four sides. 30 seconds each is the full 2 minutes dentists recommend. Start short and build up.
+      </p>
+      <div class="row">
+        <button
+          class={length.ramp ? 'chip chip-on' : 'chip'}
+          aria-pressed={length.ramp}
+          onClick={() => onLength({ ...length, ramp: !length.ramp, rampStart: length.ramp ? null : today })}
+        >
+          Grow longer automatically
+        </button>
+      </div>
+      <p class="hint">
+        {length.ramp
+          ? `Adds a step every ${RAMP_EVERY_DAYS} full days (both brushes). Missing a day only slows it down. Right now: ${side} seconds each side (${totalSeconds(side)} in all).`
+          : `Off. Brushing stays at ${length.sideSeconds} seconds each side until you change it.`}
+      </p>
 
       <fieldset class="length">
         <legend>Sound</legend>
@@ -171,7 +196,7 @@ export function ParentScreen({
       <h2>Backup</h2>
       <p class="hint">Backups stay on this device unless you save the file somewhere.</p>
       <div class="row">
-        <button class="chip" onClick={() => download('brush-quest-backup.json', exportData(data, seconds))}>
+        <button class="chip" onClick={() => download('brush-quest-backup.json', exportData(data, totalSeconds(side)))}>
           Save backup
         </button>
         <label class="chip">
