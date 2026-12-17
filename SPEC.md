@@ -132,6 +132,9 @@ Unlock order, forms and thresholds are defined in the Rewards section. Every cre
 - Hidden behind a simple gate that a 6-year-old cannot easily pass.
 - Settings: session length, spit step on/off, music on/off, milestone target, theme.
 - Mark missed brush, log a brush, reset data.
+- **Deleting data:** the parent can delete one day, several days (multi-select) or everything. Each delete asks for a confirmation step and says it cannot be undone. Streaks, levels and creatures are recomputed from the brushes that remain: removing the latest days rolls progress back, removing a middle day makes it a missed day (grace day first), and deleting everything starts fresh. Nothing is stored apart from the brush log, so there is no leftover state.
+- **Gate:** a times-table question (for example 7 × 8) that a 6-year-old cannot answer, shown each time the Grown-ups area opens. It stops accidental taps. It is not a security boundary, since all data is on the device.
+- **Add a brush:** the parent can add a brush (morning or evening) for today or an earlier day, for a brush done without the timer. A missed brush is simply a day without one.
 - Export and import data as a file, for backup between devices. No cloud.
 
 ## Platform

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { computeProgress } from './rewards';
 import {
   ImportError,
   MAX_ENTRIES,
@@ -13,6 +14,9 @@ import {
   nextFreeSlot,
   parseData,
   removeBrush,
+  removeDays,
+  clearAll,
+  daySummaries,
   saveData,
   slotFor,
   type KeyValueStore,
@@ -137,5 +141,67 @@ describe('export and import', () => {
     expect(() => importData('{"version":1,"log":[]}')).toThrow(ImportError);
     expect(() => importData(JSON.stringify({ app: 'brush-quest', version: 1, log: [{ date: 'x', slot: 'morning' }] }))).toThrow(ImportError);
     expect(() => importData('x'.repeat(1_000_001))).toThrow(ImportError);
+  });
+});
+
+describe('deleting days', () => {
+  const week = () => {
+    let d = emptyData();
+    for (let n = 1; n <= 7; n++) {
+      const date = `2026-01-0${n}`;
+      d = addBrush(addBrush(d, entry(date, 'morning')), entry(date, 'evening'));
+    }
+    return d;
+  };
+
+  it('removes only the chosen days, both slots', () => {
+    const d = removeDays(week(), ['2026-01-02', '2026-01-05']);
+    expect(daySummaries(d).map((s) => s.date)).toEqual(['2026-01-07', '2026-01-06', '2026-01-04', '2026-01-03', '2026-01-01']);
+  });
+  it('ignores days with no brushes and does not touch the original', () => {
+    const original = week();
+    const d = removeDays(original, ['2025-12-25']);
+    expect(d.log).toHaveLength(14);
+    removeDays(original, ['2026-01-01']);
+    expect(original.log).toHaveLength(14);
+  });
+  it('clears everything', () => {
+    expect(clearAll()).toEqual(emptyData());
+    expect(computeProgress(clearAll().log, '2026-01-08').creatures).toEqual([]);
+  });
+  it('summarises days newest first with per-slot flags', () => {
+    const d = addBrush(addBrush(emptyData(), entry('2026-01-01', 'evening')), entry('2026-01-02', 'morning'));
+    expect(daySummaries(d)).toEqual([
+      { date: '2026-01-02', morning: true, evening: false },
+      { date: '2026-01-01', morning: false, evening: true },
+    ]);
+  });
+
+  describe('rewards recompute from what remains', () => {
+    it('deleting the last days rolls the streak and creatures back', () => {
+      const full = computeProgress(week().log, '2026-01-07');
+      expect(full.streak).toBe(7);
+      expect(full.creatures.map((c) => c.id)).toContain('bubblebop');
+      const trimmed = removeDays(week(), ['2026-01-07', '2026-01-06', '2026-01-05']);
+      const p = computeProgress(trimmed.log, '2026-01-04');
+      expect(p.streak).toBe(4);
+      expect(p.creatures.map((c) => c.id)).toEqual(['chompy', 'sparkle-snail']);
+      expect(p.totalBrushes).toBe(8);
+    });
+    it('deleting a middle day makes it a missed day (grace first)', () => {
+      const p = computeProgress(removeDays(week(), ['2026-01-04']).log, '2026-01-07');
+      expect(p.streak).toBe(6);
+      expect(p.events).toContainEqual({ type: 'graceUsed', date: '2026-01-04' });
+    });
+    it('deleting the first day moves the start of the log', () => {
+      const p = computeProgress(removeDays(week(), ['2026-01-01']).log, '2026-01-07');
+      expect(p.streak).toBe(6);
+      expect(p.totalBrushes).toBe(12);
+      expect(p.creatures[0].unlockedOn).toBe('2026-01-02');
+    });
+    it('deleting everything resets progress', () => {
+      const p = computeProgress(clearAll().log, '2026-01-07');
+      expect(p).toMatchObject({ streak: 0, bestStreak: 0, totalBrushes: 0, stickers: 0, accessories: 0 });
+    });
   });
 });

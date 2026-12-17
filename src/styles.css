@@ -417,3 +417,112 @@ button.friends span {
     animation: none;
   }
 }
+
+button.link {
+  margin-top: 28px;
+  border: 0;
+  background: none;
+  color: #55638a;
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: underline;
+}
+
+.parent {
+  text-align: left;
+}
+
+.parent h2 {
+  margin: 24px 0 8px;
+  font-size: 1.1rem;
+}
+
+.hint {
+  margin: 0 0 8px;
+  color: #55638a;
+  font-size: 0.85rem;
+}
+
+.status {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #e3f6e3;
+}
+
+.answer {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+  padding: 14px;
+  border: 2px solid #c6d4f2;
+  border-radius: 14px;
+  font: inherit;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.days {
+  margin: 0;
+  padding: 0;
+  max-height: 280px;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.days li label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  border-bottom: 1px solid #e3ebfa;
+}
+
+.days input {
+  width: 22px;
+  height: 22px;
+}
+
+.day-name {
+  flex: 1;
+}
+
+.day-slots {
+  color: #55638a;
+  font-size: 0.8rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.chip:disabled {
+  opacity: 0.4;
+}
+
+.chip.danger {
+  border-color: #d9534f;
+  color: #a02622;
+}
+
+.confirm {
+  margin: 8px 0;
+  padding: 12px;
+  border-radius: 14px;
+  background: #fdeaea;
+}
+
+.confirm p {
+  margin-top: 0;
+}
+
+input[type='date'] {
+  min-height: 44px;
+  padding: 0 8px;
+  border: 2px solid #c6d4f2;
+  border-radius: 12px;
+  font: inherit;
+}
