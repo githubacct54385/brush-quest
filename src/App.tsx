@@ -20,7 +20,7 @@ import type { LengthSettings } from './core/length';
 import { formatSide } from './settings';
 import { HomeSummary } from './screens/HomeSummary';
 import { BathroomScreen } from './screens/BathroomScreen';
-import { addEntry, loadBathroom, saveBathroom, type BathroomData } from './core/bathroom';
+import { addEntry, loadBathroom, saveBathroom, totalBathroomStickers, type BathroomData } from './core/bathroom';
 import { loadWorn, saveWorn, wear, type Worn } from './core/dressup';
 import { RevealScreen } from './screens/RevealScreen';
 import { revealsFor } from './core/reveal';
@@ -130,9 +130,9 @@ export function App() {
       />
     );
   }
-  if (screen === 'collection') return <CollectionScreen progress={progress} worn={worn} onWear={(id, i) => changeWorn(wear(worn, id, i))} onBack={() => setScreen('home')} />;
+  if (screen === 'collection') return <CollectionScreen progress={progress} worn={worn} onWear={(id, i) => changeWorn(wear(worn, id, i))} bonusStickers={totalBathroomStickers(bathroom.entries)} onBack={() => setScreen('home')} />;
   if (screen === 'reveal' && result) {
-    return <RevealScreen reveals={revealsFor(result.events)} onDone={() => setScreen('result')} />;
+    return <RevealScreen reveals={revealsFor(result.events)} sound={soundOpts.music} onDone={() => setScreen('result')} />;
   }
   if (screen === 'result' && result) {
     return <ResultScreen {...result} onDone={() => setScreen('home')} />;

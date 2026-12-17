@@ -95,9 +95,9 @@ Level-ups to a new form use a shorter version of the same reveal. The reveal can
 ## Bathroom mode
 A second routine beside brushing. The home screen has two big options: **Brush** and **Bathroom**. Both feed the same creature collection.
 
-Brushing is active: he watches the screen and gets motivated while he brushes. Bathroom mode is the opposite: a quiet, low-pressure checklist that answers "did you do it or not". It has no timer, and no animations or sounds during the checklist. It stays a quiet, plain checklist. The only fun moment is a short, low-key reward reveal at the end (sticker or creature progress), which can be skipped with a tap.
+Brushing is active: he watches the screen and gets motivated while he brushes. Bathroom mode is the opposite: a quiet, low-pressure screen that answers "did you do it or not". It has no timer, and no animations or sounds on the screen. It stays quiet and plain. The only fun moment is a short, low-key reward reveal at the end (sticker or creature progress), which can be skipped with a tap.
 
-- **Checklist steps (child taps each):** wiped, grown-up checked, flushed, washed hands. Steps can be tapped in any order and skipped. Wording is kid-friendly and tasteful.
+- **One choice, no checklist:** the screen shows only the five helper levels and one Done button, so logging takes a tap or two. There are no separate steps to tick.
 - **Helper ladder (parent picks each time):** five levels of parent involvement.
   1. Grown-up wipes, he watches.
   2. Grown-up guides step by step while he wipes.
@@ -107,7 +107,7 @@ Brushing is active: he watches the screen and gets motivated while he brushes. B
   The app tracks the level over time so the parent can see growing independence. It is a log, not a grade, and a level can go up or down from one day to the next.
 - **Rewards:** every level earns rewards: a sticker and a point for his creatures, same as any check-in. Higher levels add a bonus: a sparkle and an extra sticker at level 4, and a bigger one at level 5. Moving up a level for the first time gives a small extra bonus. A lower level never loses anything. No scoring, no shaming, no negative language, ever.
 - **Streaks:** either routine can count toward streaks. Which one counts (brush, bathroom, or either) is parent-configurable. Default: brushing only, so bathroom use never creates pressure.
-- **Look and feel:** visually separate from brushing (calm colours, no countdown, no music, no sound effects, no animation during the checklist), so it feels like a different thing. The end reveal is brief and skippable, and is not the full creature reveal used for unlocks.
+- **Look and feel:** visually separate from brushing (calm colours, no countdown, no music, no sound effects, no animation on the screen), so it feels like a different thing. The end reveal is brief and skippable, and is not the full creature reveal used for unlocks.
 - **Privacy:** local only, like everything else. Bathroom entries are hidden from the collection and export unless the parent chooses to include them, and the parent can turn the mode off completely.
 - **Health note:** the app is a habit helper, not medical advice. A parent with any concern should talk to the pediatrician.
 

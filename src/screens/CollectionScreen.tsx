@@ -73,13 +73,17 @@ export function CollectionScreen({
   progress,
   worn,
   onWear,
+  bonusStickers = 0,
   onBack,
 }: {
   progress: Progress;
   worn: Worn;
   onWear: (creatureId: string, index: number | null) => void;
+  /** Stickers earned in bathroom mode, added to the brushing stickers. */
+  bonusStickers?: number;
   onBack: () => void;
 }) {
+  const stickerCount = Math.min(progress.stickers + bonusStickers, STICKER_POOL_SIZE);
   const accessories = accessoriesOwned(Math.min(progress.accessories, ACCESSORY_POOL_SIZE));
   const worn_ = (id: string) => {
     const i = wornIndex(worn, id, accessories.length);
@@ -119,10 +123,10 @@ export function CollectionScreen({
       </ul>
       <h2>My stickers</h2>
       <p>
-        {Math.min(progress.stickers, STICKER_POOL_SIZE)} of {STICKER_POOL_SIZE}
+        {stickerCount} of {STICKER_POOL_SIZE}
       </p>
       <ul class="stickers">
-        {stickersOwned(Math.min(progress.stickers, STICKER_POOL_SIZE)).map((s) => (
+        {stickersOwned(stickerCount).map((s) => (
           <li key={s.index}>
             <StickerIcon shape={s.kind} hex={s.hex} label={s.name} />
           </li>
