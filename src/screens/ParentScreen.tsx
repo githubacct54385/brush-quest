@@ -153,6 +153,10 @@ export function ParentScreen({
       >
         {bathroom.enabled ? 'On' : 'Off'}
       </button>
+      <p class="note-soft">
+        Brush Quest is a habit helper, not medical advice. If you have any worries about your child's teeth or
+        bathroom habits, please talk to your dentist or pediatrician.
+      </p>
 
       <h2>Brush days</h2>
       {days.length === 0 ? (
