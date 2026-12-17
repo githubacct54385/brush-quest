@@ -138,14 +138,16 @@ export function slotFor(d: Date): Slot {
 }
 
 /**
- * The entry to log for a brush finished at `now`: the slot for the time of day, once per slot per day.
- * Null if that slot is already logged, so extra brushes earn nothing (at most one morning and one
- * evening per day count). The brush itself is never blocked.
+ * The entry to log for a brush finished at `now`. At most two brushes count per calendar day,
+ * whatever the time: the first is logged as the 'morning' slot and the second as 'evening'
+ * (the names are just the two slots of a day). Null once both are taken, so extra brushes earn
+ * nothing. The brush itself is never blocked.
  */
 export function nextFreeSlot(data: BrushData, now: Date): BrushEntry | null {
   const date = localDateKey(now);
-  const slot = slotFor(now);
-  return data.log.some((e) => e.date === date && e.slot === slot) ? null : { date, slot };
+  const taken = new Set(data.log.filter((e) => e.date === date).map((e) => e.slot));
+  const slot: Slot | undefined = (['morning', 'evening'] as const).find((s) => !taken.has(s));
+  return slot ? { date, slot } : null;
 }
 
 /** JSON text for a backup file. */

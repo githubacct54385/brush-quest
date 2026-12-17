@@ -59,7 +59,7 @@ describe('first brush', () => {
     expect(computeProgress([e, e], START).totalBrushes).toBe(1);
   });
 
-  it('counts at most one morning and one evening brush per day', () => {
+  it('counts at most two brushes (one per slot) per day', () => {
     const many: BrushEntry[] = Array.from({ length: 6 }, (_, i) => ({ date: START, slot: i % 2 ? 'evening' : 'morning' }));
     expect(computeProgress(many, START).totalBrushes).toBe(2);
     const once = computeProgress(log(1), START);
