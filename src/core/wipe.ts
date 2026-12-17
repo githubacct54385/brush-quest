@@ -2,11 +2,12 @@ import { BATHROOM_KEY } from './bathroom';
 import { DRESSUP_KEY } from './dressup';
 import { MOTION_KEY } from './motion';
 import { STORAGE_KEY } from './store';
+import { VICTORY_KEY } from './victory';
 import { VOICE_KEY } from './voice';
 import { LEGACY_KEY, LENGTH_KEY, SOUND_KEY } from '../settings';
 
 /** Every key Brush Quest stores on the device. A test checks that no key used in the code is missing here. */
-export const ALL_KEYS = [STORAGE_KEY, BATHROOM_KEY, DRESSUP_KEY, VOICE_KEY, MOTION_KEY, LENGTH_KEY, LEGACY_KEY, SOUND_KEY] as const;
+export const ALL_KEYS = [STORAGE_KEY, BATHROOM_KEY, DRESSUP_KEY, VOICE_KEY, MOTION_KEY, VICTORY_KEY, LENGTH_KEY, LEGACY_KEY, SOUND_KEY] as const;
 
 export interface RemovableStore {
   removeItem(key: string): void;

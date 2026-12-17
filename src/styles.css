@@ -1165,3 +1165,9 @@ html[data-motion='reduce'] .confetti {
   font-size: 0.9rem;
   text-align: center;
 }
+
+.victory-row {
+  margin: 0.6rem 0;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}

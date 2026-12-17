@@ -213,9 +213,14 @@ export class Sound {
  * Plays a short list of notes on its own audio context and releases it afterwards (reveal sounds).
  * Best effort: if the browser blocks audio, nothing happens. Returns a function that stops it early.
  */
-export function playNotes(notes: Array<[number, number, number]>, volume = 0.3): () => void {
+export function playNotes(notes: Array<[number, number, number]>, volume = 0.3, wave: OscillatorType = 'sine'): () => void {
   const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
   if (!Ctor || notes.length === 0) return () => undefined;
+  try {
+    (navigator as unknown as { audioSession?: { type: string } }).audioSession!.type = 'playback';
+  } catch {
+    // Not supported here; sound still plays on most phones.
+  }
   const ctx = new Ctor();
   void ctx.resume();
   const master = ctx.createGain();
@@ -226,7 +231,7 @@ export function playNotes(notes: Array<[number, number, number]>, volume = 0.3):
   for (const [freq, offset, length] of notes) {
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
-    osc.type = 'sine';
+    osc.type = wave;
     osc.frequency.value = freq;
     gain.gain.setValueAtTime(0.0001, now + offset);
     gain.gain.exponentialRampToValueAtTime(volume, now + offset + 0.02);

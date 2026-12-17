@@ -2,6 +2,7 @@ import { removeBathroomDays, type BathroomData } from '../core/bathroom';
 import { useState } from 'preact/hooks';
 import type { MotionSetting } from '../core/motion';
 import { SoundTest } from './SoundTest';
+import { VictoryPicker } from './VictoryPicker';
 import { VoicePicker } from './VoicePicker';
 import { ImportError, addBrush, daySummaries, exportData, importData, localDateKey, removeDays, type BrushData } from '../core/store';
 import type { Slot } from '../core/rewards';
@@ -154,6 +155,7 @@ export function ParentScreen({
       </fieldset>
 
       <SoundTest />
+      <VictoryPicker />
 
       <fieldset class="length">
         <legend>Animations</legend>

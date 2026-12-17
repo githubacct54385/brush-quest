@@ -2,7 +2,8 @@ import { useEffect, useState } from 'preact/hooks';
 import { CreatureArt } from '../art/CreatureArt';
 import { playNotes } from '../audio';
 import type { Reveal } from '../core/reveal';
-import { CONFETTI_COLORS, confettiPieces, drumrollNotes, fanfareNotes } from '../core/revealfx';
+import { CONFETTI_COLORS, confettiPieces, drumrollNotes } from '../core/revealfx';
+import { loadVictory, victoryStyle } from '../core/victory';
 
 /** One creature reveal: silhouette and drumroll, a flash, then the creature pops in. Skippable after a second. */
 export function RevealScreen({ reveals, sound, onDone }: { reveals: Reveal[]; sound: boolean; onDone: () => void }) {
@@ -27,7 +28,8 @@ export function RevealScreen({ reveals, sound, onDone }: { reveals: Reveal[]; so
 
   useEffect(() => {
     if (!shown || !current || !sound) return;
-    return playNotes(fanfareNotes(current.rare), 0.35);
+    const style = victoryStyle(loadVictory());
+    return playNotes(style.notes(current.rare), style.wave === 'sine' ? 0.35 : 0.2, style.wave);
   }, [shown, current, sound]);
 
   useEffect(() => {
