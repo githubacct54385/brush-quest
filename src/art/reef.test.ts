@@ -9,7 +9,7 @@ describe('reef fish', () => {
     const eyeX = Number(/<circle cx="(\d+)"/.exec(fish)?.[1]);
     expect(tailX).toBeLessThan(eyeX);
     const keyframes = css.slice(css.indexOf('@keyframes swim'));
-    const xs = [...keyframes.slice(0, keyframes.indexOf('@media')).matchAll(/translate\((-?\d+)px/g)].map((m) => Number(m[1]));
+    const xs = [...keyframes.slice(0, keyframes.indexOf('/* Reduced motion')).matchAll(/translate\((-?\d+)px/g)].map((m) => Number(m[1]));
     expect(xs.length).toBeGreaterThanOrEqual(2);
     expect([...xs]).toEqual([...xs].sort((a, b) => a - b));
   });

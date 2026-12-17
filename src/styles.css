@@ -130,10 +130,9 @@ button.big:active {
   width: 100%;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .quarter {
+/* Reduced motion: set by the phone's setting, or the Animations switch in Grown-ups. */
+html[data-motion='reduce'] .quarter {
     transition: none;
-  }
 }
 
 .length {
@@ -326,16 +325,14 @@ label.chip {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .sparkle,
-  .buddy,
-  .bubble {
+/* Reduced motion: set by the phone's setting, or the Animations switch in Grown-ups. */
+html[data-motion='reduce'] .sparkle,
+html[data-motion='reduce'] .buddy,
+html[data-motion='reduce'] .bubble {
     animation: none;
-  }
-
-  .bubbles {
+}
+html[data-motion='reduce'] .bubbles {
     display: none;
-  }
 }
 
 .creature {
@@ -418,10 +415,9 @@ button.friends span {
   color: #3d5f6b;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .buddy {
+/* Reduced motion: set by the phone's setting, or the Animations switch in Grown-ups. */
+html[data-motion='reduce'] .buddy {
     animation: none;
-  }
 }
 
 button.link {
@@ -633,20 +629,17 @@ input[type='date'] {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .sway,
-  .swim,
-  .rise {
+/* Reduced motion: set by the phone's setting, or the Animations switch in Grown-ups. */
+html[data-motion='reduce'] .sway,
+html[data-motion='reduce'] .swim,
+html[data-motion='reduce'] .rise {
     animation: none;
-  }
-
-  .rise {
+}
+html[data-motion='reduce'] .rise {
     display: none;
-  }
-
-  .swim {
+}
+html[data-motion='reduce'] .swim {
     transform: translate(300px, 60px);
-  }
 }
 
 /* Brushing screen: the water and reef show through; controls sit on white cards. */
@@ -911,15 +904,14 @@ input[type='date'] {
   flex: 1;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .scrubber,
-  .brush-tool,
-  .bug-body,
-  .moment-bob,
-  .scrub-creature,
-  .spark-on {
+/* Reduced motion: set by the phone's setting, or the Animations switch in Grown-ups. */
+html[data-motion='reduce'] .scrubber,
+html[data-motion='reduce'] .brush-tool,
+html[data-motion='reduce'] .bug-body,
+html[data-motion='reduce'] .moment-bob,
+html[data-motion='reduce'] .scrub-creature,
+html[data-motion='reduce'] .spark-on {
     animation: none;
-  }
 }
 
 /* Bathroom mode: calm, plain, no animation */
@@ -995,13 +987,14 @@ input[type='date'] {
   from { opacity: 1; transform: scale(0.4); }
   to { opacity: 0; transform: scale(1.6); }
 }
-@media (prefers-reduced-motion: reduce) {
-  .reveal-wait, .reveal-pop, .reveal-flash {
+/* Reduced motion: set by the phone's setting, or the Animations switch in Grown-ups. */
+html[data-motion='reduce'] .reveal-wait,
+html[data-motion='reduce'] .reveal-pop,
+html[data-motion='reduce'] .reveal-flash {
     animation: none;
-  }
-  .reveal-flash {
+}
+html[data-motion='reduce'] .reveal-flash {
     display: none;
-  }
 }
 
 /* Dress-up picker */
@@ -1047,10 +1040,9 @@ input[type='date'] {
   from { transform: translateX(0) scale(0.3); opacity: 1; }
   to { transform: translateX(110px) scale(1); opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .burst {
+/* Reduced motion: set by the phone's setting, or the Animations switch in Grown-ups. */
+html[data-motion='reduce'] .burst {
     display: none;
-  }
 }
 
 /* Reveal confetti */
@@ -1074,10 +1066,9 @@ input[type='date'] {
   from { transform: translateY(0); opacity: 1; }
   to { transform: translateY(320px) rotate(540deg); opacity: 0; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .confetti {
+/* Reduced motion: set by the phone's setting, or the Animations switch in Grown-ups. */
+html[data-motion='reduce'] .confetti {
     display: none;
-  }
 }
 
 /* Voice picker */
@@ -1149,4 +1140,28 @@ input[type='date'] {
   background: #e6eef2;
   color: #35566a;
   border: 2px solid #c3d6df;
+}
+
+/* Sound help on the brush screen */
+.sound-help {
+  margin: 4px 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #fff3c4;
+  color: #0b3a4d;
+  text-align: center;
+  font-size: 0.9rem;
+}
+.sound-help p {
+  margin: 4px 0 0;
+}
+
+.notice {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #fff3c4;
+  color: #0b3a4d;
+  font-size: 0.9rem;
+  text-align: center;
 }

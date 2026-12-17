@@ -4,6 +4,7 @@ import { BATHROOM_KEY, EMPTY_BATHROOM, loadBathroom, saveBathroom } from './bath
 import { loadVoiceSettings, saveVoiceSettings, DEFAULT_VOICE } from './voice';
 import { loadWorn, saveWorn } from './dressup';
 import { loadData, saveData, addBrush, emptyData } from './store';
+import { loadMotion, saveMotion } from './motion';
 import { loadLength, loadSound, saveLength, saveSound } from '../settings';
 
 // Every source file, so a new storage key cannot be added without wiping it.
@@ -28,8 +29,9 @@ describe('wipeEverything', () => {
     saveVoiceSettings({ voiceURI: 'Samantha', rate: 0.7 }, s);
     saveLength({ sideSeconds: 25, ramp: true, rampStart: '2026-01-01' }, s);
     saveSound({ music: false, voice: false }, s);
+    saveMotion('on', s);
     s.setItem('brush-quest:session-seconds', '60');
-    expect(s.m.size).toBeGreaterThanOrEqual(6);
+    expect(s.m.size).toBeGreaterThanOrEqual(7);
 
     wipeEverything(s);
 
@@ -40,6 +42,7 @@ describe('wipeEverything', () => {
     expect(loadVoiceSettings(s)).toEqual(DEFAULT_VOICE);
     expect(loadLength(s).sideSeconds).toBe(15);
     expect(loadSound(s)).toEqual({ music: true, voice: true });
+    expect(loadMotion(s)).toBe('auto');
   });
 
   it('knows every storage key used in the code', () => {
@@ -48,7 +51,7 @@ describe('wipeEverything', () => {
       if (file.endsWith('.test.ts') || file.endsWith('.test.tsx')) continue;
       for (const m of text.matchAll(/['"`](brush-quest:[a-z-]+)['"`]/g)) used.add(m[1] as string);
     }
-    expect(used.size).toBeGreaterThanOrEqual(7);
+    expect(used.size).toBeGreaterThanOrEqual(8);
     for (const key of used) expect(ALL_KEYS as readonly string[]).toContain(key);
     expect(ALL_KEYS).toContain(BATHROOM_KEY);
   });
