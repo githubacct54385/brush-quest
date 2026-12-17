@@ -21,6 +21,7 @@ import { formatSide } from './settings';
 import { HomeSummary } from './screens/HomeSummary';
 import { BathroomScreen } from './screens/BathroomScreen';
 import { addEntry, loadBathroom, saveBathroom, type BathroomData } from './core/bathroom';
+import { loadWorn, saveWorn, wear, type Worn } from './core/dressup';
 import { RevealScreen } from './screens/RevealScreen';
 import { revealsFor } from './core/reveal';
 import { ResultScreen } from './screens/ResultScreen';
@@ -46,6 +47,11 @@ export function App() {
   const [data, setData] = useState(loadData);
   const [result, setResult] = useState<Result | null>(null);
   const [soundOpts, setSoundOpts] = useState(loadSound);
+  const [worn, setWorn] = useState<Worn>(loadWorn);
+  const changeWorn = (next: Worn) => {
+    setWorn(next);
+    saveWorn(next);
+  };
   const [bathroom, setBathroom] = useState<BathroomData>(loadBathroom);
   const changeBathroom = (next: BathroomData) => {
     setBathroom(next);
@@ -124,7 +130,7 @@ export function App() {
       />
     );
   }
-  if (screen === 'collection') return <CollectionScreen progress={progress} onBack={() => setScreen('home')} />;
+  if (screen === 'collection') return <CollectionScreen progress={progress} worn={worn} onWear={(id, i) => changeWorn(wear(worn, id, i))} onBack={() => setScreen('home')} />;
   if (screen === 'reveal' && result) {
     return <RevealScreen reveals={revealsFor(result.events)} onDone={() => setScreen('result')} />;
   }
