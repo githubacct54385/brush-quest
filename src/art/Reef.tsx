@@ -58,6 +58,20 @@ export function Reef() {
           <path d="M14 0 L2 -8 L2 8z" fill="#ff8c42" />
           <circle cx="38" cy="-2" r="1.8" fill="#0b3a4d" />
         </g>
+
+        {/* A smaller, slower fish further back, also facing right. */}
+        <g transform="translate(0 -24) scale(0.7)">
+          <g class="swim swim-2">
+            <path d="M14 0 Q30 -10 46 0 Q30 10 14 0z" fill="#ff7a9a" />
+            <path d="M14 0 L2 -8 L2 8z" fill="#e0527a" />
+            <circle cx="38" cy="-2" r="1.8" fill="#0b3a4d" />
+          </g>
+        </g>
+
+        {/* Bubbles drifting up from the seaweed. */}
+        <circle class="rise r1" cx="104" cy="110" r="3" fill="none" stroke="#e8fbff" stroke-width="1.5" />
+        <circle class="rise r2" cx="268" cy="112" r="2.2" fill="none" stroke="#e8fbff" stroke-width="1.5" />
+        <circle class="rise r3" cx="352" cy="108" r="3.4" fill="none" stroke="#e8fbff" stroke-width="1.5" />
       </svg>
     </div>
   );

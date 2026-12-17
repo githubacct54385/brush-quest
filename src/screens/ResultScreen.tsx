@@ -30,6 +30,15 @@ export function ResultScreen({
   const lines = events.map(describeEvent).filter((l): l is string => l !== null);
   return (
     <section class="phone">
+      {!alreadyDone && (
+        <div class="burst" aria-hidden="true">
+          {Array.from({ length: 12 }, (_, i) => (
+            <span key={i} style={{ rotate: `${i * 30}deg` }}>
+              <i />
+            </span>
+          ))}
+        </div>
+      )}
       <h1>All done!</h1>
       <p>Great brushing. Your teeth are sparkling.</p>
       {alreadyDone && (

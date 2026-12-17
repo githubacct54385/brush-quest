@@ -13,4 +13,11 @@ describe('reef fish', () => {
     expect(xs.length).toBeGreaterThanOrEqual(2);
     expect([...xs]).toEqual([...xs].sort((a, b) => a - b));
   });
+
+  it('the second fish also faces the way it swims (tail left of eye)', () => {
+    const fish2 = src.slice(src.indexOf('swim swim-2'));
+    const tailX = Number(/L(\d+) -8 L\d+ 8z/.exec(fish2)?.[1]);
+    const eyeX = Number(/<circle cx="(\d+)"/.exec(fish2)?.[1]);
+    expect(tailX).toBeLessThan(eyeX);
+  });
 });
