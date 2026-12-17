@@ -4,6 +4,10 @@
 
 A phone-first, offline PWA that helps kids build a toothbrushing habit. Spec coming in the first pull request.
 
+## Screenshots
+
+Coming once the brushing screens exist. Tracked in #26.
+
 ## Development
 
 ```
