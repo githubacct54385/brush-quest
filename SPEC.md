@@ -146,6 +146,17 @@ Unlock order, forms and thresholds are defined in the Rewards section. Every cre
 - Music and sounds must be freely licensed or generated. Record the licence in the repo.
 - Creature and accessory art must be original or freely licensed.
 
+## Security
+The site must be safe to host publicly: no one can use it to mine crypto, run unwanted code, or take over the site or repo. See SECURITY.md for the owner checklist.
+
+- **Content Security Policy** via a meta tag (GitHub Pages cannot set headers): scripts and styles from the site only, no inline or eval scripts, no third-party scripts, fonts or analytics, no form posts, no base tag. The build fails if this regresses (`npm run check:security`).
+- **No third-party code at runtime.** Anything external would need Subresource Integrity and a CSP change, and is avoided.
+- **Dependencies:** as few as possible (Preact only at runtime), pinned exactly, lockfile committed, install scripts disabled, `npm audit` in CI, Dependabot for npm and Actions.
+- **CI and deploy:** GitHub Actions pinned to commit SHAs, least-privilege permissions per job, no stored git credentials, CodeQL scanning. Deploys only from `main`.
+- **Repository:** branch protection on `main` (pull request and passing checks required, no force pushes), two-factor authentication, secret scanning with push protection. These are owner settings, listed in SECURITY.md.
+- **Service worker** (issue for offline support): narrow scope (the app path only), cache only the app's own same-origin files, versioned caches that are cleaned on update, never cache or serve anything cross-origin.
+- **Local data:** everything is read from localStorage or IndexedDB as untrusted input: validate and fall back to defaults on corrupt data, never use `innerHTML` with stored values, and cap sizes on import. Exported files are validated the same way on import.
+
 ## CI/CD
 - Public repo. GitHub Actions only.
 - **CI** on every pull request and push to main: install, lint, type-check, test, build.
