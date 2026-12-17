@@ -1,0 +1,141 @@
+import { musicStep, stepSeconds } from './core/music';
+import { QUARTERS, type SessionCue } from './core/session';
+
+export interface SoundOptions {
+  music: boolean;
+  voice: boolean;
+}
+
+/** Cue sounds as [frequency Hz, start offset s, length s]. All generated, nothing downloaded. */
+const CUES: Record<SessionCue['type'], Array<[number, number, number]>> = {
+  start: [[523.25, 0, 0.12], [659.25, 0.12, 0.12], [783.99, 0.24, 0.25]],
+  quarterChange: [[880, 0, 0.1], [1174.66, 0.12, 0.2]],
+  halfway: [[659.25, 0, 0.12], [783.99, 0.12, 0.12], [987.77, 0.24, 0.12], [1318.51, 0.36, 0.3]],
+  lastFive: [[1046.5, 0, 0.06], [1046.5, 0.25, 0.06]],
+  done: [[523.25, 0, 0.15], [659.25, 0.15, 0.15], [783.99, 0.3, 0.15], [1046.5, 0.45, 0.5]],
+};
+
+/** What the voice says, when voice cues are on. */
+export function voiceText(cue: SessionCue): string | null {
+  switch (cue.type) {
+    case 'start':
+      return QUARTERS[0].label;
+    case 'quarterChange':
+      return QUARTERS[cue.quarter].label;
+    case 'halfway':
+      return 'Halfway there!';
+    case 'done':
+      return 'All done! Great job!';
+    default:
+      return null;
+  }
+}
+
+/** Plays all brushing sound. Must be unlocked from a tap, as phones require. */
+export class Sound {
+  private ctx: AudioContext | null = null;
+  private master: GainNode | null = null;
+  private timer: ReturnType<typeof setInterval> | null = null;
+  private step = 0;
+  private nextTime = 0;
+  private quarter = 0;
+  muted = false;
+
+  constructor(private opts: SoundOptions) {}
+
+  setOptions(opts: SoundOptions) {
+    this.opts = opts;
+  }
+
+  /** Call from a tap handler. */
+  unlock() {
+    if (!this.ctx) {
+      const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!Ctor) return;
+      this.ctx = new Ctor();
+      this.master = this.ctx.createGain();
+      this.master.gain.value = 0.5;
+      this.master.connect(this.ctx.destination);
+    }
+    void this.ctx.resume();
+  }
+
+  setMuted(muted: boolean) {
+    this.muted = muted;
+    if (this.master) this.master.gain.value = muted ? 0 : 0.5;
+    if (muted && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+  }
+
+  private tone(freq: number, at: number, length: number, type: OscillatorType, volume: number) {
+    if (!this.ctx || !this.master) return;
+    const osc = this.ctx.createOscillator();
+    const gain = this.ctx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.0001, at);
+    gain.gain.exponentialRampToValueAtTime(volume, at + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, at + length);
+    osc.connect(gain).connect(this.master);
+    osc.start(at);
+    osc.stop(at + length + 0.05);
+  }
+
+  cue(cue: SessionCue) {
+    if (this.ctx && !this.muted) {
+      const t = this.ctx.currentTime + 0.01;
+      for (const [freq, offset, length] of CUES[cue.type]) this.tone(freq, t + offset, length, 'sine', 0.35);
+    }
+    const text = voiceText(cue);
+    if (text && this.opts.voice && !this.muted && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+    }
+  }
+
+  setQuarter(quarter: number) {
+    this.quarter = quarter;
+  }
+
+  startMusic() {
+    if (!this.ctx || !this.opts.music || this.timer) return;
+    this.nextTime = this.ctx.currentTime + 0.1;
+    this.timer = setInterval(() => this.schedule(), 100);
+  }
+
+  private schedule() {
+    if (!this.ctx) return;
+    while (this.nextTime < this.ctx.currentTime + 0.3) {
+      const { melody, bass } = musicStep(this.step);
+      const len = stepSeconds(this.quarter);
+      if (melody !== null) this.tone(melody, this.nextTime, len * 0.9, 'triangle', 0.12);
+      if (bass !== null) this.tone(bass, this.nextTime, len * 1.8, 'sine', 0.1);
+      this.nextTime += len;
+      this.step += 1;
+    }
+  }
+
+  stopMusic() {
+    if (this.timer) clearInterval(this.timer);
+    this.timer = null;
+  }
+
+  /** Pause everything (timer paused). */
+  suspend() {
+    this.stopMusic();
+    if (this.ctx) void this.ctx.suspend();
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  }
+
+  resume() {
+    if (this.ctx) void this.ctx.resume();
+    this.startMusic();
+  }
+
+  close() {
+    this.stopMusic();
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    if (this.ctx) void this.ctx.close();
+    this.ctx = null;
+    this.master = null;
+  }
+}
