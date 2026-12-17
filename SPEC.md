@@ -68,6 +68,29 @@ Every day in the table also gives a sticker and (with both brushes) an accessory
 
 Later milestones fill the remaining slots (for example day 75, 100, 150, 200 and 365). The 12 starter creatures below are assigned to milestones in this order: Chompy, Sparkle Snail, Bubblebop, Minty Moth, Gleamfin, Fuzzbeam, Twirlfox, then the rest.
 
+## Brushing experience
+Goal: two minutes should feel like a short game, not a chore. Everything works offline, and all audio is original, generated in the app, or royalty-free with the licence recorded (no copyrighted songs).
+
+- **Music:** a few upbeat original loops (about 2 minutes each, or seamless loops) that pick up in energy for each quarter. The parent picks a track or lets it rotate. Music ducks briefly under sound cues.
+- **Stage per quarter:** each of the four quarters of the mouth is a short "stage". The screen shows a big mouth diagram with the current quarter highlighted, and his current buddy creature "brushing" along with him in the matching spot.
+- **Visible countdown:** a large ring or bar for the 30 seconds of the current quarter, and four progress dots for the whole brush. A big number shows in the last 5 seconds.
+- **Animation:** the creature bounces, sparkles appear on the highlighted teeth, and bubbles float up while the timer runs. Animations use CSS/SVG so they run smoothly offline, and respect the device's reduced-motion setting.
+- **Sound cues:** short cheerful sounds for starting, switching quarter ("switch!" chime), halfway, the last 5 seconds, and finishing. Optional recorded or synthesised voice cues ("top left!") so he does not need to read. Cues are original or generated with the Web Audio API.
+- **Encouragement:** friendly messages from the creature at key moments. No scolding.
+- **Pause:** a big, obvious pause button. Pausing freezes the timer, music and animation and shows a calm screen with Resume and Stop. Resuming continues from the same second.
+- **Finish:** a short celebration, a rewards summary (sticker, accessory, level-up or unlock), then the spit step if enabled.
+- **Offline:** audio and art are precached by the service worker. Audio starts after a tap, so mobile autoplay rules are met.
+- **Parent controls:** volume, music on/off, voice cues on/off, reduced motion.
+
+## Creature reveal screen
+Shown whenever a new creature unlocks, including the starter on the first brush.
+1. Dark silhouette of the creature on a glowing background.
+2. A short drumroll (about 2 seconds).
+3. A bright flash.
+4. The creature pops in with its name and a cheer.
+5. Rarer creatures get a longer, fancier reveal: a longer drumroll, more flashes, confetti and a bigger fanfare.
+Level-ups to a new form use a shorter version of the same reveal. The reveal can be skipped with a tap after the first second, and respects reduced motion.
+
 ## Creature collection
 Original collectible creatures unlocked at streak milestones and levelled up by continued brushing. Concepts below are AI-generated starters, deliberately generic and unlike any existing franchise character. Names and details can change. Art is simple original SVG so it works offline.
 

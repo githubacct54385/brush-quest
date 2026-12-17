@@ -18,3 +18,6 @@
 16. Original art and naming guidelines: no Minecraft, Pokemon or Lego names or assets; create original creature art
 17. Creature collection: unlock rules and collection screen for the starter set of ~12 original creatures, each with 2 or 3 forms
 18. Create original SVG art for the starter creatures, 2 or 3 forms each (simple, offline-friendly, no resemblance to existing characters)
+19. Brushing experience: per-quarter stage visuals, mouth diagram, countdown ring, creature animation, encouragement messages
+20. Sound cues and voice cues (generated or royalty-free), music energy per quarter, ducking
+21. Creature reveal screen: silhouette, drumroll, flash, pop-in with name and cheer; longer reveal for rare creatures; short version for level-ups
