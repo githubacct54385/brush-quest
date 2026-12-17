@@ -1,7 +1,7 @@
-import type { BathroomData } from '../core/bathroom';
+import { removeBathroomDays, type BathroomData } from '../core/bathroom';
 import { useState } from 'preact/hooks';
 import { VoicePicker } from './VoicePicker';
-import { ImportError, addBrush, clearAll, daySummaries, exportData, importData, localDateKey, removeDays, type BrushData } from '../core/store';
+import { ImportError, addBrush, daySummaries, exportData, importData, localDateKey, removeDays, type BrushData } from '../core/store';
 import type { Slot } from '../core/rewards';
 import { RAMP_EVERY_DAYS, SIDE_OPTIONS, totalSeconds, type LengthSettings } from '../core/length';
 import { formatSide, type SoundSettings } from '../settings';
@@ -32,6 +32,7 @@ export function ParentScreen({
   onLength,
   onSound,
   onData,
+  onWipe,
   onBack,
 }: {
   data: BrushData;
@@ -43,10 +44,13 @@ export function ParentScreen({
   onLength: (l: LengthSettings) => void;
   onSound: (s: SoundSettings) => void;
   onData: (d: BrushData) => void;
+  /** Deletes everything stored on the device (brushes, bathroom, dress-up and all settings). */
+  onWipe: () => void;
   onBack: () => void;
 }) {
   const [selected, setSelected] = useState<string[]>([]);
   const [confirm, setConfirm] = useState<Confirm>(null);
+  const [wipes, setWipes] = useState(0);
   const [message, setMessage] = useState('');
   const [addDate, setAddDate] = useState(localDateKey(new Date()));
   const days = daySummaries(data);
@@ -57,13 +61,15 @@ export function ParentScreen({
 
   const deleteSelected = () => {
     onData(removeDays(data, selected));
+    onBathroom(removeBathroomDays(bathroom, selected));
     setMessage(`Deleted ${selected.length} ${selected.length === 1 ? 'day' : 'days'}.`);
     setSelected([]);
     setConfirm(null);
   };
 
   const deleteAll = () => {
-    onData(clearAll());
+    onWipe();
+    setWipes((n) => n + 1);
     setMessage('All data deleted.');
     setSelected([]);
     setConfirm(null);
@@ -141,7 +147,7 @@ export function ParentScreen({
         ))}
       </fieldset>
 
-      <VoicePicker />
+      <VoicePicker key={wipes} />
 
       <h2>Bathroom mode</h2>
       <p>
@@ -195,7 +201,7 @@ export function ParentScreen({
       {confirm === 'selected' && (
         <div class="confirm" role="alertdialog" aria-label="Confirm delete">
           <p>
-            Delete {selected.length} {selected.length === 1 ? 'day' : 'days'} of brushing? His streak and friends are recalculated from what is left.
+            Delete {selected.length} {selected.length === 1 ? 'day' : 'days'} of brushing, and any bathroom entries on those days? His streak and friends are recalculated from what is left.
             This cannot be undone.
           </p>
           <button class="chip danger" onClick={deleteSelected}>
@@ -237,7 +243,11 @@ export function ParentScreen({
       </button>
       {confirm === 'all' && (
         <div class="confirm" role="alertdialog" aria-label="Confirm delete all">
-          <p>Delete every brush, friend and reward? This cannot be undone. Save a backup first if you may want it back.</p>
+          <p>
+            Delete everything stored on this device: every brush, friend, sticker and accessory, the bathroom log, and your
+            settings (length, sound, voice)? This cannot be undone. Save a backup first if you may want the brushing back;
+            the backup does not include the bathroom log or settings.
+          </p>
           <button class="chip danger" onClick={deleteAll}>
             Yes, delete everything
           </button>
