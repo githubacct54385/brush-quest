@@ -1,9 +1,11 @@
 import { useMemo, useRef, useState } from 'preact/hooks';
 import { APP_NAME } from './appInfo';
 import { Sound } from './audio';
+import { SIDE_OPTIONS, effectiveSideSeconds, totalSeconds } from './core/length';
 import { computeProgress, type RewardEvent } from './core/rewards';
 import {
   addBrush,
+  daySummaries,
   loadData,
   localDateKey,
   nextFreeSlot,
@@ -14,12 +16,14 @@ import { BrushScreen } from './screens/BrushScreen';
 import { CollectionScreen } from './screens/CollectionScreen';
 import { GateScreen } from './screens/GateScreen';
 import { ParentScreen } from './screens/ParentScreen';
+import type { LengthSettings } from './core/length';
+import { formatSide } from './settings';
 import { HomeSummary } from './screens/HomeSummary';
 import { ResultScreen } from './screens/ResultScreen';
 import {
-  loadSessionSeconds,
+  loadLength,
   loadSound,
-  saveSessionSeconds,
+  saveLength,
   saveSound,
 } from './settings';
 
@@ -33,7 +37,7 @@ interface Result {
 
 export function App() {
   const [screen, setScreen] = useState<Screen>('home');
-  const [seconds, setSeconds] = useState(loadSessionSeconds);
+  const [length, setLength] = useState(loadLength);
   const [data, setData] = useState(loadData);
   const [result, setResult] = useState<Result | null>(null);
   const [soundOpts, setSoundOpts] = useState(loadSound);
@@ -47,6 +51,11 @@ export function App() {
   };
 
   const today = localDateKey(new Date());
+  const side = useMemo(() => effectiveSideSeconds(length, daySummaries(data)), [length, data]);
+  const changeLength = (next: LengthSettings) => {
+    setLength(next);
+    saveLength(next);
+  };
   const progress = useMemo(() => computeProgress(data.log, today), [data, today]);
 
   const completeBrush = () => {
@@ -73,19 +82,17 @@ export function App() {
 
   if (screen === 'brush' && sound.current) {
     const newest = progress.creatures[progress.creatures.length - 1];
-    return <BrushScreen sound={sound.current} buddy={newest && { id: newest.id, form: newest.form }} totalSeconds={seconds} onExit={() => setScreen('home')} onComplete={completeBrush} />;
+    return <BrushScreen sound={sound.current} buddy={newest && { id: newest.id, form: newest.form }} totalSeconds={totalSeconds(side)} onExit={() => setScreen('home')} onComplete={completeBrush} />;
   }
   if (screen === 'gate') return <GateScreen onPass={() => setScreen('parent')} onBack={() => setScreen('home')} />;
   if (screen === 'parent') {
     return (
       <ParentScreen
         data={data}
-        seconds={seconds}
+        length={length}
+        side={side}
         sound={soundOpts}
-        onSeconds={(s) => {
-          setSeconds(s);
-          saveSessionSeconds(s);
-        }}
+        onLength={changeLength}
         onSound={(s) => {
           setSoundOpts(s);
           saveSound(s);
@@ -107,6 +114,23 @@ export function App() {
       <button class="big" onClick={startBrush}>
         Brush
       </button>
+      <div class="side-pick">
+        <p>
+          {side} seconds each side · {totalSeconds(side)} seconds in all
+        </p>
+        <div class="row">
+          {SIDE_OPTIONS.map((s) => (
+            <button
+              key={s}
+              class={s === side ? 'chip chip-on' : 'chip'}
+              aria-pressed={s === side}
+              onClick={() => changeLength({ ...length, sideSeconds: s, rampStart: length.ramp ? today : null })}
+            >
+              {formatSide(s)}
+            </button>
+          ))}
+        </div>
+      </div>
       <HomeSummary progress={progress} onCollection={() => setScreen('collection')} />
       <button class="link" onClick={() => setScreen('gate')}>
         Grown-ups

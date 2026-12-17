@@ -526,3 +526,18 @@ input[type='date'] {
   border-radius: 12px;
   font: inherit;
 }
+
+.side-pick {
+  margin-top: 16px;
+  color: #55638a;
+  font-size: 0.9rem;
+}
+
+.side-pick .row {
+  justify-content: center;
+}
+
+.side-pick .chip {
+  min-width: 48px;
+  margin: 0;
+}

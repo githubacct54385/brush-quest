@@ -1,39 +1,47 @@
-import { DEFAULT_TOTAL_SECONDS } from './core/session';
-
-/** Total brush lengths a parent can pick, for easing up toward 2 minutes. */
-export const SESSION_LENGTH_OPTIONS = [30, 60, 90, 120] as const;
-
-const KEY = 'brush-quest:session-seconds';
+import { isDateKey } from './core/store';
+import { DEFAULT_LENGTH, isSideOption, nearestSideOption, type LengthSettings } from './core/length';
 
 export interface KeyValueStore {
   getItem(key: string): string | null;
   setItem(key: string, value: string): void;
 }
 
-export function isValidLength(n: number): boolean {
-  return (SESSION_LENGTH_OPTIONS as readonly number[]).includes(n);
-}
+const LENGTH_KEY = 'brush-quest:length';
+/** Older versions saved the total seconds under this key (30, 60, 90 or 120). */
+const LEGACY_KEY = 'brush-quest:session-seconds';
 
-export function loadSessionSeconds(store: KeyValueStore = localStorage): number {
+export function loadLength(store: KeyValueStore = localStorage): LengthSettings {
   try {
-    const n = Number(store.getItem(KEY));
-    return isValidLength(n) ? n : DEFAULT_TOTAL_SECONDS;
+    const raw = store.getItem(LENGTH_KEY);
+    if (raw !== null) {
+      const v = JSON.parse(raw) as Record<string, unknown> | null;
+      if (v && typeof v === 'object') {
+        return {
+          sideSeconds: isSideOption(v.sideSeconds) ? v.sideSeconds : DEFAULT_LENGTH.sideSeconds,
+          ramp: v.ramp === true,
+          rampStart: isDateKey(v.rampStart) ? v.rampStart : null,
+        };
+      }
+    }
+    const legacy = Number(store.getItem(LEGACY_KEY));
+    if (legacy > 0) return { ...DEFAULT_LENGTH, sideSeconds: nearestSideOption(legacy / 4) };
+    return DEFAULT_LENGTH;
   } catch {
-    return DEFAULT_TOTAL_SECONDS;
+    return DEFAULT_LENGTH;
   }
 }
 
-export function saveSessionSeconds(seconds: number, store: KeyValueStore = localStorage): void {
-  if (!isValidLength(seconds)) throw new RangeError(`Unsupported session length: ${seconds}`);
+export function saveLength(s: LengthSettings, store: KeyValueStore = localStorage): void {
+  if (!isSideOption(s.sideSeconds)) throw new RangeError(`Unsupported length: ${s.sideSeconds}`);
   try {
-    store.setItem(KEY, String(seconds));
+    store.setItem(LENGTH_KEY, JSON.stringify({ sideSeconds: s.sideSeconds, ramp: s.ramp, rampStart: s.rampStart }));
   } catch {
     // Storage can be unavailable (private mode, full). The choice just won't persist.
   }
 }
 
-export function formatLength(seconds: number): string {
-  return seconds < 60 ? `${seconds}s` : seconds % 60 === 0 ? `${seconds / 60} min` : `${Math.floor(seconds / 60)}m ${seconds % 60}s`;
+export function formatSide(seconds: number): string {
+  return `${seconds}s`;
 }
 
 const SOUND_KEY = 'brush-quest:sound';
