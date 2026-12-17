@@ -20,7 +20,7 @@ import type { LengthSettings } from './core/length';
 import { formatSide } from './settings';
 import { HomeSummary } from './screens/HomeSummary';
 import { BathroomScreen } from './screens/BathroomScreen';
-import { addEntry, loadBathroom, saveBathroom, type BathroomData } from './core/bathroom';
+import { addEntry, loadBathroom, saveBathroom, totalBathroomStickers, type BathroomData } from './core/bathroom';
 import { RevealScreen } from './screens/RevealScreen';
 import { revealsFor } from './core/reveal';
 import { ResultScreen } from './screens/ResultScreen';
@@ -124,7 +124,7 @@ export function App() {
       />
     );
   }
-  if (screen === 'collection') return <CollectionScreen progress={progress} onBack={() => setScreen('home')} />;
+  if (screen === 'collection') return <CollectionScreen progress={progress} bonusStickers={totalBathroomStickers(bathroom.entries)} onBack={() => setScreen('home')} />;
   if (screen === 'reveal' && result) {
     return <RevealScreen reveals={revealsFor(result.events)} onDone={() => setScreen('result')} />;
   }
