@@ -14,7 +14,7 @@ export function SoundTest() {
     sound.current = s;
     s.unlock(); // inside the tap, so the phone allows sound
     s.cue({ type: 'done' });
-    speak('Sound is working!');
+    if (loadSound().voice) speak('Sound is working!');
     // Give the browser a moment to start the audio, then report what it says.
     setTimeout(() => {
       const state = s.state();

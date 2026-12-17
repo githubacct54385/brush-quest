@@ -1,5 +1,6 @@
 import { musicStep, stepSeconds } from './core/music';
 import { speak } from './speech';
+import { logAudio } from './core/audiolog';
 import { QUARTERS, type SessionCue } from './core/session';
 
 /** How long the finish chime is given to play before the audio is released. */
@@ -44,6 +45,8 @@ export class Sound {
   private nextTime = 0;
   private quarter = 0;
   muted = false;
+  /** True while the brush is paused: then we must not restart sound on our own. */
+  private paused = false;
   /** A silent looping <audio> element: on iPhones it moves audio to the media channel, which the silent switch does not mute. */
   private keepAlive: HTMLAudioElement | null = null;
 
@@ -51,6 +54,22 @@ export class Sound {
 
   setOptions(opts: SoundOptions) {
     this.opts = opts;
+    if (!opts.voice) this.cancelSpeech();
+  }
+
+  get voiceOn(): boolean {
+    return this.opts.voice;
+  }
+
+  /** Turn the spoken voice on or off while brushing. Returns the new options so they can be saved. */
+  setVoice(on: boolean): SoundOptions {
+    this.setOptions({ ...this.opts, voice: on });
+    return this.opts;
+  }
+
+  /** Stops any speech, but only touches the speech engine if the voice is on (so Voice off never calls it). */
+  private cancelSpeech() {
+    if (this.opts.voice && 'speechSynthesis' in window) window.speechSynthesis.cancel();
   }
 
   /**
@@ -84,6 +103,10 @@ export class Sound {
       this.master.gain.value = 0.5;
       this.master.connect(this.ctx.destination);
     }
+    this.ctx.onstatechange = () => logAudio(`ctx state -> ${this.ctx?.state}`);
+    this.keepAlive?.addEventListener('pause', () => logAudio('keepAlive paused'));
+    this.keepAlive?.addEventListener('play', () => logAudio('keepAlive playing'));
+    logAudio(`unlock: ${this.snapshot()}`);
     void this.ctx.resume();
     try {
       const blip = this.ctx.createBufferSource();
@@ -109,7 +132,7 @@ export class Sound {
   setMuted(muted: boolean) {
     this.muted = muted;
     if (this.master) this.master.gain.value = muted ? 0 : 0.5;
-    if (muted && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+    if (muted) this.cancelSpeech();
   }
 
   private tone(freq: number, at: number, length: number, type: OscillatorType, volume: number) {
@@ -126,18 +149,46 @@ export class Sound {
     osc.stop(at + length + 0.05);
   }
 
+  /** One-line picture of the audio right now, for the debug log. */
+  private snapshot(): string {
+    const speaking = typeof window !== 'undefined' && 'speechSynthesis' in window && this.opts.voice ? window.speechSynthesis.speaking : false;
+    return `ctx=${this.ctx?.state ?? 'none'} keepAlive=${this.keepAlive ? (this.keepAlive.paused ? 'paused' : 'playing') : 'none'} speaking=${speaking} music=${this.timer ? 'on' : 'off'} muted=${this.muted}`;
+  }
+
   cue(cue: SessionCue) {
+    logAudio(`cue ${cue.type}${'quarter' in cue ? ` q${cue.quarter + 1}` : ''}: ${this.snapshot()}`);
     if (this.ctx && !this.muted) {
       const t = this.ctx.currentTime + 0.01;
       for (const [freq, offset, length] of CUES[cue.type]) this.tone(freq, t + offset, length, 'sine', 0.35);
     }
     const text = voiceText(cue);
     if (text && this.opts.voice && !this.muted && 'speechSynthesis' in window) {
-      speak(text);
+      // iPhones can interrupt the audio while the voice talks, so bring sound back when it ends.
+      speak(text, undefined, () => {
+        logAudio(`voice ended: ${this.snapshot()}`);
+        this.recover();
+      });
+      setTimeout(() => {
+        logAudio(`300ms after voice started: ${this.snapshot()}`);
+        this.recover();
+      }, 300);
     }
   }
 
+  /**
+   * If the phone interrupted or suspended the audio (for example while the voice spoke), start it
+   * again: resume the context, restart the silent track, and let the music carry on from now.
+   */
+  recover() {
+    if (this.paused || !this.ctx) return;
+    if (this.ctx.state !== 'running' || this.keepAlive?.paused) logAudio(`recovering: ${this.snapshot()}`);
+    if (this.ctx.state !== 'running') void this.ctx.resume();
+    if (this.keepAlive?.paused) void this.keepAlive.play().catch(() => undefined);
+    if (this.timer && this.nextTime < this.ctx.currentTime) this.nextTime = this.ctx.currentTime + 0.1;
+  }
+
   setQuarter(quarter: number) {
+    if (quarter !== this.quarter) logAudio(`quarter ${quarter + 1}: ${this.snapshot()}`);
     this.quarter = quarter;
   }
 
@@ -149,6 +200,7 @@ export class Sound {
 
   private schedule() {
     if (!this.ctx) return;
+    if (this.ctx.state !== 'running') this.recover();
     while (this.nextTime < this.ctx.currentTime + 0.3) {
       const { melody, bass } = musicStep(this.step);
       const len = stepSeconds(this.quarter);
@@ -166,12 +218,14 @@ export class Sound {
 
   /** Pause everything (timer paused). */
   suspend() {
+    this.paused = true;
     this.stopMusic();
     if (this.ctx) void this.ctx.suspend();
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    this.cancelSpeech();
   }
 
   resume() {
+    this.paused = false;
     if (this.ctx) void this.ctx.resume();
     this.startMusic();
   }
@@ -202,7 +256,7 @@ export class Sound {
   close() {
     this.stopMusic();
     this.releaseKeepAlive(0);
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    this.cancelSpeech();
     if (this.ctx) void this.ctx.close();
     this.ctx = null;
     this.master = null;
