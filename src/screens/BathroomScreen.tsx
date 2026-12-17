@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
-import { LEVELS, STEPS, rewardFor, type BathroomData, type BathroomReward, type Level } from '../core/bathroom';
+import { LEVELS, rewardFor, type BathroomData, type BathroomReward, type Level } from '../core/bathroom';
 
-/** Quiet checklist, no timer, no sound, no animation. Ends with a short, skippable reward note. */
+/** Quiet single choice, no timer, no sound, no animation. Ends with a short, skippable reward note. */
 export function BathroomScreen({
   data,
   onSave,
@@ -11,7 +11,6 @@ export function BathroomScreen({
   onSave: (level: Level) => void;
   onBack: () => void;
 }) {
-  const [done, setDone] = useState<boolean[]>(STEPS.map(() => false));
   const [level, setLevel] = useState<Level | null>(null);
   const [reward, setReward] = useState<BathroomReward | null>(null);
 
@@ -40,22 +39,8 @@ export function BathroomScreen({
   return (
     <section class="phone bathroom">
       <h1>Bathroom</h1>
-      <ul class="checklist">
-        {STEPS.map((label, i) => (
-          <li key={label}>
-            <label>
-              <input
-                type="checkbox"
-                checked={done[i]}
-                onChange={() => setDone(done.map((v, j) => (j === i ? !v : v)))}
-              />{' '}
-              {label}
-            </label>
-          </li>
-        ))}
-      </ul>
       <fieldset class="length">
-        <legend>Grown-up: how much help today?</legend>
+        <legend>How much help today?</legend>
         {LEVELS.map((l) => (
           <button
             key={l.level}

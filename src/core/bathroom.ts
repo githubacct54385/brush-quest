@@ -11,8 +11,6 @@ export const LEVELS: { level: Level; label: string }[] = [
   { level: 5, label: 'All on my own, I tell a grown-up when done' },
 ];
 
-export const STEPS = ['I wiped', 'A grown-up checked', 'I flushed', 'I washed my hands'] as const;
-
 export interface BathroomEntry {
   date: string;
   level: Level;

@@ -31,7 +31,17 @@ function Detail({ def, owned, onBack }: { def: CreatureDef; owned: Progress['cre
   );
 }
 
-export function CollectionScreen({ progress, onBack }: { progress: Progress; onBack: () => void }) {
+export function CollectionScreen({
+  progress,
+  bonusStickers = 0,
+  onBack,
+}: {
+  progress: Progress;
+  /** Stickers earned in bathroom mode, added to the brushing stickers. */
+  bonusStickers?: number;
+  onBack: () => void;
+}) {
+  const stickerCount = Math.min(progress.stickers + bonusStickers, STICKER_POOL_SIZE);
   const [open, setOpen] = useState<string | null>(null);
   const byId = new Map(progress.creatures.map((c) => [c.id, c]));
   const openDef = CREATURES.find((c) => c.id === open);
@@ -66,10 +76,10 @@ export function CollectionScreen({ progress, onBack }: { progress: Progress; onB
       </ul>
       <h2>My stickers</h2>
       <p>
-        {Math.min(progress.stickers, STICKER_POOL_SIZE)} of {STICKER_POOL_SIZE}
+        {stickerCount} of {STICKER_POOL_SIZE}
       </p>
       <ul class="stickers">
-        {stickersOwned(Math.min(progress.stickers, STICKER_POOL_SIZE)).map((s) => (
+        {stickersOwned(stickerCount).map((s) => (
           <li key={s.index}>
             <StickerIcon shape={s.kind} hex={s.hex} label={s.name} />
           </li>
