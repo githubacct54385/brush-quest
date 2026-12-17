@@ -41,3 +41,11 @@ describe('bathroom storage', () => {
     expect(loadBathroom(s)).toEqual(EMPTY_BATHROOM);
   });
 });
+
+describe('bathroom stickers in the collection', () => {
+  it('totals what the entries earned, in order', () => {
+    expect(totalBathroomStickers([])).toBe(0);
+    // 1 (first) + 2 (level 4) + 1 + 2 + 1 (level 5 after 4: moved up) = per rewardFor
+    expect(totalBathroomStickers([e(2), e(4)])).toBe(1 + rewardFor(4, [e(2)]).stickers);
+  });
+});
