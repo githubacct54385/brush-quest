@@ -1,3 +1,4 @@
+import { CreatureArt } from './art/CreatureArt';
 import { QUARTERS } from './core/session';
 
 /** Mouth seen from the front: four quarters, the current one lit. */
@@ -37,10 +38,15 @@ export function MouthDiagram({ active }: { active: number }) {
   );
 }
 
-/** Friendly blob buddy that bounces while he brushes. Creature art comes later. */
-export function Buddy({ message }: { message: string }) {
+/** His newest creature (or a friendly blob before he has one) bounces while he brushes. */
+export function Buddy({ message, creature }: { message: string; creature?: { id: string; form: 1 | 2 | 3 } }) {
   return (
     <div class="buddy-wrap">
+      {creature ? (
+        <div class="buddy" aria-hidden="true">
+          <CreatureArt id={creature.id} form={creature.form} />
+        </div>
+      ) : (
       <svg class="buddy" viewBox="0 0 100 90" aria-hidden="true">
         <ellipse cx="50" cy="52" rx="38" ry="32" fill="#8fd3ff" />
         <circle cx="38" cy="46" r="6" fill="#23407a" />
@@ -49,6 +55,7 @@ export function Buddy({ message }: { message: string }) {
         <circle cx="64" cy="44" r="2" fill="#fff" />
         <path d="M36 62 Q50 76 64 62" fill="none" stroke="#23407a" stroke-width="4" stroke-linecap="round" />
       </svg>
+      )}
       <p class="buddy-says" role="status" aria-live="polite">
         {message}
       </p>

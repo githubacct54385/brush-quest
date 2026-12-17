@@ -13,6 +13,7 @@ import {
   saveData,
 } from './core/store';
 import { BrushScreen } from './screens/BrushScreen';
+import { CollectionScreen } from './screens/CollectionScreen';
 import { HomeSummary } from './screens/HomeSummary';
 import { ResultScreen } from './screens/ResultScreen';
 import {
@@ -24,7 +25,7 @@ import {
   saveSound,
 } from './settings';
 
-type Screen = 'home' | 'brush' | 'result';
+type Screen = 'home' | 'brush' | 'result' | 'collection';
 
 interface Result {
   events: RewardEvent[];
@@ -93,8 +94,10 @@ export function App() {
   };
 
   if (screen === 'brush' && sound.current) {
-    return <BrushScreen sound={sound.current} totalSeconds={seconds} onExit={() => setScreen('home')} onComplete={completeBrush} />;
+    const newest = progress.creatures[progress.creatures.length - 1];
+    return <BrushScreen sound={sound.current} buddy={newest && { id: newest.id, form: newest.form }} totalSeconds={seconds} onExit={() => setScreen('home')} onComplete={completeBrush} />;
   }
+  if (screen === 'collection') return <CollectionScreen progress={progress} onBack={() => setScreen('home')} />;
   if (screen === 'result' && result) {
     return <ResultScreen {...result} onDone={() => setScreen('home')} />;
   }
@@ -106,7 +109,7 @@ export function App() {
       <button class="big" onClick={startBrush}>
         Brush
       </button>
-      <HomeSummary progress={progress} />
+      <HomeSummary progress={progress} onCollection={() => setScreen('collection')} />
       <details class="grownups">
         <summary>Grown-ups</summary>
         <fieldset class="length">

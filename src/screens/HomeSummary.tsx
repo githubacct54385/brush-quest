@@ -1,7 +1,8 @@
+import { CreatureArt } from '../art/CreatureArt';
 import { CREATURES } from '../core/creatures';
 import type { Progress } from '../core/rewards';
 
-export function HomeSummary({ progress }: { progress: Progress }) {
+export function HomeSummary({ progress, onCollection }: { progress: Progress; onCollection: () => void }) {
   const next = progress.next;
   return (
     <section class="summary" aria-label="Your progress">
@@ -9,13 +10,12 @@ export function HomeSummary({ progress }: { progress: Progress }) {
         Streak: <strong>{progress.streak}</strong> {progress.streak === 1 ? 'day' : 'days'}
       </p>
       {progress.creatures.length > 0 && (
-        <ul class="friends">
+        <button class="friends" onClick={onCollection} aria-label="See my friends">
           {progress.creatures.map((c) => (
-            <li key={c.id}>
-              {CREATURES.find((d) => d.id === c.id)?.name} (form {c.form})
-            </li>
+            <CreatureArt key={c.id} id={c.id} form={c.form} label={CREATURES.find((d) => d.id === c.id)?.name} />
           ))}
-        </ul>
+          <span>My friends</span>
+        </button>
       )}
       {next && (
         <p class="next">

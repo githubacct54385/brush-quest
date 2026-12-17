@@ -20,11 +20,13 @@ const TICK_MS = 100;
 
 export function BrushScreen({
   sound,
+  buddy,
   onExit,
   onComplete,
   totalSeconds = DEFAULT_TOTAL_SECONDS,
 }: {
   sound: Sound;
+  buddy?: { id: string; form: 1 | 2 | 3 };
   onExit: () => void;
   onComplete: () => void;
   totalSeconds?: number;
@@ -106,7 +108,7 @@ export function BrushScreen({
           <span key={q.id} class={i <= quarter ? 'dot dot-on' : 'dot'} />
         ))}
       </p>
-      <Buddy message={session.status === 'paused' ? 'Take your time!' : message} />
+      <Buddy creature={buddy} message={session.status === 'paused' ? 'Take your time!' : message} />
       {session.status === 'paused' ? (
         <div class="pause-panel">
           <p>Paused</p>
