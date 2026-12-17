@@ -101,3 +101,9 @@ export function bathroomSummary(entries: readonly BathroomEntry[], today: string
     thisWeek: entries.filter((e) => e.date >= from && e.date <= today).length,
   };
 }
+
+/** Removes the bathroom entries for the given days (used when a grown-up deletes days). */
+export function removeBathroomDays(data: BathroomData, dates: readonly string[]): BathroomData {
+  const gone = new Set(dates);
+  return { ...data, entries: data.entries.filter((e) => !gone.has(e.date)) };
+}

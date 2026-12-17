@@ -1,0 +1,23 @@
+import { BATHROOM_KEY } from './bathroom';
+import { DRESSUP_KEY } from './dressup';
+import { STORAGE_KEY } from './store';
+import { VOICE_KEY } from './voice';
+import { LEGACY_KEY, LENGTH_KEY, SOUND_KEY } from '../settings';
+
+/** Every key Brush Quest stores on the device. A test checks that no key used in the code is missing here. */
+export const ALL_KEYS = [STORAGE_KEY, BATHROOM_KEY, DRESSUP_KEY, VOICE_KEY, LENGTH_KEY, LEGACY_KEY, SOUND_KEY] as const;
+
+export interface RemovableStore {
+  removeItem(key: string): void;
+}
+
+/** Deletes everything Brush Quest has stored on this device: brushes, bathroom log, dress-up, voice, length and sound settings. */
+export function wipeEverything(store: RemovableStore = localStorage): void {
+  for (const key of ALL_KEYS) {
+    try {
+      store.removeItem(key);
+    } catch {
+      // Keep going so one blocked key does not leave the rest behind.
+    }
+  }
+}

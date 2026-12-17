@@ -6,9 +6,9 @@ export interface KeyValueStore {
   setItem(key: string, value: string): void;
 }
 
-const LENGTH_KEY = 'brush-quest:length';
+export const LENGTH_KEY = 'brush-quest:length';
 /** Older versions saved the total seconds under this key (30, 60, 90 or 120). */
-const LEGACY_KEY = 'brush-quest:session-seconds';
+export const LEGACY_KEY = 'brush-quest:session-seconds';
 
 export function loadLength(store: KeyValueStore = localStorage): LengthSettings {
   try {
@@ -44,7 +44,7 @@ export function formatSide(seconds: number): string {
   return `${seconds}s`;
 }
 
-const SOUND_KEY = 'brush-quest:sound';
+export const SOUND_KEY = 'brush-quest:sound';
 
 export interface SoundSettings {
   music: boolean;

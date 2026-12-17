@@ -23,6 +23,7 @@ import { HomeSummary } from './screens/HomeSummary';
 import { BathroomScreen } from './screens/BathroomScreen';
 import { addEntry, loadBathroom, saveBathroom, totalBathroomStickers, type BathroomData } from './core/bathroom';
 import { loadWorn, saveWorn, wear, type Worn } from './core/dressup';
+import { wipeEverything } from './core/wipe';
 import { RevealScreen } from './screens/RevealScreen';
 import { revealsFor } from './core/reveal';
 import { ResultScreen } from './screens/ResultScreen';
@@ -93,6 +94,16 @@ export function App() {
     setScreen(revealsFor(events).length > 0 ? 'reveal' : 'result');
   };
 
+  // Deletes everything on the device, then reloads the defaults.
+  const wipeAll = () => {
+    wipeEverything();
+    setData(loadData());
+    setBathroom(loadBathroom());
+    setWorn(loadWorn());
+    setLength(loadLength());
+    setSoundOpts(loadSound());
+  };
+
   const changeData = (next: BrushData) => {
     setData(next);
     saveData(next);
@@ -127,6 +138,7 @@ export function App() {
           saveSound(s);
         }}
         onData={changeData}
+        onWipe={wipeAll}
         onBack={() => setScreen('home')}
       />
     );

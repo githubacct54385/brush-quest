@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bathroomSummary, addEntry, EMPTY_BATHROOM, loadBathroom, rewardFor, saveBathroom, totalBathroomStickers, type BathroomEntry } from './bathroom';
+import { bathroomSummary, removeBathroomDays, addEntry, EMPTY_BATHROOM, loadBathroom, rewardFor, saveBathroom, totalBathroomStickers, type BathroomEntry } from './bathroom';
 
 const e = (level: 1 | 2 | 3 | 4 | 5): BathroomEntry => ({ date: '2026-01-05', level });
 
@@ -62,5 +62,12 @@ describe('bathroomSummary', () => {
     ];
     // Jan 4 to Jan 10 counts: the 5th and the 10th.
     expect(bathroomSummary(entries, '2026-01-10')).toEqual({ last: 4, thisWeek: 2 });
+  });
+});
+
+describe('removeBathroomDays', () => {
+  it('drops entries on the deleted days and keeps the rest and the on/off setting', () => {
+    const data = { enabled: false, entries: [{ date: '2026-01-04', level: 2 as const }, { date: '2026-01-05', level: 3 as const }] };
+    expect(removeBathroomDays(data, ['2026-01-05'])).toEqual({ enabled: false, entries: [{ date: '2026-01-04', level: 2 }] });
   });
 });
