@@ -136,7 +136,7 @@ export function App() {
 
   if (screen === 'brush' && sound.current) {
     const newest = progress.creatures[progress.creatures.length - 1];
-    return <BrushScreen sound={sound.current} buddy={newest && { id: newest.id, form: newest.form }} totalSeconds={totalSeconds(side)} onExit={() => setScreen('home')} onComplete={completeBrush} />;
+    return <BrushScreen sound={sound.current} buddy={newest && { id: newest.id, form: newest.form }} totalSeconds={totalSeconds(side)} onVoice={(voice) => { const next = { ...soundOpts, voice }; setSoundOpts(next); saveSound(next); }} onExit={() => setScreen('home')} onComplete={completeBrush} />;
   }
   if (screen === 'bathroom') {
     return (

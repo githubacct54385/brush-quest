@@ -99,3 +99,29 @@ describe('Sound.recover', () => {
     vi.unstubAllGlobals();
   });
 });
+
+describe('Voice off', () => {
+  it('never touches the speech engine', () => {
+    vi.useFakeTimers();
+    const speechSynthesis = new Proxy({}, { get: () => { throw new Error('speechSynthesis was used'); } });
+    vi.stubGlobal('window', { speechSynthesis });
+    const sound = new Sound({ music: true, voice: false });
+    const inner = sound as unknown as { ctx: unknown };
+    inner.ctx = { state: 'running', currentTime: 0, resume: vi.fn(), suspend: vi.fn(() => Promise.resolve()), close: vi.fn(() => Promise.resolve()), createOscillator: vi.fn() };
+    expect(() => {
+      sound.cue({ type: 'quarterChange', quarter: 1 } as never);
+      sound.setMuted(true);
+      sound.suspend();
+      sound.resume();
+      sound.close();
+    }).not.toThrow();
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it('setVoice switches the voice on and off', () => {
+    const sound = new Sound({ music: true, voice: true });
+    expect(sound.setVoice(false)).toEqual({ music: true, voice: false });
+    expect(sound.voiceOn).toBe(false);
+  });
+});

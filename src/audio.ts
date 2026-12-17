@@ -53,6 +53,22 @@ export class Sound {
 
   setOptions(opts: SoundOptions) {
     this.opts = opts;
+    if (!opts.voice) this.cancelSpeech();
+  }
+
+  get voiceOn(): boolean {
+    return this.opts.voice;
+  }
+
+  /** Turn the spoken voice on or off while brushing. Returns the new options so they can be saved. */
+  setVoice(on: boolean): SoundOptions {
+    this.setOptions({ ...this.opts, voice: on });
+    return this.opts;
+  }
+
+  /** Stops any speech, but only touches the speech engine if the voice is on (so Voice off never calls it). */
+  private cancelSpeech() {
+    if (this.opts.voice && 'speechSynthesis' in window) window.speechSynthesis.cancel();
   }
 
   /**
@@ -111,7 +127,7 @@ export class Sound {
   setMuted(muted: boolean) {
     this.muted = muted;
     if (this.master) this.master.gain.value = muted ? 0 : 0.5;
-    if (muted && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+    if (muted) this.cancelSpeech();
   }
 
   private tone(freq: number, at: number, length: number, type: OscillatorType, volume: number) {
@@ -185,7 +201,7 @@ export class Sound {
     this.paused = true;
     this.stopMusic();
     if (this.ctx) void this.ctx.suspend();
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    this.cancelSpeech();
   }
 
   resume() {
@@ -220,7 +236,7 @@ export class Sound {
   close() {
     this.stopMusic();
     this.releaseKeepAlive(0);
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    this.cancelSpeech();
     if (this.ctx) void this.ctx.close();
     this.ctx = null;
     this.master = null;
