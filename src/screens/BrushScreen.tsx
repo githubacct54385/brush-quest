@@ -35,6 +35,7 @@ export function BrushScreen({
   const [session, setSession] = useState<Session>(() => startSession(createSession(totalSeconds)));
   const [message, setMessage] = useState('');
   const [muted, setMuted] = useState(sound.muted);
+  const [audio, setAudio] = useState(sound.state());
   const live = useRef(session);
   const last = useRef(performance.now());
 
@@ -62,6 +63,12 @@ export function BrushScreen({
     }, TICK_MS);
     return () => clearInterval(id);
   }, [running]);
+
+  // Phones sometimes keep audio blocked until another tap, so watch for it and offer a button.
+  useEffect(() => {
+    const id = setInterval(() => setAudio(sound.state()), 500);
+    return () => clearInterval(id);
+  }, []);
 
   const finished = useRef(false);
   useEffect(() => {
@@ -107,9 +114,23 @@ export function BrushScreen({
       <div class="dive-top">
         <h2 class="quarter-label">{QUARTERS[quarter].label}</h2>
         <button class="mute" aria-pressed={muted} onClick={toggleMute}>
-          {muted ? 'Sound off' : 'Sound on'}
+          {muted ? 'Sound off' : audio === 'running' ? 'Sound on' : 'Sound blocked'}
         </button>
       </div>
+      {!muted && audio !== 'running' && (
+        <div class="sound-help" role="status">
+          {audio === 'none' ? (
+            <p>This browser cannot play sound.</p>
+          ) : (
+            <>
+              <button class="chip" onClick={() => { sound.unlock(); setAudio(sound.state()); }}>
+                Tap to turn sound on
+              </button>
+              <p>Still silent? Turn the volume up and check the silent switch on the side of the phone.</p>
+            </>
+          )}
+        </div>
+      )}
       <ToothScene creature={helper} progress={quarterProgress(session)} paused={paused} quarter={quarter} />
       <div class="dive-row">
         <div class="mouth-card">

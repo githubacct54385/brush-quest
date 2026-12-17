@@ -44,6 +44,8 @@ export class Sound {
   private nextTime = 0;
   private quarter = 0;
   muted = false;
+  /** A silent looping <audio> element: on iPhones it moves audio to the media channel, which the silent switch does not mute. */
+  private keepAlive: HTMLAudioElement | null = null;
 
   constructor(private opts: SoundOptions) {}
 
@@ -51,8 +53,29 @@ export class Sound {
     this.opts = opts;
   }
 
-  /** Call from a tap handler. */
+  /**
+   * Call from a tap handler: phones only allow sound after a tap. This makes the audio session
+   * a "playback" one (so the iPhone silent switch does not mute it), starts the audio context
+   * with a silent blip, and speaks an empty phrase so later spoken cues are allowed too.
+   */
   unlock() {
+    const nav = navigator as Navigator & { audioSession?: { type: string } };
+    try {
+      if (nav.audioSession) nav.audioSession.type = 'playback';
+    } catch {
+      // Not supported: sound still works, just not past the silent switch.
+    }
+    if (!this.keepAlive && typeof Audio !== 'undefined') {
+      try {
+        const el = new Audio(`${import.meta.env.BASE_URL}silence.wav`);
+        el.loop = true;
+        el.volume = 0.01;
+        this.keepAlive = el;
+        void el.play().catch(() => undefined);
+      } catch {
+        // Best effort.
+      }
+    }
     if (!this.ctx) {
       const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (!Ctor) return;
@@ -62,6 +85,25 @@ export class Sound {
       this.master.connect(this.ctx.destination);
     }
     void this.ctx.resume();
+    try {
+      const blip = this.ctx.createBufferSource();
+      blip.buffer = this.ctx.createBuffer(1, 1, 22050);
+      blip.connect(this.ctx.destination);
+      blip.start(0);
+    } catch {
+      // Best effort.
+    }
+    if (this.opts.voice && 'speechSynthesis' in window) {
+      const hush = new SpeechSynthesisUtterance('');
+      hush.volume = 0;
+      window.speechSynthesis.speak(hush);
+    }
+  }
+
+  /** Is sound actually able to play? 'none' means this browser has no audio, 'blocked' means it is waiting for a tap. */
+  state(): 'running' | 'blocked' | 'none' {
+    if (!this.ctx) return 'none';
+    return this.ctx.state === 'running' ? 'running' : 'blocked';
   }
 
   setMuted(muted: boolean) {
@@ -140,15 +182,26 @@ export class Sound {
    */
   finish() {
     this.stopMusic();
+    this.releaseKeepAlive(FINISH_GRACE_MS);
     const ctx = this.ctx;
     this.ctx = null;
     this.master = null;
     if (ctx) setTimeout(() => void ctx.close(), FINISH_GRACE_MS);
   }
 
+  private releaseKeepAlive(afterMs: number) {
+    const el = this.keepAlive;
+    this.keepAlive = null;
+    if (!el) return;
+    const stop = () => el.pause();
+    if (afterMs > 0) setTimeout(stop, afterMs);
+    else stop();
+  }
+
   /** Stops everything right now, for example when he leaves with Stop. */
   close() {
     this.stopMusic();
+    this.releaseKeepAlive(0);
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     if (this.ctx) void this.ctx.close();
     this.ctx = null;

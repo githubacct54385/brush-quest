@@ -30,3 +30,40 @@ describe('Sound.finish', () => {
     vi.unstubAllGlobals();
   });
 });
+
+describe('Sound.unlock', () => {
+  const fakeCtx = (state: string) => ({
+    state,
+    resume: vi.fn(() => Promise.resolve()),
+    createGain: () => ({ gain: { value: 0 }, connect: vi.fn() }),
+    createBuffer: () => ({}),
+    createBufferSource: () => ({ connect: vi.fn(), start: vi.fn(), buffer: null }),
+    destination: {},
+    close: vi.fn(),
+  });
+  it('asks for a playback audio session, resumes audio and primes speech inside the tap', () => {
+    const speak = vi.fn();
+    const audioSession = { type: 'auto' };
+    const ctx = fakeCtx('suspended');
+    vi.stubGlobal('navigator', { audioSession });
+    vi.stubGlobal('SpeechSynthesisUtterance', class { constructor(public text: string) {} volume = 1; });
+    vi.stubGlobal('window', { AudioContext: function () { return ctx; }, speechSynthesis: { speak, cancel: vi.fn() } });
+    const sound = new Sound({ music: true, voice: true });
+    sound.unlock();
+    expect(audioSession.type).toBe('playback');
+    expect(ctx.resume).toHaveBeenCalled();
+    expect(speak).toHaveBeenCalledTimes(1);
+    expect(sound.state()).toBe('blocked');
+    ctx.state = 'running';
+    expect(sound.state()).toBe('running');
+    vi.unstubAllGlobals();
+  });
+  it('reports none when the browser has no audio', () => {
+    vi.stubGlobal('navigator', {});
+    vi.stubGlobal('window', {});
+    const sound = new Sound({ music: true, voice: true });
+    sound.unlock();
+    expect(sound.state()).toBe('none');
+    vi.unstubAllGlobals();
+  });
+});

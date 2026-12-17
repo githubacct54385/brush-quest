@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { APP_NAME } from './appInfo';
 import { Sound } from './audio';
 import { SIDE_OPTIONS, effectiveSideSeconds, totalSeconds } from './core/length';
@@ -23,6 +23,7 @@ import { HomeSummary } from './screens/HomeSummary';
 import { BathroomScreen } from './screens/BathroomScreen';
 import { addEntry, loadBathroom, saveBathroom, totalBathroomStickers, type BathroomData } from './core/bathroom';
 import { loadWorn, saveWorn, wear, type Worn } from './core/dressup';
+import { loadMotion, reduceMotion, saveMotion, type MotionSetting } from './core/motion';
 import { wipeEverything } from './core/wipe';
 import { RevealScreen } from './screens/RevealScreen';
 import { revealsFor } from './core/reveal';
@@ -49,6 +50,29 @@ export function App() {
   const [data, setData] = useState(loadData);
   const [result, setResult] = useState<Result | null>(null);
   const [soundOpts, setSoundOpts] = useState(loadSound);
+  const [motion, setMotion] = useState<MotionSetting>(loadMotion);
+  const [phoneReduces, setPhoneReduces] = useState(() => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false);
+  const [updateReady, setUpdateReady] = useState(false);
+  const changeMotion = (next: MotionSetting) => {
+    setMotion(next);
+    saveMotion(next);
+  };
+  // Animations follow the phone's Reduce Motion setting unless a grown-up turns them on.
+  useEffect(() => {
+    const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    const update = () => setPhoneReduces(mq?.matches ?? false);
+    mq?.addEventListener('change', update);
+    return () => mq?.removeEventListener('change', update);
+  }, []);
+  useEffect(() => {
+    document.documentElement.dataset.motion = reduceMotion(motion, phoneReduces) ? 'reduce' : 'full';
+  }, [motion, phoneReduces]);
+  // A new version has been downloaded in the background; offer a refresh on the home screen.
+  useEffect(() => {
+    const on = () => setUpdateReady(true);
+    window.addEventListener('bq-update-ready', on);
+    return () => window.removeEventListener('bq-update-ready', on);
+  }, []);
   const [worn, setWorn] = useState<Worn>(loadWorn);
   const changeWorn = (next: Worn) => {
     setWorn(next);
@@ -102,6 +126,7 @@ export function App() {
     setWorn(loadWorn());
     setLength(loadLength());
     setSoundOpts(loadSound());
+    setMotion(loadMotion());
   };
 
   const changeData = (next: BrushData) => {
@@ -132,6 +157,8 @@ export function App() {
         sound={soundOpts}
         bathroom={bathroom}
         onBathroom={changeBathroom}
+        motion={motion}
+        onMotion={changeMotion}
         onLength={changeLength}
         onSound={(s) => {
           setSoundOpts(s);
@@ -155,6 +182,22 @@ export function App() {
     <main class="phone">
       <h1>{APP_NAME}</h1>
       <p>Brush your teeth. Grow your creatures.</p>
+      {updateReady && (
+        <p class="notice" role="status">
+          A new version is ready.{' '}
+          <button class="chip" onClick={() => window.location.reload()}>
+            Refresh
+          </button>
+        </p>
+      )}
+      {phoneReduces && motion === 'auto' && (
+        <p class="notice" role="status">
+          Animations are off because this phone has Reduce Motion turned on.{' '}
+          <button class="chip" onClick={() => changeMotion('on')}>
+            Turn animations on
+          </button>
+        </p>
+      )}
       <HomeTiles
         progress={progress}
         bathroom={bathroom.entries}

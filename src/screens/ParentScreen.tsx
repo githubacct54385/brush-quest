@@ -1,5 +1,7 @@
 import { removeBathroomDays, type BathroomData } from '../core/bathroom';
 import { useState } from 'preact/hooks';
+import type { MotionSetting } from '../core/motion';
+import { SoundTest } from './SoundTest';
 import { VoicePicker } from './VoicePicker';
 import { ImportError, addBrush, daySummaries, exportData, importData, localDateKey, removeDays, type BrushData } from '../core/store';
 import type { Slot } from '../core/rewards';
@@ -29,6 +31,8 @@ export function ParentScreen({
   sound,
   bathroom,
   onBathroom,
+  motion,
+  onMotion,
   onLength,
   onSound,
   onData,
@@ -40,6 +44,8 @@ export function ParentScreen({
   side: number;
   sound: SoundSettings;
   bathroom: BathroomData;
+  motion: MotionSetting;
+  onMotion: (m: MotionSetting) => void;
   onBathroom: (b: BathroomData) => void;
   onLength: (l: LengthSettings) => void;
   onSound: (s: SoundSettings) => void;
@@ -146,6 +152,22 @@ export function ParentScreen({
           </button>
         ))}
       </fieldset>
+
+      <SoundTest />
+
+      <fieldset class="length">
+        <legend>Animations</legend>
+        <button class={motion === 'auto' ? 'chip chip-on' : 'chip'} aria-pressed={motion === 'auto'} onClick={() => onMotion('auto')}>
+          Follow my phone
+        </button>
+        <button class={motion === 'on' ? 'chip chip-on' : 'chip'} aria-pressed={motion === 'on'} onClick={() => onMotion('on')}>
+          Always on
+        </button>
+      </fieldset>
+      <p>
+        "Follow my phone" turns animations off if the phone has Reduce Motion (iPhone) or Remove animations (Android)
+        switched on in its accessibility settings.
+      </p>
 
       <VoicePicker key={wipes} />
 
