@@ -155,3 +155,37 @@ export class Sound {
     this.master = null;
   }
 }
+
+/**
+ * Plays a short list of notes on its own audio context and releases it afterwards (reveal sounds).
+ * Best effort: if the browser blocks audio, nothing happens. Returns a function that stops it early.
+ */
+export function playNotes(notes: Array<[number, number, number]>, volume = 0.3): () => void {
+  const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+  if (!Ctor || notes.length === 0) return () => undefined;
+  const ctx = new Ctor();
+  void ctx.resume();
+  const master = ctx.createGain();
+  master.gain.value = 0.5;
+  master.connect(ctx.destination);
+  const now = ctx.currentTime + 0.02;
+  let end = 0;
+  for (const [freq, offset, length] of notes) {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.0001, now + offset);
+    gain.gain.exponentialRampToValueAtTime(volume, now + offset + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + offset + length);
+    osc.connect(gain).connect(master);
+    osc.start(now + offset);
+    osc.stop(now + offset + length + 0.05);
+    end = Math.max(end, offset + length);
+  }
+  const timer = setTimeout(() => void ctx.close(), (end + 0.5) * 1000);
+  return () => {
+    clearTimeout(timer);
+    void ctx.close();
+  };
+}

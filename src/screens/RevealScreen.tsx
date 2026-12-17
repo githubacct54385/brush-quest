@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'preact/hooks';
 import { CreatureArt } from '../art/CreatureArt';
+import { playNotes } from '../audio';
 import type { Reveal } from '../core/reveal';
+import { CONFETTI_COLORS, confettiPieces, drumrollNotes, fanfareNotes } from '../core/revealfx';
 
 /** One creature reveal: silhouette and drumroll, a flash, then the creature pops in. Skippable after a second. */
-export function RevealScreen({ reveals, onDone }: { reveals: Reveal[]; onDone: () => void }) {
+export function RevealScreen({ reveals, sound, onDone }: { reveals: Reveal[]; sound: boolean; onDone: () => void }) {
   const [index, setIndex] = useState(0);
   const [shown, setShown] = useState(false);
   const [canSkip, setCanSkip] = useState(false);
@@ -13,13 +15,20 @@ export function RevealScreen({ reveals, onDone }: { reveals: Reveal[]; onDone: (
     if (!current) return;
     setShown(false);
     setCanSkip(false);
+    const stopDrumroll = sound ? playNotes(drumrollNotes(current.suspenseMs), 0.25) : () => undefined;
     const skip = setTimeout(() => setCanSkip(true), current.skipAfterMs);
     const pop = setTimeout(() => setShown(true), current.suspenseMs);
     return () => {
       clearTimeout(skip);
       clearTimeout(pop);
+      stopDrumroll();
     };
-  }, [index, current]);
+  }, [index, current, sound]);
+
+  useEffect(() => {
+    if (!shown || !current || !sound) return;
+    return playNotes(fanfareNotes(current.rare), 0.35);
+  }, [shown, current, sound]);
 
   useEffect(() => {
     if (!current) onDone();
@@ -33,6 +42,22 @@ export function RevealScreen({ reveals, onDone }: { reveals: Reveal[]; onDone: (
       <h1>{shown ? current.cheer : 'Something is happening...'}</h1>
       <div class={shown ? 'reveal-stage reveal-pop' : 'reveal-stage reveal-wait'}>
         {shown && <div class="reveal-flash" aria-hidden="true" />}
+        {shown && (
+          <div class="confetti" aria-hidden="true">
+            {confettiPieces(current.rare).map((p, i) => (
+              <span
+                key={i}
+                style={{
+                  left: `${p.left}%`,
+                  background: CONFETTI_COLORS[p.color] ?? '#fff',
+                  animationDelay: `${p.delay}s`,
+                  animationDuration: `${p.duration}s`,
+                  rotate: `${p.rotate}deg`,
+                }}
+              />
+            ))}
+          </div>
+        )}
         <CreatureArt id={current.creatureId} form={current.form} silhouette={!shown} />
       </div>
       {shown && <p class="reveal-name">{current.name}</p>}

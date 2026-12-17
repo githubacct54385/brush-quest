@@ -906,3 +906,30 @@ input[type='date'] {
     display: none;
   }
 }
+
+/* Reveal confetti */
+.confetti {
+  position: absolute;
+  inset: -40px -60px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.confetti span {
+  position: absolute;
+  top: -10px;
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  animation-name: confetti-fall;
+  animation-timing-function: ease-in;
+  animation-fill-mode: both;
+}
+@keyframes confetti-fall {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(320px) rotate(540deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .confetti {
+    display: none;
+  }
+}
