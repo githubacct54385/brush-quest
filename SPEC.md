@@ -91,6 +91,19 @@ Shown whenever a new creature unlocks, including the starter on the first brush.
 5. Rarer creatures get a longer, fancier reveal: a longer drumroll, more flashes, confetti and a bigger fanfare.
 Level-ups to a new form use a shorter version of the same reveal. The reveal can be skipped with a tap after the first second, and respects reduced motion.
 
+## Bathroom mode
+A second routine beside brushing. The home screen has two big options: **Brush** and **Bathroom**. Both feed the same creature collection.
+
+Brushing is active: he watches the screen and gets motivated while he brushes. Bathroom mode is the opposite: a quiet, low-pressure checklist that answers "did you do it or not". It has no timer and no animation pressure.
+
+- **Checklist steps (child taps each):** wiped, grown-up checked, flushed, washed hands. Steps can be tapped in any order and skipped. Wording is kid-friendly and tasteful.
+- **Independence level (parent records):** the parent sets how it went, for example "grown-up did it", "I did it with help", "I did it all by myself". The app tracks this over time so the parent can see growing independence. It is a log, not a grade.
+- **Rewards:** reward trying and steps done, never perfection. Any completed check-in gives a small reward (a sticker or a point for the creatures). Higher independence levels give a small extra cheer, but a lower level never loses anything. No shaming or negative language, ever.
+- **Streaks:** either routine can count toward streaks. Which one counts (brush, bathroom, or either) is parent-configurable. Default: brushing only, so bathroom use never creates pressure.
+- **Look and feel:** visually separate from brushing (calmer colours and no countdown), so it feels like a different thing.
+- **Privacy:** local only, like everything else. Bathroom entries are hidden from the collection and export unless the parent chooses to include them, and the parent can turn the mode off completely.
+- **Health note:** the app is a habit helper, not medical advice. A parent with any concern should talk to the pediatrician.
+
 ## Creature collection
 Original collectible creatures unlocked at streak milestones and levelled up by continued brushing. Concepts below are AI-generated starters, deliberately generic and unlike any existing franchise character. Names and details can change. Art is simple original SVG so it works offline.
 

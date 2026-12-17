@@ -21,3 +21,4 @@
 19. Brushing experience: per-quarter stage visuals, mouth diagram, countdown ring, creature animation, encouragement messages
 20. Sound cues and voice cues (generated or royalty-free), music energy per quarter, ducking
 21. Creature reveal screen: silhouette, drumroll, flash, pop-in with name and cheer; longer reveal for rare creatures; short version for level-ups
+22. Bathroom mode: home screen with Brush and Bathroom, simple checklist, independence level log, parent settings, privacy defaults
