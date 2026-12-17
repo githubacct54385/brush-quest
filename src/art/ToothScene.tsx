@@ -1,5 +1,6 @@
 import { CreatureArt } from './CreatureArt';
-import { PLAQUE_BUGS, bugsLeft } from '../core/scene';
+import { PLAQUE_BUGS, bugsLeft, creatureMove, quarterSide } from '../core/scene';
+import { QuarterMoment } from './QuarterMoment';
 
 // Where the plaque bugs sit on the tooth (viewBox 0 0 240 200).
 const SPOTS: Array<[number, number]> = [
@@ -51,14 +52,20 @@ export function ToothScene({
   creature,
   progress,
   paused,
+  quarter = 0,
 }: {
   creature: { id: string; form: 1 | 2 | 3 };
   progress: number;
   paused: boolean;
+  /** Which quarter of the mouth, 0 to 3. */
+  quarter?: number;
 }) {
   const left = bugsLeft(progress);
+  const side = quarterSide(quarter);
+  const move = creatureMove(progress);
   return (
-    <div class={paused ? 'scene scene-paused' : 'scene'} role="img" aria-label={`${left} plaque bugs left on the tooth`}>
+    <div class={`scene scene-q${side.right ? 'r' : 'l'}${side.bottom ? 'b' : 't'}${paused ? ' scene-paused' : ''}`} role="img" aria-label={`${left} plaque bugs left on the tooth`}>
+      <QuarterMoment quarter={quarter} />
       <svg class="tooth" viewBox="0 0 240 200" aria-hidden="true">
         {/* Gum */}
         <path d="M10 188 Q120 150 230 188 V200 H10z" fill="#ff9fb2" />
@@ -78,7 +85,7 @@ export function ToothScene({
         ))}
       </svg>
       <div class="scrubber" aria-hidden="true">
-        <div class="scrub-creature">
+        <div class={move ? `scrub-creature move-${move}` : 'scrub-creature'}>
           <CreatureArt id={creature.id} form={creature.form} />
         </div>
         <svg class="brush-tool" viewBox="0 0 70 28">

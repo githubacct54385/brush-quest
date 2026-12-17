@@ -110,7 +110,7 @@ export function BrushScreen({
           {muted ? 'Sound off' : 'Sound on'}
         </button>
       </div>
-      <ToothScene creature={helper} progress={quarterProgress(session)} paused={paused} />
+      <ToothScene creature={helper} progress={quarterProgress(session)} paused={paused} quarter={quarter} />
       <div class="dive-row">
         <div class="mouth-card">
           <MouthDiagram active={quarter} />

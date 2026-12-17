@@ -777,6 +777,66 @@ input[type='date'] {
   }
 }
 
+/* Each quarter has its own glow and a small friend in the far corner. */
+.scene-qlt { background: radial-gradient(circle at 25% 25%, rgb(255 255 255 / 35%), transparent 55%); }
+.scene-qrt { background: radial-gradient(circle at 75% 25%, rgb(255 255 255 / 35%), transparent 55%); }
+.scene-qlb { background: radial-gradient(circle at 25% 75%, rgb(255 255 255 / 35%), transparent 55%); }
+.scene-qrb { background: radial-gradient(circle at 75% 75%, rgb(255 255 255 / 35%), transparent 55%); }
+
+.moment {
+  position: absolute;
+  width: 18%;
+  max-width: 64px;
+  height: auto;
+}
+.moment-0 { right: 2%; bottom: 14%; }
+.moment-1 { left: 2%; bottom: 14%; }
+.moment-2 { right: 2%; top: 2%; }
+.moment-3 { left: 2%; top: 2%; }
+.moment-bob {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: moment-bob 1.6s ease-in-out infinite alternate;
+}
+@keyframes moment-bob {
+  from { transform: translateY(-3px) rotate(-6deg); }
+  to { transform: translateY(3px) rotate(6deg); }
+}
+
+/* The scrubber works on the side and at the height of the quarter. */
+.scene-qrt .scrubber,
+.scene-qrb .scrubber {
+  left: 50%;
+  animation-name: scrub-left;
+}
+.scene-qlb .scrubber,
+.scene-qrb .scrubber {
+  top: 34%;
+}
+@keyframes scrub-left {
+  from { transform: translate(0, 0); }
+  to { transform: translate(-50%, 18%); }
+}
+
+/* Creature moves at key moments of a quarter. */
+.move-spin { animation: move-spin 0.9s ease-in-out both; }
+.move-wiggle { animation: move-wiggle 0.5s ease-in-out 2 both; }
+.move-victory { animation: move-victory 0.6s ease-out 2 both; }
+@keyframes move-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes move-wiggle {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-14deg); }
+  75% { transform: rotate(14deg); }
+}
+@keyframes move-victory {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-14px) scale(1.15); }
+}
+
+.scene-paused .moment-bob,
+.scene-paused .scrub-creature,
 .scene-paused .scrubber,
 .scene-paused .brush-tool,
 .scene-paused .bug-body,
@@ -844,6 +904,8 @@ input[type='date'] {
   .scrubber,
   .brush-tool,
   .bug-body,
+  .moment-bob,
+  .scrub-creature,
   .spark-on {
     animation: none;
   }
