@@ -119,15 +119,17 @@ describe('time of day', () => {
     expect(slotFor(at(11))).toBe('morning');
     expect(slotFor(at(12))).toBe('evening');
   });
-  it('logs the time-of-day slot once; extra brushes in that slot earn nothing', () => {
+  it('counts the first two brushes of a day whatever the time, then nothing', () => {
     let d = emptyData();
     expect(nextFreeSlot(d, at(8))).toEqual(entry('2026-01-05', 'morning'));
     d = addBrush(d, entry('2026-01-05', 'morning'));
-    // A second morning brush does not fill the evening slot.
-    expect(nextFreeSlot(d, at(9))).toBeNull();
-    expect(nextFreeSlot(d, at(20))).toEqual(entry('2026-01-05', 'evening'));
+    // A second brush counts even at 9am, so two morning brushes make a full day.
+    expect(nextFreeSlot(d, at(9))).toEqual(entry('2026-01-05', 'evening'));
     d = addBrush(d, entry('2026-01-05', 'evening'));
+    expect(nextFreeSlot(d, at(10))).toBeNull();
     expect(nextFreeSlot(d, at(20))).toBeNull();
+    // A brush logged as 'evening' first (parent added) leaves the other slot free.
+    expect(nextFreeSlot(addBrush(emptyData(), entry('2026-01-05', 'evening')), at(21))).toEqual(entry('2026-01-05', 'morning'));
     // Next day is fresh.
     expect(nextFreeSlot(d, new Date(2026, 0, 6, 8))).toEqual(entry('2026-01-06', 'morning'));
   });

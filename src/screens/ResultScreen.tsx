@@ -1,5 +1,5 @@
 import { CREATURES } from '../core/creatures';
-import type { RewardEvent, Slot } from '../core/rewards';
+import type { RewardEvent } from '../core/rewards';
 
 const nameOf = (id: string) => CREATURES.find((c) => c.id === id)?.name ?? 'A creature';
 
@@ -24,7 +24,7 @@ export function ResultScreen({
 }: {
   events: RewardEvent[];
   saved: boolean;
-  alreadyDone: Slot | null;
+  alreadyDone: boolean;
   onDone: () => void;
 }) {
   const lines = events.map(describeEvent).filter((l): l is string => l !== null);
@@ -34,8 +34,8 @@ export function ResultScreen({
       <p>Great brushing. Your teeth are sparkling.</p>
       {alreadyDone && (
         <p>
-          You already brushed this {alreadyDone} and got your rewards. Extra brushes are great for your teeth, but
-          rewards come once each morning and evening.
+          You already brushed twice today, so no new rewards this time. Extra brushes are great for your teeth,
+          and rewards come back tomorrow.
         </p>
       )}
       {!saved && <p class="note">This device could not save your brushing. Ask a grown-up.</p>}

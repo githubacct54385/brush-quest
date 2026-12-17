@@ -836,6 +836,22 @@ input[type='date'] {
   margin: 6px 0;
 }
 
+/* Stickers and accessories */
+.stickers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(52px, 1fr));
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+  width: 100%;
+}
+.sticker {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 /* Creature reveal */
 .reveal-stage {
   position: relative;

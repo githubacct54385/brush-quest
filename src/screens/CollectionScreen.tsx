@@ -2,6 +2,8 @@ import { useState } from 'preact/hooks';
 import { CreatureArt } from '../art/CreatureArt';
 import { CREATURES, FORM_THRESHOLDS, type CreatureDef } from '../core/creatures';
 import type { Progress } from '../core/rewards';
+import { AccessoryIcon, StickerIcon } from '../art/Collectibles';
+import { ACCESSORY_POOL_SIZE, STICKER_POOL_SIZE, accessoriesOwned, stickersOwned } from '../core/collectibles';
 
 function Detail({ def, owned, onBack }: { def: CreatureDef; owned: Progress['creatures'][number]; onBack: () => void }) {
   const [second, third] = FORM_THRESHOLDS[def.rarity];
@@ -61,6 +63,28 @@ export function CollectionScreen({ progress, onBack }: { progress: Progress; onB
             </li>
           );
         })}
+      </ul>
+      <h2>My stickers</h2>
+      <p>
+        {Math.min(progress.stickers, STICKER_POOL_SIZE)} of {STICKER_POOL_SIZE}
+      </p>
+      <ul class="stickers">
+        {stickersOwned(Math.min(progress.stickers, STICKER_POOL_SIZE)).map((s) => (
+          <li key={s.index}>
+            <StickerIcon shape={s.kind} hex={s.hex} label={s.name} />
+          </li>
+        ))}
+      </ul>
+      <h2>My accessories</h2>
+      <p>
+        {Math.min(progress.accessories, ACCESSORY_POOL_SIZE)} of {ACCESSORY_POOL_SIZE}
+      </p>
+      <ul class="stickers">
+        {accessoriesOwned(Math.min(progress.accessories, ACCESSORY_POOL_SIZE)).map((a) => (
+          <li key={a.index}>
+            <AccessoryIcon kind={a.kind} hex={a.hex} label={a.name} />
+          </li>
+        ))}
       </ul>
       <button class="big" onClick={onBack}>
         Back

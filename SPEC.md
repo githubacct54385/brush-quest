@@ -35,7 +35,7 @@ A phone-first, fully offline PWA that helps a 6-year-old brush his teeth well, t
 Design goal: a 6-year-old gets something fun after every brush, not after days of waiting.
 
 - **First brush ever:** the starter creature (Chompy) joins his collection straight away.
-- **Extra brushes earn nothing.** At most one morning brush (before noon) and one evening brush (noon onwards) count per day for rewards, creature points and streaks. He can still run extra brushes whenever he likes (no lockout), but they are not logged, earn nothing, and the result screen says so kindly: rewards come once each morning and evening. A second morning brush never fills the evening slot.
+- **Two brushes a day count.** At most two brushes per calendar day count for rewards, creature points and streaks: the first two, at any time of day. Two counted brushes make a full day. Ideally one is in the morning and one at night, but the app does not enforce when. He can still run extra brushes whenever he likes (no lockout), but they are not logged, earn nothing, and the result screen says so kindly. Internally the two counted brushes of a day are stored as the 'morning' and 'evening' slots, in order.
 - **Every brush feeds his creatures.** Each completed brush gives 1 point to every creature he owns. Creatures change form after a handful of brushes (see the table), not after streak days.
 - **Every day:** a sticker for the first brush of the day. Completing both brushes (a full day) also gives an accessory for his creatures.
 - **Streak milestones** unlock a new creature as a bonus, rarer at later milestones. Unlocked creatures start at form 1 and then level up as above.
