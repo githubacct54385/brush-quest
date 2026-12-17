@@ -137,6 +137,12 @@ Unlock order, forms and thresholds are defined in the Rewards section. Every cre
 - **Add a brush:** the parent can add a brush (morning or evening) for today or an earlier day, for a brush done without the timer. A missed brush is simply a day without one.
 - Export and import data as a file, for backup between devices. No cloud.
 
+## Look and feel
+- Theme: an original underwater coral reef. A water gradient (bright shallows to deeper blue) fills the phone column, with a reef of coral, seaweed, a starfish and a little fish along the bottom. Everything is CSS and inline SVG, with no external images, fonts or files.
+- Text always sits on a soft white sheet over the water, so contrast stays good. Key text and button colours are checked against WCAG AA in tests.
+- Seaweed sways and the fish swims. These animations stop when the device asks for reduced motion.
+- The creatures are ocean-friendly and fit the reef.
+
 ## Platform
 - Phone-first. On desktop, show a centered phone-width column.
 - PWA: installable, works fully offline after first load (service worker, manifest, icons).
