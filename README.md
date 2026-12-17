@@ -1,5 +1,7 @@
 # Brush Quest
 
+**[Open the app](https://githubacct54385.github.io/brush-quest/)**
+
 A phone-first, offline PWA that helps kids build a toothbrushing habit. Spec coming in the first pull request.
 
 ## Development
