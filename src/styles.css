@@ -1,0 +1,31 @@
+:root {
+  --phone-width: 430px;
+  color-scheme: light;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: #dfe7f5;
+}
+
+/* Phone-first: on wide screens, show a centered phone-width column. */
+#app {
+  max-width: var(--phone-width);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: #f7fbff;
+  box-shadow: 0 0 24px rgb(0 0 0 / 15%);
+}
+
+.phone {
+  padding: 24px 20px;
+  text-align: center;
+}
