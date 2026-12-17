@@ -18,6 +18,7 @@ import { GateScreen } from './screens/GateScreen';
 import { ParentScreen } from './screens/ParentScreen';
 import type { LengthSettings } from './core/length';
 import { formatSide } from './settings';
+import { HomeTiles } from './screens/HomeTiles';
 import { HomeSummary } from './screens/HomeSummary';
 import { BathroomScreen } from './screens/BathroomScreen';
 import { addEntry, loadBathroom, saveBathroom, totalBathroomStickers, type BathroomData } from './core/bathroom';
@@ -142,9 +143,14 @@ export function App() {
     <main class="phone">
       <h1>{APP_NAME}</h1>
       <p>Brush your teeth. Grow your creatures.</p>
-      <button class="big" onClick={startBrush}>
-        Brush
-      </button>
+      <HomeTiles
+        progress={progress}
+        bathroom={bathroom.entries}
+        bathroomOn={bathroom.enabled}
+        today={today}
+        onBrush={startBrush}
+        onBathroom={() => setScreen('bathroom')}
+      />
       <div class="side-pick">
         <p>
           {side} seconds each side · {totalSeconds(side)} seconds in all
@@ -162,11 +168,6 @@ export function App() {
           ))}
         </div>
       </div>
-      {bathroom.enabled && (
-        <button class="link" onClick={() => setScreen('bathroom')}>
-          Bathroom
-        </button>
-      )}
       <HomeSummary progress={progress} onCollection={() => setScreen('collection')} />
       <button class="link" onClick={() => setScreen('gate')}>
         Grown-ups

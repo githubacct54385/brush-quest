@@ -1101,3 +1101,52 @@ input[type='date'] {
   display: block;
   width: 100%;
 }
+
+/* Home: Brush and Bathroom as sibling tiles */
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 12px 0;
+}
+.tiles-one {
+  grid-template-columns: 1fr;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-height: 150px;
+  padding: 14px 8px;
+  border: 0;
+  border-radius: 20px;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+.tile:active {
+  transform: scale(0.98);
+}
+.tile-icon {
+  width: 56px;
+  height: 56px;
+}
+.tile-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.tile-sub {
+  font-size: 0.95rem;
+  min-height: 2.6em;
+}
+.tile-brush {
+  background: #0b7f8f;
+  color: #fff;
+}
+/* Bathroom is calmer: soft, quiet colours. */
+.tile-bathroom {
+  background: #e6eef2;
+  color: #35566a;
+  border: 2px solid #c3d6df;
+}

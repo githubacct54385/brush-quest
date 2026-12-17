@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addEntry, EMPTY_BATHROOM, loadBathroom, rewardFor, saveBathroom, totalBathroomStickers, type BathroomEntry } from './bathroom';
+import { bathroomSummary, addEntry, EMPTY_BATHROOM, loadBathroom, rewardFor, saveBathroom, totalBathroomStickers, type BathroomEntry } from './bathroom';
 
 const e = (level: 1 | 2 | 3 | 4 | 5): BathroomEntry => ({ date: '2026-01-05', level });
 
@@ -47,5 +47,20 @@ describe('bathroom stickers in the collection', () => {
     expect(totalBathroomStickers([])).toBe(0);
     // 1 (first) + 2 (level 4) + 1 + 2 + 1 (level 5 after 4: moved up) = per rewardFor
     expect(totalBathroomStickers([e(2), e(4)])).toBe(1 + rewardFor(4, [e(2)]).stickers);
+  });
+});
+
+describe('bathroomSummary', () => {
+  it('is empty with no entries', () => {
+    expect(bathroomSummary([], '2026-01-10')).toEqual({ last: null, thisWeek: 0 });
+  });
+  it('shows the last level and counts the last seven days only', () => {
+    const entries: BathroomEntry[] = [
+      { date: '2026-01-02', level: 1 },
+      { date: '2026-01-05', level: 3 },
+      { date: '2026-01-10', level: 4 },
+    ];
+    // Jan 4 to Jan 10 counts: the 5th and the 10th.
+    expect(bathroomSummary(entries, '2026-01-10')).toEqual({ last: 4, thisWeek: 2 });
   });
 });
