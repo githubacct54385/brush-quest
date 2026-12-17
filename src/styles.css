@@ -690,6 +690,17 @@ input[type='date'] {
   margin: 8px 0;
 }
 
+.tooth-box {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 6 / 5;
+  transform: translateX(-50%);
+}
+
 .tooth {
   position: absolute;
   inset: 0;
@@ -741,7 +752,7 @@ input[type='date'] {
 .scrubber {
   position: absolute;
   top: 8%;
-  left: 4%;
+  left: 6%;
   display: flex;
   align-items: flex-end;
   width: 46%;
@@ -764,7 +775,7 @@ input[type='date'] {
     transform: translate(0, 0);
   }
   to {
-    transform: translate(70%, 18%);
+    transform: translate(45%, 18%);
   }
 }
 
@@ -806,7 +817,7 @@ input[type='date'] {
 /* The scrubber works on the side and at the height of the quarter. */
 .scene-qrt .scrubber,
 .scene-qrb .scrubber {
-  left: 50%;
+  left: 32%;
   animation-name: scrub-left;
 }
 .scene-qlb .scrubber,
@@ -815,7 +826,7 @@ input[type='date'] {
 }
 @keyframes scrub-left {
   from { transform: translate(0, 0); }
-  to { transform: translate(-50%, 18%); }
+  to { transform: translate(-30%, 18%); }
 }
 
 /* Creature moves at key moments of a quarter. */
