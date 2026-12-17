@@ -1,31 +1,33 @@
 import { useMemo, useRef, useState } from 'preact/hooks';
 import { APP_NAME } from './appInfo';
 import { Sound } from './audio';
+import { SIDE_OPTIONS, effectiveSideSeconds, totalSeconds } from './core/length';
 import { computeProgress, type RewardEvent } from './core/rewards';
 import {
-  ImportError,
   addBrush,
-  exportData,
-  importData,
+  daySummaries,
   loadData,
   localDateKey,
   nextFreeSlot,
   saveData,
+  type BrushData,
 } from './core/store';
 import { BrushScreen } from './screens/BrushScreen';
 import { CollectionScreen } from './screens/CollectionScreen';
+import { GateScreen } from './screens/GateScreen';
+import { ParentScreen } from './screens/ParentScreen';
+import type { LengthSettings } from './core/length';
+import { formatSide } from './settings';
 import { HomeSummary } from './screens/HomeSummary';
 import { ResultScreen } from './screens/ResultScreen';
 import {
-  SESSION_LENGTH_OPTIONS,
-  formatLength,
-  loadSessionSeconds,
+  loadLength,
   loadSound,
-  saveSessionSeconds,
+  saveLength,
   saveSound,
 } from './settings';
 
-type Screen = 'home' | 'brush' | 'result' | 'collection';
+type Screen = 'home' | 'brush' | 'result' | 'collection' | 'gate' | 'parent';
 
 interface Result {
   events: RewardEvent[];
@@ -33,21 +35,11 @@ interface Result {
   alreadyDone: boolean;
 }
 
-function download(filename: string, text: string) {
-  const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
 export function App() {
   const [screen, setScreen] = useState<Screen>('home');
-  const [seconds, setSeconds] = useState(loadSessionSeconds);
+  const [length, setLength] = useState(loadLength);
   const [data, setData] = useState(loadData);
   const [result, setResult] = useState<Result | null>(null);
-  const [message, setMessage] = useState('');
   const [soundOpts, setSoundOpts] = useState(loadSound);
   const sound = useRef<Sound | null>(null);
 
@@ -59,6 +51,11 @@ export function App() {
   };
 
   const today = localDateKey(new Date());
+  const side = useMemo(() => effectiveSideSeconds(length, daySummaries(data)), [length, data]);
+  const changeLength = (next: LengthSettings) => {
+    setLength(next);
+    saveLength(next);
+  };
   const progress = useMemo(() => computeProgress(data.log, today), [data, today]);
 
   const completeBrush = () => {
@@ -78,24 +75,32 @@ export function App() {
     setScreen('result');
   };
 
-  const onImport = async (e: Event) => {
-    const input = e.target as HTMLInputElement;
-    const file = input.files?.[0];
-    input.value = '';
-    if (!file) return;
-    try {
-      const imported = importData(await file.text());
-      setData(imported);
-      saveData(imported);
-      setMessage('Backup loaded.');
-    } catch (err) {
-      setMessage(err instanceof ImportError ? err.message : 'Could not read that file.');
-    }
+  const changeData = (next: BrushData) => {
+    setData(next);
+    saveData(next);
   };
 
   if (screen === 'brush' && sound.current) {
     const newest = progress.creatures[progress.creatures.length - 1];
-    return <BrushScreen sound={sound.current} buddy={newest && { id: newest.id, form: newest.form }} totalSeconds={seconds} onExit={() => setScreen('home')} onComplete={completeBrush} />;
+    return <BrushScreen sound={sound.current} buddy={newest && { id: newest.id, form: newest.form }} totalSeconds={totalSeconds(side)} onExit={() => setScreen('home')} onComplete={completeBrush} />;
+  }
+  if (screen === 'gate') return <GateScreen onPass={() => setScreen('parent')} onBack={() => setScreen('home')} />;
+  if (screen === 'parent') {
+    return (
+      <ParentScreen
+        data={data}
+        length={length}
+        side={side}
+        sound={soundOpts}
+        onLength={changeLength}
+        onSound={(s) => {
+          setSoundOpts(s);
+          saveSound(s);
+        }}
+        onData={changeData}
+        onBack={() => setScreen('home')}
+      />
+    );
   }
   if (screen === 'collection') return <CollectionScreen progress={progress} onBack={() => setScreen('home')} />;
   if (screen === 'result' && result) {
@@ -109,54 +114,27 @@ export function App() {
       <button class="big" onClick={startBrush}>
         Brush
       </button>
-      <HomeSummary progress={progress} onCollection={() => setScreen('collection')} />
-      <details class="grownups">
-        <summary>Grown-ups</summary>
-        <fieldset class="length">
-          <legend>Brush length</legend>
-          {SESSION_LENGTH_OPTIONS.map((s) => (
+      <div class="side-pick">
+        <p>
+          {side} seconds each side · {totalSeconds(side)} seconds in all
+        </p>
+        <div class="row">
+          {SIDE_OPTIONS.map((s) => (
             <button
               key={s}
-              class={s === seconds ? 'chip chip-on' : 'chip'}
-              aria-pressed={s === seconds}
-              onClick={() => {
-                setSeconds(s);
-                saveSessionSeconds(s);
-              }}
+              class={s === side ? 'chip chip-on' : 'chip'}
+              aria-pressed={s === side}
+              onClick={() => changeLength({ ...length, sideSeconds: s, rampStart: length.ramp ? today : null })}
             >
-              {formatLength(s)}
+              {formatSide(s)}
             </button>
           ))}
-        </fieldset>
-        <fieldset class="length">
-          <legend>Sound</legend>
-          {(['music', 'voice'] as const).map((k) => (
-            <button
-              key={k}
-              class={soundOpts[k] ? 'chip chip-on' : 'chip'}
-              aria-pressed={soundOpts[k]}
-              onClick={() => {
-                const next = { ...soundOpts, [k]: !soundOpts[k] };
-                setSoundOpts(next);
-                saveSound(next);
-              }}
-            >
-              {k === 'music' ? 'Music' : 'Voice'}
-            </button>
-          ))}
-        </fieldset>
-        <div class="backup">
-          <p>Backup stays on this device unless you save the file somewhere.</p>
-          <button class="chip" onClick={() => download('brush-quest-backup.json', exportData(data, seconds))}>
-            Save backup
-          </button>
-          <label class="chip">
-            Load backup
-            <input type="file" accept="application/json,.json" hidden onChange={onImport} />
-          </label>
-          {message && <p role="status">{message}</p>}
         </div>
-      </details>
+      </div>
+      <HomeSummary progress={progress} onCollection={() => setScreen('collection')} />
+      <button class="link" onClick={() => setScreen('gate')}>
+        Grown-ups
+      </button>
     </main>
   );
 }

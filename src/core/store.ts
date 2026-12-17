@@ -97,6 +97,34 @@ export function removeBrush(data: BrushData, entry: BrushEntry): BrushData {
   return { ...data, log: data.log.filter((e) => !(e.date === entry.date && e.slot === entry.slot)) };
 }
 
+/** Removes every brush on the given days. Days with no brushes are ignored. */
+export function removeDays(data: BrushData, dates: readonly DateKey[]): BrushData {
+  const drop = new Set(dates);
+  return { ...data, log: data.log.filter((e) => !drop.has(e.date)) };
+}
+
+/** Deletes everything. */
+export function clearAll(): BrushData {
+  return emptyData();
+}
+
+export interface DaySummary {
+  date: DateKey;
+  morning: boolean;
+  evening: boolean;
+}
+
+/** One row per day that has at least one brush, newest first. */
+export function daySummaries(data: BrushData): DaySummary[] {
+  const days = new Map<DateKey, DaySummary>();
+  for (const e of data.log) {
+    const d = days.get(e.date) ?? { date: e.date, morning: false, evening: false };
+    d[e.slot] = true;
+    days.set(e.date, d);
+  }
+  return [...days.values()].sort((a, b) => (a.date < b.date ? 1 : -1));
+}
+
 /** Local calendar day as YYYY-MM-DD. */
 export function localDateKey(d: Date): DateKey {
   const month = String(d.getMonth() + 1).padStart(2, '0');

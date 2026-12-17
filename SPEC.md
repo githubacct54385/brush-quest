@@ -23,7 +23,7 @@ A phone-first, fully offline PWA that helps a 6-year-old brush his teeth well, t
 2. Clear on-screen cue for the current quarter, a countdown, and a cue when switching.
 3. Music plays during brushing. The parent can mute it.
 4. **Pause** button at any time. Pausing stops the timer and the music.
-5. **Ease-in**: he currently brushes about 30 seconds total and spits between parts. The session length is configurable (for example 30s, 60s, 90s, 2 min total) so the parent can raise it gradually. The default target is 2 minutes.
+5. **Ease-in**: he currently brushes about 30 seconds total and will find 30 seconds a side hard at first. The parent picks seconds per side (8, 10, 15, 20, 25 or 30; four sides, so 30 each is the full 2 minutes). The default is 15. A quick picker on the start screen and the Grown-ups area both set it. Optional **grow longer automatically**: one step up after every 3 full days (both brushes) since it was turned on, never past 30. A missed day only slows it down, and nothing is lost.
 6. **Spit step**: a short, separate step after brushing that teaches spitting as a skill (spit, do not rinse with water). Dentists usually advise spit without rinsing, so the fluoride stays on the teeth. **To confirm with his dentist.** Whether the app shows this step is a parent setting.
 7. Finishing a session counts as a completed brush.
 
@@ -132,6 +132,9 @@ Unlock order, forms and thresholds are defined in the Rewards section. Every cre
 - Hidden behind a simple gate that a 6-year-old cannot easily pass.
 - Settings: session length, spit step on/off, music on/off, milestone target, theme.
 - Mark missed brush, log a brush, reset data.
+- **Deleting data:** the parent can delete one day, several days (multi-select) or everything. Each delete asks for a confirmation step and says it cannot be undone. Streaks, levels and creatures are recomputed from the brushes that remain: removing the latest days rolls progress back, removing a middle day makes it a missed day (grace day first), and deleting everything starts fresh. Nothing is stored apart from the brush log, so there is no leftover state.
+- **Gate:** a times-table question (for example 7 × 8) that a 6-year-old cannot answer, shown each time the Grown-ups area opens. It stops accidental taps. It is not a security boundary, since all data is on the device.
+- **Add a brush:** the parent can add a brush (morning or evening) for today or an earlier day, for a brush done without the timer. A missed brush is simply a day without one.
 - Export and import data as a file, for backup between devices. No cloud.
 
 ## Platform
