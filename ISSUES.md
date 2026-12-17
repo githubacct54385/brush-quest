@@ -1,0 +1,20 @@
+# Planned issues
+
+1. Scaffold Vite + TypeScript PWA with phone-width layout, lint, typecheck, Vitest; add CI workflow
+2. Add GitHub Pages deploy workflow and base path config
+3. PWA: manifest, icons, service worker, full offline support
+4. Brushing session timer: four quarters, 30s each, cues, pause
+5. Configurable session length for gradual ease-in (30s to 2 min)
+6. Spit-step screen and parent toggle (confirm guidance with dentist)
+7. Music during brushing: licensed or generated loops, mute control
+8. Local data layer: brush log, settings, export/import
+9. Rewards engine: block per brush, full-day bonus, 7-day streak reward, grace day (with unit tests)
+10. Original blocky world view that grows
+11. Sticker collection (original generic creatures and shapes) and unlock rules
+12. Adult-toothpaste milestone and celebration
+13. Parent area with gate: settings, mark missed brush, log a brush
+14. Kid-friendly UI polish: big targets, icon-first, sound cues
+15. Docs: README, licences for audio and art, contributing
+16. Original art and naming guidelines: no Minecraft, Pokemon or Lego names or assets; create original block and sticker art
+17. Creature collection: unlock rules and collection screen for the starter set of ~12 original creatures
+18. Create original SVG art for the starter creatures (simple, offline-friendly, no resemblance to existing characters)
