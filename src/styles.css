@@ -1182,3 +1182,47 @@ html[data-motion='reduce'] .confetti {
   padding: 6px;
   border-radius: 8px;
 }
+
+/* The big quarter banner at the top. It sits over the top edge and never covers the controls below. */
+.quarter-banner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  padding: 14px 16px;
+  background: #0b7f8f;
+  color: #fff;
+  font-size: 2.2rem;
+  font-weight: 800;
+  text-align: center;
+  pointer-events: none;
+  transform-origin: top center;
+  animation: banner-drop 2.2s ease both;
+}
+
+@keyframes banner-drop {
+  0% {
+    transform: scaleY(0.2);
+    opacity: 0;
+  }
+
+  12% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+
+  85% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scaleY(0.2);
+    opacity: 0;
+  }
+}
+
+html[data-motion='reduce'] .quarter-banner {
+  animation: none;
+}

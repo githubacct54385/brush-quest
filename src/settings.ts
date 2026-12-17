@@ -51,7 +51,7 @@ export interface SoundSettings {
   voice: boolean;
 }
 
-export const DEFAULT_SOUND: SoundSettings = { music: true, voice: true };
+export const DEFAULT_SOUND: SoundSettings = { music: true, voice: false };
 
 export function loadSound(store: KeyValueStore = localStorage): SoundSettings {
   try {

@@ -55,7 +55,7 @@ describe('length setting', () => {
 
 describe('sound settings', () => {
   it('defaults to music and voice on', () => {
-    expect(loadSound(fakeStore())).toEqual({ music: true, voice: true });
+    expect(loadSound(fakeStore())).toEqual({ music: true, voice: false });
   });
   it('round-trips', () => {
     const store = fakeStore();
@@ -63,8 +63,8 @@ describe('sound settings', () => {
     expect(loadSound(store)).toEqual({ music: false, voice: true });
   });
   it('ignores corrupt or wrong-typed values', () => {
-    expect(loadSound(fakeStore({ 'brush-quest:sound': '{oops' }))).toEqual({ music: true, voice: true });
+    expect(loadSound(fakeStore({ 'brush-quest:sound': '{oops' }))).toEqual({ music: true, voice: false });
     expect(loadSound(fakeStore({ 'brush-quest:sound': '{"music":"no","voice":false}' }))).toEqual({ music: true, voice: false });
-    expect(loadSound(fakeStore({ 'brush-quest:sound': 'null' }))).toEqual({ music: true, voice: true });
+    expect(loadSound(fakeStore({ 'brush-quest:sound': 'null' }))).toEqual({ music: true, voice: false });
   });
 });
