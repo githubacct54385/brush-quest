@@ -830,6 +830,8 @@ input[type='date'] {
   width: 100%;
   height: auto;
   display: block;
+}
+
 /* Creature reveal */
 .reveal-stage {
   position: relative;
