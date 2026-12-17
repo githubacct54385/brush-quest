@@ -66,6 +66,8 @@ export function ToothScene({
   return (
     <div class={`scene scene-q${side.right ? 'r' : 'l'}${side.bottom ? 'b' : 't'}${paused ? ' scene-paused' : ''}`} role="img" aria-label={`${left} plaque bugs left on the tooth`}>
       <QuarterMoment quarter={quarter} />
+      {/* The tooth and the creature share one box with the tooth's own proportions, so the brush always stays on the tooth. */}
+      <div class="tooth-box">
       <svg class="tooth" viewBox="0 0 240 200" aria-hidden="true">
         {/* Gum */}
         <path d="M10 188 Q120 150 230 188 V200 H10z" fill="#ff9fb2" />
@@ -93,6 +95,7 @@ export function ToothScene({
           <rect x="38" y="4" width="26" height="20" rx="4" fill="#8fd3ff" />
           <path d="M44 4 v-4 M50 4 v-5 M56 4 v-4 M62 4 v-3" stroke="#fff" stroke-width="3" stroke-linecap="round" />
         </svg>
+      </div>
       </div>
     </div>
   );
