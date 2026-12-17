@@ -1,0 +1,12 @@
+{
+  "name": "Brush Quest",
+  "short_name": "Brush Quest",
+  "description": "A tooth brushing game with creatures to collect.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b7f8f",
+  "theme_color": "#5b8def",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

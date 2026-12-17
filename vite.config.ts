@@ -1,5 +1,6 @@
 import { defineConfig, type Plugin } from 'vitest/config';
 import { CSP } from './scripts/csp.mjs';
+import { serviceWorker } from './scripts/sw.mjs';
 
 /** Adds the Content Security Policy to the production build only (dev needs inline HMR scripts). */
 function csp(): Plugin {
@@ -16,7 +17,7 @@ function csp(): Plugin {
 // GitHub Pages serves the site at /brush-quest/.
 export default defineConfig({
   base: '/brush-quest/',
-  plugins: [csp()],
+  plugins: [csp(), serviceWorker()],
   // Preact's automatic JSX runtime, without a plugin (fewer dependencies to trust).
   oxc: { jsx: { runtime: 'automatic', importSource: 'preact' } },
   test: { environment: 'node', css: { include: /.+/ } },
