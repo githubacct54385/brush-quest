@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Sound } from '../audio';
-import { Buddy, CountdownRing, MouthDiagram } from '../components';
+import { ToothScene } from '../art/ToothScene';
+import { CountdownRing, MouthDiagram } from '../components';
 import { encouragement } from '../core/encouragement';
 import {
   DEFAULT_TOTAL_SECONDS,
@@ -90,28 +91,39 @@ export function BrushScreen({
   };
 
   const quarter = currentQuarter(session);
+  const paused = session.status === 'paused';
+  // His newest creature does the scrubbing. Before he has one, the starter helps out.
+  const helper = buddy ?? { id: 'chompy', form: 1 as const };
   return (
-    <section class="phone brush">
+    <section class="phone dive">
       <div class="bubbles" aria-hidden="true">
         <span class="bubble b1" />
         <span class="bubble b2" />
         <span class="bubble b3" />
       </div>
-      <button class="mute" aria-pressed={muted} onClick={toggleMute}>
-        {muted ? 'Sound off' : 'Sound on'}
-      </button>
-      <h2 class="quarter-label">{QUARTERS[quarter].label}</h2>
-      <MouthDiagram active={quarter} />
-      <CountdownRing progress={quarterProgress(session)} seconds={quarterSecondsLeft(session)} />
-      <p class="dots" aria-label={`Part ${quarter + 1} of ${QUARTERS.length}`}>
-        {QUARTERS.map((q, i) => (
-          <span key={q.id} class={i <= quarter ? 'dot dot-on' : 'dot'} />
-        ))}
+      <div class="dive-top">
+        <h2 class="quarter-label">{QUARTERS[quarter].label}</h2>
+        <button class="mute" aria-pressed={muted} onClick={toggleMute}>
+          {muted ? 'Sound off' : 'Sound on'}
+        </button>
+      </div>
+      <ToothScene creature={helper} progress={quarterProgress(session)} paused={paused} />
+      <div class="dive-row">
+        <div class="mouth-card">
+          <MouthDiagram active={quarter} />
+          <p class="dots" aria-label={`Part ${quarter + 1} of ${QUARTERS.length}`}>
+            {QUARTERS.map((q, i) => (
+              <span key={q.id} class={i <= quarter ? 'dot dot-on' : 'dot'} />
+            ))}
+          </p>
+        </div>
+        <CountdownRing progress={quarterProgress(session)} seconds={quarterSecondsLeft(session)} />
+      </div>
+      <p class="buddy-says" role="status" aria-live="polite">
+        {paused ? 'Take your time!' : message || "Let's go!"}
       </p>
-      <Buddy creature={buddy} message={session.status === 'paused' ? 'Take your time!' : message} />
-      {session.status === 'paused' ? (
+      {paused ? (
         <div class="pause-panel">
-          <p>Paused</p>
           <button class="big" onClick={resume}>
             Resume
           </button>
@@ -120,7 +132,7 @@ export function BrushScreen({
           </button>
         </div>
       ) : (
-        <button class="big secondary" onClick={pause}>
+        <button class="big pause" onClick={pause}>
           Pause
         </button>
       )}
