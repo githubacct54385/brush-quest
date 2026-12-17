@@ -19,6 +19,8 @@ import { ParentScreen } from './screens/ParentScreen';
 import type { LengthSettings } from './core/length';
 import { formatSide } from './settings';
 import { HomeSummary } from './screens/HomeSummary';
+import { BathroomScreen } from './screens/BathroomScreen';
+import { addEntry, loadBathroom, saveBathroom, type BathroomData } from './core/bathroom';
 import { RevealScreen } from './screens/RevealScreen';
 import { revealsFor } from './core/reveal';
 import { ResultScreen } from './screens/ResultScreen';
@@ -29,7 +31,7 @@ import {
   saveSound,
 } from './settings';
 
-type Screen = 'home' | 'brush' | 'reveal' | 'result' | 'collection' | 'gate' | 'parent';
+type Screen = 'home' | 'bathroom' | 'brush' | 'reveal' | 'result' | 'collection' | 'gate' | 'parent';
 
 interface Result {
   events: RewardEvent[];
@@ -44,6 +46,11 @@ export function App() {
   const [data, setData] = useState(loadData);
   const [result, setResult] = useState<Result | null>(null);
   const [soundOpts, setSoundOpts] = useState(loadSound);
+  const [bathroom, setBathroom] = useState<BathroomData>(loadBathroom);
+  const changeBathroom = (next: BathroomData) => {
+    setBathroom(next);
+    saveBathroom(next);
+  };
   const sound = useRef<Sound | null>(null);
 
   // Created from the Brush tap, because phones only allow audio after a tap.
@@ -88,6 +95,15 @@ export function App() {
     const newest = progress.creatures[progress.creatures.length - 1];
     return <BrushScreen sound={sound.current} buddy={newest && { id: newest.id, form: newest.form }} totalSeconds={totalSeconds(side)} onExit={() => setScreen('home')} onComplete={completeBrush} />;
   }
+  if (screen === 'bathroom') {
+    return (
+      <BathroomScreen
+        data={bathroom}
+        onSave={(level) => changeBathroom(addEntry(bathroom, level, new Date()))}
+        onBack={() => setScreen('home')}
+      />
+    );
+  }
   if (screen === 'gate') return <GateScreen onPass={() => setScreen('parent')} onBack={() => setScreen('home')} />;
   if (screen === 'parent') {
     return (
@@ -96,6 +112,8 @@ export function App() {
         length={length}
         side={side}
         sound={soundOpts}
+        bathroom={bathroom}
+        onBathroom={changeBathroom}
         onLength={changeLength}
         onSound={(s) => {
           setSoundOpts(s);
@@ -138,6 +156,11 @@ export function App() {
           ))}
         </div>
       </div>
+      {bathroom.enabled && (
+        <button class="link" onClick={() => setScreen('bathroom')}>
+          Bathroom
+        </button>
+      )}
       <HomeSummary progress={progress} onCollection={() => setScreen('collection')} />
       <button class="link" onClick={() => setScreen('gate')}>
         Grown-ups

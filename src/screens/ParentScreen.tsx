@@ -1,3 +1,4 @@
+import type { BathroomData } from '../core/bathroom';
 import { useState } from 'preact/hooks';
 import { ImportError, addBrush, clearAll, daySummaries, exportData, importData, localDateKey, removeDays, type BrushData } from '../core/store';
 import type { Slot } from '../core/rewards';
@@ -25,6 +26,8 @@ export function ParentScreen({
   length,
   side,
   sound,
+  bathroom,
+  onBathroom,
   onLength,
   onSound,
   onData,
@@ -34,6 +37,8 @@ export function ParentScreen({
   length: LengthSettings;
   side: number;
   sound: SoundSettings;
+  bathroom: BathroomData;
+  onBathroom: (b: BathroomData) => void;
   onLength: (l: LengthSettings) => void;
   onSound: (s: SoundSettings) => void;
   onData: (d: BrushData) => void;
@@ -134,6 +139,20 @@ export function ParentScreen({
           </button>
         ))}
       </fieldset>
+
+      <h2>Bathroom mode</h2>
+      <p>
+        Private and stored only on this device. It is left out of backups and never counts toward streaks.
+        {bathroom.entries.length > 0 &&
+          ` Recent helper levels: ${bathroom.entries.slice(-7).map((e) => e.level).join(', ')}.`}
+      </p>
+      <button
+        class={bathroom.enabled ? 'chip chip-on' : 'chip'}
+        aria-pressed={bathroom.enabled}
+        onClick={() => onBathroom({ ...bathroom, enabled: !bathroom.enabled })}
+      >
+        {bathroom.enabled ? 'On' : 'Off'}
+      </button>
 
       <h2>Brush days</h2>
       {days.length === 0 ? (
