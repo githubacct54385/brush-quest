@@ -820,15 +820,6 @@ input[type='date'] {
 .bathroom {
   background: #f1f5f4;
 }
-.checklist {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 16px;
-  font-size: 1.2rem;
-}
-.checklist li {
-  margin: 10px 0;
-}
 .bathroom .chip {
   display: block;
   width: 100%;
