@@ -97,8 +97,14 @@ A second routine beside brushing. The home screen has two big options: **Brush**
 Brushing is active: he watches the screen and gets motivated while he brushes. Bathroom mode is the opposite: a quiet, low-pressure checklist that answers "did you do it or not". It has no timer and no animation pressure.
 
 - **Checklist steps (child taps each):** wiped, grown-up checked, flushed, washed hands. Steps can be tapped in any order and skipped. Wording is kid-friendly and tasteful.
-- **Independence level (parent records):** the parent sets how it went, for example "grown-up did it", "I did it with help", "I did it all by myself". The app tracks this over time so the parent can see growing independence. It is a log, not a grade.
-- **Rewards:** reward trying and steps done, never perfection. Any completed check-in gives a small reward (a sticker or a point for the creatures). Higher independence levels give a small extra cheer, but a lower level never loses anything. No shaming or negative language, ever.
+- **Helper ladder (parent picks each time):** five levels of parent involvement.
+  1. Grown-up wipes, he watches.
+  2. Grown-up guides step by step while he wipes.
+  3. He wipes, the grown-up checks and finishes if needed.
+  4. He wipes, the grown-up checks, and it is clean with no touch-up.
+  5. Fully on his own: he just tells the grown-up when he is done.
+  The app tracks the level over time so the parent can see growing independence. It is a log, not a grade, and a level can go up or down from one day to the next.
+- **Rewards:** every level earns rewards: a sticker and a point for his creatures, same as any check-in. Higher levels add a bonus: a sparkle and an extra sticker at level 4, and a bigger one at level 5. Moving up a level for the first time gives a small extra bonus. A lower level never loses anything. No scoring, no shaming, no negative language, ever.
 - **Streaks:** either routine can count toward streaks. Which one counts (brush, bathroom, or either) is parent-configurable. Default: brushing only, so bathroom use never creates pressure.
 - **Look and feel:** visually separate from brushing (calmer colours and no countdown), so it feels like a different thing.
 - **Privacy:** local only, like everything else. Bathroom entries are hidden from the collection and export unless the parent chooses to include them, and the parent can turn the mode off completely.
