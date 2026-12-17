@@ -5,12 +5,12 @@ A phone-first, fully offline PWA that helps a 6-year-old brush his teeth well, t
 ## Goals
 - A parent is present at first. The long-term goal is an independent habit.
 - Brush properly: 2 minutes total, 30 seconds per quarter of the mouth.
-- Make it fun: music, a blocky world that grows block by block, collectible stickers.
+- Make it fun: music, and original creatures to collect and grow with every brush.
 - Zero accounts, zero cloud. All data stays on the device.
 
 ## Trademarks and IP
 - Do not use the names, logos, art, sounds or assets of Minecraft, Pokemon, Lego or any other brand, in the app, repo, docs or store listing.
-- The world is an original blocky build-your-own theme. Stickers are original generic creatures and shapes. Do not imitate a brand's distinctive characters or look.
+- The core theme is original creatures to collect and grow. Do not imitate a brand's distinctive characters or look.
 - Name this out clearly in the README so contributors follow it.
 
 ## Non-goals
@@ -32,15 +32,15 @@ A phone-first, fully offline PWA that helps a 6-year-old brush his teeth well, t
 - A parent can also log a brush done without the timer.
 
 ## Rewards
-- One world block per completed brush.
-- Bonus block for completing every brush in a day (morning and evening).
+- Core loop: each completed brush gives the current creature one growth step (it hatches, then grows through a few stages). A fully grown creature joins the collection and a new egg appears.
+- Bonus growth step for completing every brush in a day (morning and evening).
 - Rare reward for a 7-day streak.
 - One grace day: a single missed day does not break the streak.
-- Collectible stickers (original generic creatures, bricks and shapes), earned from milestones.
+- Accessories and extra creature variants earned from milestones. A blocky build-your-own world is a possible later idea, not part of the core.
 - Milestone unlock: reaching a set milestone unlocks adult toothpaste. This is a real-world reward the parent hands over, and the app shows it as a celebration. The milestone is parent-configurable.
 
 ## Creature collection
-Original collectible creatures, earned for full-day streaks (every brush in a day, on consecutive days). Concepts below are AI-generated starters, deliberately generic and unlike any existing franchise character. Names and details can change. Art is simple original SVG so it works offline.
+Original collectible creatures that the child grows by brushing. Rare creatures are earned for full-day streaks (every brush in a day, on consecutive days). Concepts below are AI-generated starters, deliberately generic and unlike any existing franchise character. Names and details can change. Art is simple original SVG so it works offline.
 
 1. Chompy: a round, grinning cloud with a tiny toothbrush tail.
 2. Sparkle Snail: a snail whose shell glitters like clean teeth.
@@ -55,7 +55,7 @@ Original collectible creatures, earned for full-day streaks (every brush in a da
 11. Wobblewhale: a tiny wobbly whale that sprays foam.
 12. Starnibble: a star-shaped critter that munches on sparkles.
 
-Unlock rule (initial): one creature per completed full-day streak step (for example 3, 7, 14 days), with duplicates avoided. Rule is parent-configurable.
+Unlock rule (initial): the creature in the egg grows over a set number of brushes (parent-configurable), and the next creature is chosen at random without duplicates. Rare creatures come from streak steps (for example 3, 7, 14 days).
 
 ## Parent area
 - Hidden behind a simple gate that a 6-year-old cannot easily pass.
@@ -73,7 +73,7 @@ Unlock rule (initial): one creature per completed full-day streak step (for exam
 - Vite, TypeScript, and a small UI layer (Preact or vanilla). Chosen to stay small and fast offline.
 - Unit tests for the session timer, streak and grace-day logic, and reward rules (Vitest).
 - Music and sounds must be freely licensed or generated. Record the licence in the repo.
-- Pixel-art blocks and stickers must be original or freely licensed.
+- Creature and accessory art must be original or freely licensed.
 
 ## CI/CD
 - Public repo. GitHub Actions only.
