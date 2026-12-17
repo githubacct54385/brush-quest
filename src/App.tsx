@@ -19,6 +19,8 @@ import { ParentScreen } from './screens/ParentScreen';
 import type { LengthSettings } from './core/length';
 import { formatSide } from './settings';
 import { HomeSummary } from './screens/HomeSummary';
+import { RevealScreen } from './screens/RevealScreen';
+import { revealsFor } from './core/reveal';
 import { ResultScreen } from './screens/ResultScreen';
 import {
   loadLength,
@@ -27,7 +29,7 @@ import {
   saveSound,
 } from './settings';
 
-type Screen = 'home' | 'brush' | 'result' | 'collection' | 'gate' | 'parent';
+type Screen = 'home' | 'brush' | 'reveal' | 'result' | 'collection' | 'gate' | 'parent';
 
 interface Result {
   events: RewardEvent[];
@@ -71,8 +73,9 @@ export function App() {
     const after = computeProgress(next.log, entry.date);
     const saved = saveData(next);
     setData(next);
-    setResult({ events: after.events.slice(before.events.length), saved, alreadyDone: false });
-    setScreen('result');
+    const events = after.events.slice(before.events.length);
+    setResult({ events, saved, alreadyDone: false });
+    setScreen(revealsFor(events).length > 0 ? 'reveal' : 'result');
   };
 
   const changeData = (next: BrushData) => {
@@ -103,6 +106,9 @@ export function App() {
     );
   }
   if (screen === 'collection') return <CollectionScreen progress={progress} onBack={() => setScreen('home')} />;
+  if (screen === 'reveal' && result) {
+    return <RevealScreen reveals={revealsFor(result.events)} onDone={() => setScreen('result')} />;
+  }
   if (screen === 'result' && result) {
     return <ResultScreen {...result} onDone={() => setScreen('home')} />;
   }
