@@ -1,4 +1,5 @@
 import { musicStep, stepSeconds } from './core/music';
+import { speak } from './speech';
 import { QUARTERS, type SessionCue } from './core/session';
 
 /** How long the finish chime is given to play before the audio is released. */
@@ -90,8 +91,7 @@ export class Sound {
     }
     const text = voiceText(cue);
     if (text && this.opts.voice && !this.muted && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-      window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+      speak(text);
     }
   }
 
