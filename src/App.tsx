@@ -2,13 +2,14 @@ import { useMemo, useRef, useState } from 'preact/hooks';
 import { APP_NAME } from './appInfo';
 import { Sound } from './audio';
 import { SIDE_OPTIONS, effectiveSideSeconds, totalSeconds } from './core/length';
-import { computeProgress, type RewardEvent } from './core/rewards';
+import { computeProgress, type RewardEvent, type Slot } from './core/rewards';
 import {
   addBrush,
   daySummaries,
   loadData,
   localDateKey,
   nextFreeSlot,
+  slotFor,
   saveData,
   type BrushData,
 } from './core/store';
@@ -34,7 +35,8 @@ type Screen = 'home' | 'brush' | 'reveal' | 'result' | 'collection' | 'gate' | '
 interface Result {
   events: RewardEvent[];
   saved: boolean;
-  alreadyDone: boolean;
+  /** The slot that was already brushed, when this brush earns nothing. */
+  alreadyDone: Slot | null;
 }
 
 export function App() {
@@ -64,7 +66,7 @@ export function App() {
     const now = new Date();
     const entry = nextFreeSlot(data, now);
     if (!entry) {
-      setResult({ events: [], saved: true, alreadyDone: true });
+      setResult({ events: [], saved: true, alreadyDone: slotFor(now) });
       setScreen('result');
       return;
     }
@@ -74,7 +76,7 @@ export function App() {
     const saved = saveData(next);
     setData(next);
     const events = after.events.slice(before.events.length);
-    setResult({ events, saved, alreadyDone: false });
+    setResult({ events, saved, alreadyDone: null });
     setScreen(revealsFor(events).length > 0 ? 'reveal' : 'result');
   };
 

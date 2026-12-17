@@ -52,11 +52,11 @@ export function Reef() {
           transform="translate(-6 -2)"
         />
 
-        {/* A little fish drifting by */}
+        {/* A little fish drifting by. It faces right, the way it swims. */}
         <g class="swim">
-          <path d="M0 0 Q14 -10 30 0 Q14 10 0 0z" fill="#ffb347" />
-          <path d="M30 0 L42 -8 L42 8z" fill="#ff8c42" />
-          <circle cx="8" cy="-2" r="1.8" fill="#0b3a4d" />
+          <path d="M14 0 Q30 -10 46 0 Q30 10 14 0z" fill="#ffb347" />
+          <path d="M14 0 L2 -8 L2 8z" fill="#ff8c42" />
+          <circle cx="38" cy="-2" r="1.8" fill="#0b3a4d" />
         </g>
       </svg>
     </div>

@@ -19,5 +19,5 @@ export default defineConfig({
   plugins: [csp()],
   // Preact's automatic JSX runtime, without a plugin (fewer dependencies to trust).
   oxc: { jsx: { runtime: 'automatic', importSource: 'preact' } },
-  test: { environment: 'node' },
+  test: { environment: 'node', css: { include: /.+/ } },
 });
