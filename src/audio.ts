@@ -1,5 +1,6 @@
 import { musicStep, stepSeconds } from './core/music';
 import { speak } from './speech';
+import { logAudio } from './core/audiolog';
 import { QUARTERS, type SessionCue } from './core/session';
 
 /** How long the finish chime is given to play before the audio is released. */
@@ -102,6 +103,10 @@ export class Sound {
       this.master.gain.value = 0.5;
       this.master.connect(this.ctx.destination);
     }
+    this.ctx.onstatechange = () => logAudio(`ctx state -> ${this.ctx?.state}`);
+    this.keepAlive?.addEventListener('pause', () => logAudio('keepAlive paused'));
+    this.keepAlive?.addEventListener('play', () => logAudio('keepAlive playing'));
+    logAudio(`unlock: ${this.snapshot()}`);
     void this.ctx.resume();
     try {
       const blip = this.ctx.createBufferSource();
@@ -144,7 +149,14 @@ export class Sound {
     osc.stop(at + length + 0.05);
   }
 
+  /** One-line picture of the audio right now, for the debug log. */
+  private snapshot(): string {
+    const speaking = typeof window !== 'undefined' && 'speechSynthesis' in window && this.opts.voice ? window.speechSynthesis.speaking : false;
+    return `ctx=${this.ctx?.state ?? 'none'} keepAlive=${this.keepAlive ? (this.keepAlive.paused ? 'paused' : 'playing') : 'none'} speaking=${speaking} music=${this.timer ? 'on' : 'off'} muted=${this.muted}`;
+  }
+
   cue(cue: SessionCue) {
+    logAudio(`cue ${cue.type}${'quarter' in cue ? ` q${cue.quarter + 1}` : ''}: ${this.snapshot()}`);
     if (this.ctx && !this.muted) {
       const t = this.ctx.currentTime + 0.01;
       for (const [freq, offset, length] of CUES[cue.type]) this.tone(freq, t + offset, length, 'sine', 0.35);
@@ -152,8 +164,14 @@ export class Sound {
     const text = voiceText(cue);
     if (text && this.opts.voice && !this.muted && 'speechSynthesis' in window) {
       // iPhones can interrupt the audio while the voice talks, so bring sound back when it ends.
-      speak(text, undefined, () => this.recover());
-      setTimeout(() => this.recover(), 300);
+      speak(text, undefined, () => {
+        logAudio(`voice ended: ${this.snapshot()}`);
+        this.recover();
+      });
+      setTimeout(() => {
+        logAudio(`300ms after voice started: ${this.snapshot()}`);
+        this.recover();
+      }, 300);
     }
   }
 
@@ -163,12 +181,14 @@ export class Sound {
    */
   recover() {
     if (this.paused || !this.ctx) return;
+    if (this.ctx.state !== 'running' || this.keepAlive?.paused) logAudio(`recovering: ${this.snapshot()}`);
     if (this.ctx.state !== 'running') void this.ctx.resume();
     if (this.keepAlive?.paused) void this.keepAlive.play().catch(() => undefined);
     if (this.timer && this.nextTime < this.ctx.currentTime) this.nextTime = this.ctx.currentTime + 0.1;
   }
 
   setQuarter(quarter: number) {
+    if (quarter !== this.quarter) logAudio(`quarter ${quarter + 1}: ${this.snapshot()}`);
     this.quarter = quarter;
   }
 
