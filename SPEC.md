@@ -40,7 +40,7 @@ Design goal: a 6-year-old gets something fun after every brush, not after days o
 - **Streak milestones** unlock a new creature as a bonus, rarer at later milestones. Unlocked creatures start at form 1 and then level up as above.
 - **Collection screen** shows every creature slot, with empty slots for creatures not yet unlocked, so he can see what is coming.
 - **Misses are gentle.** One grace day per week: a single missed day does not break the streak. After that, a missed day pauses the streak and drops it by 3 days, never to zero. Creatures, forms, stickers and accessories are never lost. A miss only slows the next milestone.
-- **Adult toothpaste:** a real-world reward the parent hands over, shown as a celebration. Default at streak day 14, parent-configurable.
+- **Optional "graduation" milestone (adult toothpaste):** off by default and never required. The parent can turn it on and choose the milestone, or trigger it manually. It is not tied to a fixed day. Kid toothpaste can continue indefinitely, and all creature and sticker rewards are identical either way. The app does not push either choice. When to switch is to be confirmed with his dentist.
 - Possible later idea: a blocky build-your-own world. Not part of the core.
 
 ### Level-up thresholds
@@ -59,7 +59,7 @@ Tracks what he gets by the end of each day. "Brushes" is the running total.
 | 5 | 10 | Snail evolves to form 2. Sticker + accessory | Chompy F2, Snail F2 |
 | 7 | 14 | Streak 7: Bubblebop unlocks, plus a bonus week chest of stickers. Chompy reached form 3 on day 6 | Chompy F3, Snail F2, Bubblebop F1 |
 | 10 | 20 | Snail reached form 3 on day 9. Bubblebop reached form 2 on day 9 | Chompy F3, Snail F3, Bubblebop F2 |
-| 14 | 28 | Streak 14: Minty Moth unlocks. Adult toothpaste celebration. Bubblebop reached form 3 on day 13 | Chompy F3, Snail F3, Bubblebop F3, Moth F1 |
+| 14 | 28 | Streak 14: Minty Moth unlocks. Bubblebop reached form 3 on day 13 | Chompy F3, Snail F3, Bubblebop F3, Moth F1 |
 | 21 | 42 | Streak 21: Gleamfin unlocks. Moth reached form 3 on day 20 | 4 creatures at F3, Gleamfin F1 |
 | 30 | 60 | Streak 30: Fuzzbeam (rare) unlocks. Gleamfin reached form 3 on day 27 | 5 creatures at F3, Fuzzbeam F1 |
 | 50 | 100 | Streak 50: Twirlfox (rare) unlocks. Fuzzbeam reached form 3 on day 42 | 6 creatures at F3, Twirlfox F1 |

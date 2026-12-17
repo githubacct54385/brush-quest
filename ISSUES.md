@@ -11,7 +11,7 @@
 9. Rewards engine: starter creature on first brush, per-brush levelling, streak-milestone unlocks, daily sticker and accessory, gentle misses (with unit tests)
 10. Creature unlock celebration and level-up (form change) animations
 11. Daily stickers and accessories: pool of 40+ stickers and 25+ accessories, with collection and dress-up
-12. Adult-toothpaste milestone and celebration
+12. Optional parent-controlled graduation milestone (adult toothpaste), off by default; confirm timing with dentist
 13. Parent area with gate: settings, mark missed brush, log a brush
 14. Kid-friendly UI polish: big targets, icon-first, sound cues
 15. Docs: README, licences for audio and art, contributing
