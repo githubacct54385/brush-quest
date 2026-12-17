@@ -126,7 +126,7 @@ export function App() {
   }
   if (screen === 'collection') return <CollectionScreen progress={progress} bonusStickers={totalBathroomStickers(bathroom.entries)} onBack={() => setScreen('home')} />;
   if (screen === 'reveal' && result) {
-    return <RevealScreen reveals={revealsFor(result.events)} onDone={() => setScreen('result')} />;
+    return <RevealScreen reveals={revealsFor(result.events)} sound={soundOpts.music} onDone={() => setScreen('result')} />;
   }
   if (screen === 'result' && result) {
     return <ResultScreen {...result} onDone={() => setScreen('home')} />;
