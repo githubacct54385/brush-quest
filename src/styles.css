@@ -1448,3 +1448,99 @@ html[data-motion='reduce'] .quarter-banner {
     min-height: 54px;
   }
 }
+
+/* ---------- Tooth-by-tooth mouth ---------- */
+.mouth-wrap {
+  background: none;
+}
+
+.mouth-scene {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 8px 14px rgb(11 58 77 / 22%));
+}
+
+/* The brush glides to the next tooth, and travels across the mouth between quarters. */
+.mbrush {
+  transition: transform 0.7s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.mbrush-scrub {
+  animation: mbrush-scrub 0.28s ease-in-out infinite alternate;
+}
+
+@keyframes mbrush-scrub {
+  from {
+    transform: translate(-4px, -2px) rotate(-4deg);
+  }
+
+  to {
+    transform: translate(4px, 2px) rotate(4deg);
+  }
+}
+
+.foam {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: foam 0.9s ease-in-out infinite;
+}
+
+.f2 {
+  animation-delay: -0.3s;
+}
+
+.f3 {
+  animation-delay: -0.6s;
+}
+
+@keyframes foam {
+  0%,
+  100% {
+    transform: scale(0.5);
+    opacity: 0.4;
+  }
+
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+.tooth-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle 1.4s ease-in-out infinite;
+}
+
+.mtooth rect {
+  transition: fill 0.4s linear;
+}
+
+.mbuddy {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mbuddy-bob {
+  animation: bounce 1s ease-in-out infinite;
+}
+
+.scene-paused .mbrush-scrub,
+.scene-paused .foam,
+.scene-paused .mbuddy {
+  animation-play-state: paused;
+}
+
+html[data-motion='reduce'] .mbrush,
+html[data-motion='reduce'] .mtooth rect {
+  transition: none;
+}
+
+html[data-motion='reduce'] .mbrush-scrub,
+html[data-motion='reduce'] .foam,
+html[data-motion='reduce'] .tooth-spark,
+html[data-motion='reduce'] .mbuddy {
+  animation: none;
+}

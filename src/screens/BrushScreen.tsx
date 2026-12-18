@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Sound } from '../audio';
-import { ToothScene } from '../art/ToothScene';
+import { MouthScene } from '../art/MouthScene';
 import { CountdownRing, MouthDiagram } from '../components';
 import { encouragement } from '../core/encouragement';
 import {
@@ -172,7 +172,7 @@ export function BrushScreen({
           )}
         </div>
       )}
-      <ToothScene creature={helper} progress={quarterProgress(session)} paused={paused} quarter={quarter} />
+      <MouthScene creature={helper} progress={quarterProgress(session)} paused={paused} quarter={quarter} />
       <div class="dive-dock">
       <div class="dive-row">
         <div class="mouth-card">
