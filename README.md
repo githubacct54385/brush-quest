@@ -32,7 +32,7 @@ Changes go in through pull requests. CI runs lint, type checks, tests, the build
 
 ## Deployment
 
-Every push to `main` builds the app and deploys it to GitHub Pages at https://githubacct54385.github.io/brush-quest/. The Vite `base` is `/brush-quest/`.
+Every push to `main` runs the full CI checks again, and only if they pass is that same build deployed to GitHub Pages at https://githubacct54385.github.io/brush-quest/. The Vite `base` is `/brush-quest/`.
 
 One-time setup: in the repository settings, set Pages source to "GitHub Actions".
 
