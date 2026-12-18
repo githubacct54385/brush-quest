@@ -1,6 +1,11 @@
 import { CreatureArt } from '../art/CreatureArt';
-import { CREATURES } from '../core/creatures';
+import { CREATURES, creatureName } from '../core/creatures';
 import type { Progress } from '../core/rewards';
+
+const labelFor = (id: string, form: 1 | 2 | 3) => {
+  const def = CREATURES.find((d) => d.id === id);
+  return def ? creatureName(def, form) : undefined;
+};
 
 export function HomeSummary({ progress, onCollection }: { progress: Progress; onCollection: () => void }) {
   const next = progress.next;
@@ -9,7 +14,7 @@ export function HomeSummary({ progress, onCollection }: { progress: Progress; on
       {progress.creatures.length > 0 && (
         <button class="friends" onClick={onCollection} aria-label="See my friends">
           {progress.creatures.map((c) => (
-            <CreatureArt key={c.id} id={c.id} form={c.form} label={CREATURES.find((d) => d.id === c.id)?.name} />
+            <CreatureArt key={c.id} id={c.id} form={c.form} label={labelFor(c.id, c.form)} />
           ))}
           <span>My friends</span>
         </button>

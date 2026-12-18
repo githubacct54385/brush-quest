@@ -1,14 +1,21 @@
-import { CREATURES } from '../core/creatures';
+import { CREATURES, creatureName } from '../core/creatures';
 import type { RewardEvent } from '../core/rewards';
 
-const nameOf = (id: string) => CREATURES.find((c) => c.id === id)?.name ?? 'A creature';
+const nameOf = (id: string, form: 1 | 2 | 3 = 1) => {
+  const def = CREATURES.find((c) => c.id === id);
+  return def ? creatureName(def, form) : 'A creature';
+};
 
 export function describeEvent(e: RewardEvent): string | null {
   switch (e.type) {
     case 'unlock':
       return `New friend: ${nameOf(e.creatureId)}!`;
     case 'formUp':
-      return `${nameOf(e.creatureId)} grew to form ${e.form}!`;
+      {
+      const before = nameOf(e.creatureId, Math.max(1, e.form - 1) as 1 | 2 | 3);
+      const after = nameOf(e.creatureId, e.form);
+      return before !== after ? `${before} grew into ${after}!` : `${after} grew to form ${e.form}!`;
+    }
     case 'weekChest':
       return 'A week in a row! Bonus stickers!';
     default:

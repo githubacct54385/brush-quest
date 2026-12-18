@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
 import { CreatureArt } from '../art/CreatureArt';
-import { CREATURES, FORM_THRESHOLDS, type CreatureDef } from '../core/creatures';
+import { CREATURES, FORM_THRESHOLDS, creatureName, type CreatureDef } from '../core/creatures';
 import type { Progress } from '../core/rewards';
 import { AccessoryIcon, StickerIcon } from '../art/Collectibles';
 import { wornIndex, type Worn } from '../core/dressup';
@@ -30,12 +30,12 @@ function Detail({
   const left = nextAt === null ? 0 : nextAt - owned.xp;
   return (
     <section class="phone">
-      <h1>{def.name}</h1>
+      <h1>{creatureName(def, owned.form)}</h1>
       <div class="forms">
         {([1, 2, 3] as const).map((f) => (
           <figure key={f}>
             <CreatureArt id={def.id} form={f} silhouette={f > owned.form} accessory={on} />
-            <figcaption>{f <= owned.form ? `Form ${f}` : '?'}</figcaption>
+            <figcaption>{f <= owned.form ? (def.formNames ? creatureName(def, f) : `Form ${f}`) : '?'}</figcaption>
           </figure>
         ))}
       </div>
@@ -109,7 +109,7 @@ export function CollectionScreen({
               {owned ? (
                 <button class="slot" onClick={() => setOpen(def.id)}>
                   <CreatureArt id={def.id} form={owned.form} accessory={worn_(def.id)} />
-                  <span>{def.name}</span>
+                  <span>{creatureName(def, owned.form)}</span>
                 </button>
               ) : (
                 <div class="slot slot-locked">

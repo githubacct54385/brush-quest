@@ -1,4 +1,4 @@
-import { CREATURES } from './creatures';
+import { creatureName, CREATURES } from './creatures';
 import type { RewardEvent } from './rewards';
 
 export interface Reveal {
@@ -28,15 +28,18 @@ export function revealsFor(events: RewardEvent[]): Reveal[] {
     if (!def) continue;
     const rare = def.rarity !== 'common';
     const unlock = e.type === 'unlock';
+    const form = unlock ? 1 : e.form;
+    const name = creatureName(def, form);
+    const before = creatureName(def, Math.max(1, form - 1) as 1 | 2 | 3);
     out.push({
       kind: e.type,
       creatureId: def.id,
-      name: def.name,
-      form: unlock ? 1 : e.form,
+      name,
+      form,
       rare,
       suspenseMs: unlock ? (rare ? SUSPENSE_MS.rareUnlock : SUSPENSE_MS.unlock) : SUSPENSE_MS.formUp,
       skipAfterMs: SKIP_AFTER_MS,
-      cheer: unlock ? `${def.name} joined your team!` : `${def.name} grew bigger!`,
+      cheer: unlock ? `${name} joined your team!` : before !== name ? `${before} grew into ${name}!` : `${name} grew bigger!`,
     });
   }
   return out.sort((a, b) => (a.kind === b.kind ? 0 : a.kind === 'unlock' ? -1 : 1));

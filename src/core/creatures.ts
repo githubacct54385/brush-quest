@@ -7,6 +7,13 @@ export interface CreatureDef {
   /** Streak length that unlocks it. 0 means the very first brush. */
   unlockStreak: number;
   rarity: Rarity;
+  /** A different name for each form, when the creature changes enough to earn one. */
+  formNames?: readonly [string, string, string];
+}
+
+/** The creature's name at this form. */
+export function creatureName(def: Pick<CreatureDef, 'name' | 'formNames'>, form: 1 | 2 | 3): string {
+  return def.formNames?.[form - 1] ?? def.name;
 }
 
 /**
@@ -14,7 +21,14 @@ export interface CreatureDef {
  * Order matches the milestone order in SPEC.md.
  */
 export const CREATURES: readonly CreatureDef[] = [
-  { id: 'chompy', name: 'Chompy', description: 'A round, grinning cloud with a tiny toothbrush tail.', unlockStreak: 0, rarity: 'common' },
+  {
+    id: 'chompy',
+    name: 'Chompy',
+    description: 'A bubbly little fish with a toothbrush tail and a big toothy grin.',
+    unlockStreak: 0,
+    rarity: 'common',
+    formNames: ['Chompy', 'Chompfin', 'Chompadon'],
+  },
   { id: 'sparkle-snail', name: 'Sparkle Snail', description: 'A snail whose shell glitters like clean teeth.', unlockStreak: 3, rarity: 'common' },
   { id: 'bubblebop', name: 'Bubblebop', description: 'A bouncy soap-bubble blob that giggles when popped.', unlockStreak: 7, rarity: 'common' },
   { id: 'minty-moth', name: 'Minty Moth', description: 'A pale green moth with leaf-shaped wings.', unlockStreak: 14, rarity: 'common' },
