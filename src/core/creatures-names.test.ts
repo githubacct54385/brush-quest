@@ -9,9 +9,17 @@ describe('creature names per form', () => {
     expect([1, 2, 3].map((f) => creatureName(chompy, f as 1 | 2 | 3))).toEqual(['Chompy', 'Chompfin', 'Chompadon']);
   });
 
-  it('keeps one name for creatures without form names', () => {
-    const snail = CREATURES.find((c) => c.id === 'sparkle-snail')!;
-    expect(creatureName(snail, 3)).toBe(snail.name);
+  it('gives every friend three different names, starting with its own', () => {
+    for (const c of CREATURES) {
+      expect(c.formNames?.[0]).toBe(c.name);
+      expect(new Set(c.formNames).size).toBe(3);
+    }
+    const all = CREATURES.flatMap((c) => c.formNames ?? []);
+    expect(new Set(all).size).toBe(all.length);
+  });
+
+  it('falls back to the plain name without form names', () => {
+    expect(creatureName({ name: 'Plain' }, 3)).toBe('Plain');
   });
 
   it('announces the new name when Chompy grows', () => {

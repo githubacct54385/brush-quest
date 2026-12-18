@@ -114,20 +114,20 @@ Brushing is active: he watches the screen and gets motivated while he brushes. B
 ## Creature collection
 Original collectible creatures unlocked at streak milestones and levelled up by continued brushing. Concepts below are AI-generated starters, deliberately generic and unlike any existing franchise character. Names and details can change. Art is simple original SVG so it works offline.
 
-1. Chompy: a bubbly little fish with a toothbrush tail and a toothy grin. Each form has its own drawing and name: Chompy, Chompfin, Chompadon.
-2. Sparkle Snail: a snail whose shell glitters like clean teeth.
-3. Bubblebop: a bouncy soap-bubble blob that giggles when popped.
-4. Minty Moth: a pale green moth with leaf-shaped wings.
-5. Gleamfin: a little fish with a shiny silver fin.
-6. Fuzzbeam: a fluffy lamp-creature that lights up at bedtime.
-7. Pebblepup: a smooth grey stone with puppy ears.
-8. Twirlfox: a fox with a spiral tail.
-9. Snorkle: a sleepy sea-horse with a snorkel for a nose.
-10. Glimmerbug: a firefly beetle with a toothy smile.
-11. Wobblewhale: a tiny wobbly whale that sprays foam.
-12. Starnibble: a star-shaped critter that munches on sparkles.
+1. Chompy → Chompfin → Chompadon: a bubbly little fish with a toothbrush tail and a toothy grin.
+2. Sparkle Snail → Shimmershell → Glittercrest: a snail whose swirl shell gains gems, then turns to crystal.
+3. Bubblebop → Popplebop → Bubblaroo: a bouncy, rainbow-sheened soap bubble.
+4. Minty Moth → Mintwing → Frostmint: a fuzzy mint moth whose leaf wings grow and turn frosty.
+5. Gleamfin → Glintfin → Silverglide: a shiny silver fish.
+6. Fuzzbeam → Glowfuzz → Moonbeam: a fluffy lamp creature with a glowing bulb, later a moon.
+7. Pebblepup → Cobblepup → Bouldog: a stone puppy that grows moss, then crystals.
+8. Twirlfox → Swirltail → Tempestail: a fox with a spiral tail, purple when grown.
+9. Snorkle → Snoozle → Deepsnorkel: a sleepy sea horse with a snorkel, awake and crowned when grown.
+10. Glimmerbug → Glintbeetle → Lumiscarab: a glowing beetle whose shell turns gold.
+11. Wobblewhale → Foamspout → Tidalwobble: a round whale with a growing foam spout.
+12. Starnibble → Starmunch → Cosmonibble: a star critter that becomes a purple cosmic star with a ring.
 
-Unlock order, forms and thresholds are defined in the Rewards section. Every creature needs original art for each form (see the art issue). Forms are simple, for example small, medium and grand versions of the same design.
+Unlock order, forms and thresholds are defined in the Rewards section. Every creature has its own detailed original SVG drawing and name for each form (baby, grown, and a grand form with a golden glow).
 
 ## Parent area
 - Hidden behind a simple gate that a 6-year-old cannot easily pass.
