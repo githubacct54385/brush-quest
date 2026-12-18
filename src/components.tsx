@@ -79,8 +79,11 @@ export function CountdownRing({ progress, seconds }: { progress: number; seconds
         stroke-dashoffset={circumference * progress}
         transform="rotate(-90 60 60)"
       />
-      <text class="ring-seconds" x="60" y="60" text-anchor="middle" dominant-baseline="central">
+      <text class="ring-seconds" x="60" y="56" text-anchor="middle" dominant-baseline="central">
         {seconds}
+      </text>
+      <text class="ring-unit" x="60" y="84" text-anchor="middle" dominant-baseline="central">
+        sec
       </text>
     </svg>
   );

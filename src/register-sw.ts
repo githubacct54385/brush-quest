@@ -7,7 +7,7 @@ export function registerServiceWorker(): void {
     if (hadController) window.dispatchEvent(new Event('bq-update-ready'));
   });
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL }).catch(() => {
+    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`, { scope: import.meta.env.BASE_URL, updateViaCache: 'none' }).catch(() => {
       // Offline support is a bonus; the app works without it.
     });
   });

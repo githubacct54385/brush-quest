@@ -122,7 +122,10 @@ export function BrushScreen({
     <section class="phone dive">
       {banner && (
         <div class="quarter-banner" role="status" aria-live="polite">
-          {QUARTERS[quarter].label}
+          <small>
+            Part {quarter + 1} of {QUARTERS.length}
+          </small>
+          <span>{QUARTERS[quarter].label}</span>
         </div>
       )}
       <div class="bubbles" aria-hidden="true">
@@ -131,22 +134,29 @@ export function BrushScreen({
         <span class="bubble b3" />
       </div>
       <div class="dive-top">
-        <h2 class="quarter-label">{QUARTERS[quarter].label}</h2>
-        <button class="mute" aria-pressed={muted} onClick={toggleMute}>
-          {muted ? 'Sound off' : audio === 'running' ? 'Sound on' : 'Sound blocked'}
-        </button>
-        <button
-          class="mute"
-          aria-pressed={voiceOn}
-          onClick={() => {
-            const next = !voiceOn;
-            sound.setVoice(next);
-            setVoiceOn(next);
-            onVoice(next);
-          }}
-        >
-          {voiceOn ? 'Voice on' : 'Voice off'}
-        </button>
+        <div class="hud-quarter">
+          <span class="hud-step" aria-hidden="true">
+            {quarter + 1}/{QUARTERS.length}
+          </span>
+          <h2 class="quarter-label">{QUARTERS[quarter].label}</h2>
+        </div>
+        <div class="hud-toggles">
+          <button class="mute" aria-pressed={muted} onClick={toggleMute}>
+            {muted ? 'Sound off' : audio === 'running' ? 'Sound on' : 'Sound blocked'}
+          </button>
+          <button
+            class="mute"
+            aria-pressed={voiceOn}
+            onClick={() => {
+              const next = !voiceOn;
+              sound.setVoice(next);
+              setVoiceOn(next);
+              onVoice(next);
+            }}
+          >
+            {voiceOn ? 'Voice on' : 'Voice off'}
+          </button>
+        </div>
       </div>
       {!muted && audio !== 'running' && (
         <div class="sound-help" role="status">
@@ -163,6 +173,7 @@ export function BrushScreen({
         </div>
       )}
       <ToothScene creature={helper} progress={quarterProgress(session)} paused={paused} quarter={quarter} />
+      <div class="dive-dock">
       <div class="dive-row">
         <div class="mouth-card">
           <MouthDiagram active={quarter} />
@@ -191,6 +202,7 @@ export function BrushScreen({
           Pause
         </button>
       )}
+      </div>
     </section>
   );
 }
