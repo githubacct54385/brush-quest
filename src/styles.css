@@ -782,10 +782,6 @@ html[data-motion='reduce'] .swim {
 }
 
 /* Each quarter has its own glow and a small friend in the far corner. */
-.scene-qlt { background: radial-gradient(circle at 25% 25%, rgb(255 255 255 / 35%), transparent 55%); }
-.scene-qrt { background: radial-gradient(circle at 75% 25%, rgb(255 255 255 / 35%), transparent 55%); }
-.scene-qlb { background: radial-gradient(circle at 25% 75%, rgb(255 255 255 / 35%), transparent 55%); }
-.scene-qrb { background: radial-gradient(circle at 75% 75%, rgb(255 255 255 / 35%), transparent 55%); }
 
 .moment {
   position: absolute;
@@ -1183,46 +1179,272 @@ html[data-motion='reduce'] .confetti {
   border-radius: 8px;
 }
 
-/* The big quarter banner at the top. It sits over the top edge and never covers the controls below. */
-.quarter-banner {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 5;
-  padding: 14px 16px;
+
+/* ---------- Brush screen polish ---------- */
+
+/* Top bar: where we are, plus small sound switches. */
+.dive-top {
+  position: relative;
+  z-index: 3;
+  gap: 10px;
+}
+
+.hud-quarter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 4px 14px 4px 4px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 94%);
+  box-shadow: 0 4px 12px rgb(11 58 77 / 14%);
+}
+
+.hud-step {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 36px;
+  padding: 0 8px;
+  border-radius: 999px;
   background: #0b7f8f;
   color: #fff;
-  font-size: 2.2rem;
+  font-size: 0.95rem;
   font-weight: 800;
+}
+
+.dive .quarter-label {
+  padding: 0;
+  background: none;
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.hud-toggles {
+  display: flex;
+  gap: 6px;
+}
+
+.dive .mute {
+  min-height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 80%);
+  box-shadow: 0 2px 8px rgb(11 58 77 / 12%);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dive .mute[aria-pressed='true'] {
+  background: #fff;
+}
+
+/* The tooth sits in a soft spotlight with no hard edges. */
+.scene {
+  background: radial-gradient(ellipse closest-side at 50% 50%, rgb(255 255 255 / 45%), rgb(255 255 255 / 0%));
+}
+
+/* Bottom dock: progress, timer, the buddy's words and Pause, always above the reef. */
+.dive-dock {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 26px;
+  background: rgb(255 255 255 / 72%);
+  box-shadow: 0 8px 24px rgb(11 58 77 / 18%);
+  backdrop-filter: blur(6px);
+}
+
+.dive-row {
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mouth-card {
+  justify-content: center;
+  width: auto;
+  flex: 1 1 0;
+  padding: 10px;
+  border-radius: 20px;
+  background: #fff;
+}
+
+.mouth-card .mouth {
+  max-width: 120px;
+}
+
+.dive .ring {
+  flex: 0 0 auto;
+  align-self: center;
+  width: 42%;
+  max-width: 140px;
+  height: auto;
+  aspect-ratio: 1;
+  padding: 4px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgb(11 58 77 / 10%);
+}
+
+.ring-track {
+  stroke: #dff4f6;
+  stroke-width: 12;
+}
+
+.ring-fill {
+  stroke-width: 12;
+}
+
+.ring-seconds {
+  font-size: 38px;
+  font-weight: 800;
+}
+
+.ring-unit {
+  font-size: 13px;
+  font-weight: 700;
+  fill: #5a8a98;
+  letter-spacing: 0.08em;
+}
+
+.dive .buddy-says {
+  position: relative;
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: #fff4c7;
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+.dive button.big {
+  min-height: 60px;
+  border-radius: 20px;
+  box-shadow: 0 4px 0 rgb(11 58 77 / 18%);
+}
+
+.dive button.big.pause {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #0b7f8f;
+  color: #fff;
+}
+
+/* Two pause bars drawn in CSS, no image needed. */
+.dive button.big.pause::before {
+  content: '';
+  width: 16px;
+  height: 20px;
+  border-right: 6px solid currentcolor;
+  border-left: 6px solid currentcolor;
+  box-sizing: border-box;
+}
+
+.dive button.big:active {
+  box-shadow: 0 1px 0 rgb(11 58 77 / 18%);
+  transform: translateY(3px);
+}
+
+/* Bubbles drift behind everything. */
+.dive .bubbles {
+  z-index: 0;
+}
+
+/* The big quarter banner: a rounded card that drops in, waits, then tucks away. It ignores taps. */
+.quarter-banner {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  right: 14px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 16px 14px;
+  border: 4px solid #fff;
+  border-radius: 24px;
+  background: #0b7f8f;
+  box-shadow: 0 10px 28px rgb(11 58 77 / 30%);
+  color: #fff;
   text-align: center;
   pointer-events: none;
-  transform-origin: top center;
-  animation: banner-drop 2.2s ease both;
+  animation: banner-drop 2.2s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+.quarter-banner small {
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  opacity: 0.85;
+  text-transform: uppercase;
+}
+
+.quarter-banner span {
+  font-size: 2.3rem;
+  font-weight: 800;
+  line-height: 1.1;
 }
 
 @keyframes banner-drop {
   0% {
-    transform: scaleY(0.2);
+    transform: translateY(-120%) scale(0.9);
     opacity: 0;
   }
 
-  12% {
-    transform: scaleY(1);
+  14% {
+    transform: translateY(0) scale(1.04);
     opacity: 1;
   }
 
+  22% {
+    transform: translateY(0) scale(1);
+  }
+
   85% {
-    transform: scaleY(1);
+    transform: translateY(0) scale(1);
     opacity: 1;
   }
 
   100% {
-    transform: scaleY(0.2);
+    transform: translateY(-120%) scale(0.9);
     opacity: 0;
   }
 }
 
 html[data-motion='reduce'] .quarter-banner {
   animation: none;
+}
+
+/* Short phones: tighten up so Pause always fits. */
+@media (max-height: 700px) {
+  .dive-dock {
+    gap: 8px;
+    padding: 10px;
+  }
+
+  .dive .ring {
+    max-width: 112px;
+  }
+
+  .mouth-card .mouth {
+    max-width: 96px;
+  }
+
+  .dive .buddy-says {
+    padding: 8px 12px;
+    font-size: 0.95rem;
+  }
+
+  .dive button.big {
+    min-height: 54px;
+  }
 }

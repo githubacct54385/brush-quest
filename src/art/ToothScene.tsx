@@ -69,8 +69,10 @@ export function ToothScene({
       {/* The tooth and the creature share one box with the tooth's own proportions, so the brush always stays on the tooth. */}
       <div class="tooth-box">
       <svg class="tooth" viewBox="0 0 240 200" aria-hidden="true">
-        {/* Gum */}
-        <path d="M10 188 Q120 150 230 188 V200 H10z" fill="#ff9fb2" />
+        {/* Soft shadow, then a rounded gum */}
+        <ellipse cx="120" cy="190" rx="92" ry="8" fill="#0b3a4d" opacity="0.12" />
+        <path d="M22 198 Q16 198 18 190 Q30 168 120 166 Q210 168 222 190 Q224 198 218 198z" fill="#ff9fb2" />
+        <path d="M40 182 Q120 170 200 182" fill="none" stroke="#ffc2cf" stroke-width="4" stroke-linecap="round" />
         {/* Tooth */}
         <path
           d="M52 54 Q52 16 96 16 Q120 28 144 16 Q188 16 188 54 Q196 108 176 150 Q168 186 150 152 Q134 120 120 150 Q106 186 90 152 Q64 108 52 54z"

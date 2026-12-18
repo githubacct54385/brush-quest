@@ -21,14 +21,34 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// Safari refuses a redirected response for a page load, so copy it into a plain one.
+function clean(res) {
+  if (!res || !res.redirected) return res;
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers: res.headers });
+}
+
+// Pages: try the network first so a normal tab always gets the newest app; fall back to the saved copy offline.
+async function page(req) {
+  try {
+    return clean(await fetch(req));
+  } catch {
+    const saved = (await caches.match('./')) || (await caches.match('index.html'));
+    return saved ? clean(saved) : Response.error();
+  }
+}
+
+// Files from the build never change (their names hold a hash), so the saved copy is used first.
+async function asset(req) {
+  const hit = await caches.match(req, { ignoreSearch: true, ignoreVary: true });
+  return hit || fetch(req);
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   const url = new URL(req.url);
   // Never touch anything that is not a same-origin GET inside our own scope.
   if (req.method !== 'GET' || url.origin !== self.location.origin || !url.pathname.startsWith(new URL(self.registration.scope).pathname)) return;
-  event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((hit) => hit || (req.mode === 'navigate' ? caches.match('./') : undefined) || fetch(req)),
-  );
+  event.respondWith(req.mode === 'navigate' ? page(req) : asset(req));
 });
 `;
 }

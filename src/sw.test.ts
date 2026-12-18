@@ -16,4 +16,11 @@ describe('service worker source', () => {
     expect(src).toContain('"assets/app-abc.js"');
     expect(src).not.toMatch(/https?:\/\//);
   });
+  it('loads pages from the network first, with the saved copy only as an offline fallback', () => {
+    expect(src).toMatch(/async function page[\s\S]*await fetch\(req\)[\s\S]*catch[\s\S]*caches\.match/);
+    expect(src).toContain("req.mode === 'navigate' ? page(req) : asset(req)");
+  });
+  it('never hands Safari a redirected response for a page', () => {
+    expect(src).toContain('res.redirected');
+  });
 });
