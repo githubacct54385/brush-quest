@@ -1,5 +1,6 @@
 import type { ComponentChildren } from 'preact';
-import { CREATURES } from '../core/creatures';
+import { CREATURES, creatureName } from '../core/creatures';
+import { ChompyArt } from './ChompyArt';
 import type { AccessoryKind } from '../core/collectibles';
 import { AccessoryIcon } from './Collectibles';
 
@@ -49,20 +50,6 @@ function Decor({ form }: { form: Form }) {
 }
 
 const BODIES: Record<string, (form: Form) => ComponentChildren> = {
-  // A round grinning cloud with a toothbrush tail.
-  chompy: () => (
-    <>
-      <rect x="86" y="80" width="26" height="8" rx="4" fill="#ff7aa8" transform="rotate(-25 86 84)" />
-      <rect x="104" y="66" width="10" height="12" rx="2" fill="#8fd3ff" transform="rotate(-25 109 72)" />
-      <circle cx="36" cy="66" r="22" fill="#eef5ff" stroke="#bcd3f5" stroke-width="2" />
-      <circle cx="84" cy="66" r="22" fill="#eef5ff" stroke="#bcd3f5" stroke-width="2" />
-      <circle cx="60" cy="52" r="28" fill="#eef5ff" stroke="#bcd3f5" stroke-width="2" />
-      <ellipse cx="60" cy="72" rx="34" ry="22" fill="#eef5ff" stroke="#bcd3f5" stroke-width="2" />
-      <Eyes y={58} />
-      <path d="M42 72 Q60 90 78 72 Z" fill={INK} />
-      <path d="M48 73 h6 v5 h-6z M57 73 h6 v6 h-6z M66 73 h6 v5 h-6z" fill="#fff" />
-    </>
-  ),
   // A snail whose shell glitters.
   'sparkle-snail': () => (
     <>
@@ -204,7 +191,23 @@ const ACCESSORY_SPOT: Record<AccessoryKind, { x: number; y: number; width: numbe
   crown: { x: 38, y: 4, width: 44, height: 44, viewBox: '0 0 60 60' },
 };
 
-export const ART_IDS = Object.keys(BODIES);
+/** Creatures whose shape needs accessories somewhere else (the fish's eyes and mouth sit lower and its head is wider). */
+const SPOT_OVERRIDES: Record<string, Partial<typeof ACCESSORY_SPOT>> = {
+  chompy: {
+    hat: { x: 31, y: 0, width: 52, height: 52, viewBox: '0 0 60 60' },
+    bow: { x: 70, y: 14, width: 30, height: 30, viewBox: '0 0 60 60' },
+    glasses: { x: 25, y: 22, width: 64, height: 64, viewBox: '0 0 60 60' },
+    scarf: { x: 27, y: 72, width: 60, height: 60, viewBox: '0 0 60 60' },
+    crown: { x: 35, y: -2, width: 44, height: 44, viewBox: '0 0 60 60' },
+  },
+};
+
+/** Creatures redrawn in the detailed style, with a different drawing for each form. */
+const FULL_ART: Record<string, (form: Form) => ComponentChildren> = {
+  chompy: (form) => <ChompyArt form={form} />,
+};
+
+export const ART_IDS = [...Object.keys(FULL_ART), ...Object.keys(BODIES)];
 
 export function CreatureArt({
   id,
@@ -221,7 +224,10 @@ export function CreatureArt({
   accessory?: { kind: AccessoryKind; hex: string } | null;
 }) {
   const body = BODIES[id];
-  const name = CREATURES.find((c) => c.id === id)?.name ?? 'Creature';
+  const def = CREATURES.find((c) => c.id === id);
+  const name = def ? creatureName(def, form) : 'Creature';
+  // Creatures with their own drawing for each form show it as is, without the shared extras.
+  const full = FULL_ART[id];
   const scale = form === 1 ? 0.86 : form === 2 ? 0.94 : 1;
   return (
     <svg
@@ -230,11 +236,17 @@ export function CreatureArt({
       role="img"
       aria-label={label ?? (silhouette ? 'A friend you have not met yet' : `${name}, form ${form}`)}
     >
-      {form === 3 && !silhouette && <circle cx="60" cy="60" r="56" fill="#fff3b0" opacity="0.5" />}
-      <g transform={`translate(${60 - 60 * scale} ${66 - 60 * scale}) scale(${scale})`}>{body?.(form)}</g>
-      {!silhouette && <Decor form={form} />}
+      {full ? (
+        full(form)
+      ) : (
+        <>
+          {form === 3 && !silhouette && <circle cx="60" cy="60" r="56" fill="#fff3b0" opacity="0.5" />}
+          <g transform={`translate(${60 - 60 * scale} ${66 - 60 * scale}) scale(${scale})`}>{body?.(form)}</g>
+          {!silhouette && <Decor form={form} />}
+        </>
+      )}
       {!silhouette && accessory && (
-        <svg {...ACCESSORY_SPOT[accessory.kind]} aria-hidden="true">
+        <svg {...(SPOT_OVERRIDES[id]?.[accessory.kind] ?? ACCESSORY_SPOT[accessory.kind])} aria-hidden="true">
           <AccessoryIcon kind={accessory.kind} hex={accessory.hex} label="" bare />
         </svg>
       )}

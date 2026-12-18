@@ -114,7 +114,7 @@ Brushing is active: he watches the screen and gets motivated while he brushes. B
 ## Creature collection
 Original collectible creatures unlocked at streak milestones and levelled up by continued brushing. Concepts below are AI-generated starters, deliberately generic and unlike any existing franchise character. Names and details can change. Art is simple original SVG so it works offline.
 
-1. Chompy: a round, grinning cloud with a tiny toothbrush tail.
+1. Chompy: a bubbly little fish with a toothbrush tail and a toothy grin. Each form has its own drawing and name: Chompy, Chompfin, Chompadon.
 2. Sparkle Snail: a snail whose shell glitters like clean teeth.
 3. Bubblebop: a bouncy soap-bubble blob that giggles when popped.
 4. Minty Moth: a pale green moth with leaf-shaped wings.
