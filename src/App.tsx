@@ -13,6 +13,7 @@ import {
   type BrushData,
 } from './core/store';
 import { BrushScreen } from './screens/BrushScreen';
+import { RewardsScreen } from './screens/RewardsScreen';
 import { CollectionScreen } from './screens/CollectionScreen';
 import { GateScreen } from './screens/GateScreen';
 import { ParentScreen } from './screens/ParentScreen';
@@ -35,7 +36,7 @@ import {
   saveSound,
 } from './settings';
 
-type Screen = 'home' | 'bathroom' | 'brush' | 'reveal' | 'result' | 'collection' | 'gate' | 'parent';
+type Screen = 'home' | 'bathroom' | 'brush' | 'reveal' | 'result' | 'collection' | 'rewards' | 'gate' | 'parent';
 
 interface Result {
   events: RewardEvent[];
@@ -99,6 +100,8 @@ export function App() {
     saveLength(next);
   };
   const progress = useMemo(() => computeProgress(data.log, today), [data, today]);
+
+  const brushesToday = useMemo(() => data.log.filter((e) => e.date === today).length, [data, today]);
 
   const completeBrush = () => {
     const now = new Date();
@@ -170,6 +173,7 @@ export function App() {
       />
     );
   }
+  if (screen === 'rewards') return <RewardsScreen progress={progress} brushesToday={brushesToday} onBack={() => setScreen('home')} />;
   if (screen === 'collection') return <CollectionScreen progress={progress} worn={worn} onWear={(id, i) => changeWorn(wear(worn, id, i))} bonusStickers={totalBathroomStickers(bathroom.entries)} onBack={() => setScreen('home')} />;
   if (screen === 'reveal' && result) {
     return <RevealScreen reveals={revealsFor(result.events)} sound={soundOpts.music} onDone={() => setScreen('result')} />;
@@ -223,7 +227,7 @@ export function App() {
           ))}
         </div>
       </div>
-      <HomeSummary progress={progress} onCollection={() => setScreen('collection')} />
+      <HomeSummary progress={progress} onCollection={() => setScreen('collection')} onRewards={() => setScreen('rewards')} />
       <button class="link" onClick={() => setScreen('gate')}>
         Grown-ups
       </button>
