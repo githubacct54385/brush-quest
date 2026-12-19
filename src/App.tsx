@@ -14,6 +14,7 @@ import {
 } from './core/store';
 import { BrushScreen } from './screens/BrushScreen';
 import { RewardsScreen } from './screens/RewardsScreen';
+import { DressUpScreen } from './screens/DressUpScreen';
 import { InventoryScreen } from './screens/InventoryScreen';
 import { buildInventory } from './core/inventory';
 import { CollectionScreen } from './screens/CollectionScreen';
@@ -25,7 +26,7 @@ import { HomeTiles } from './screens/HomeTiles';
 import { HomeSummary } from './screens/HomeSummary';
 import { BathroomScreen } from './screens/BathroomScreen';
 import { addEntry, loadBathroom, saveBathroom, totalBathroomStickers, type BathroomData } from './core/bathroom';
-import { loadWorn, saveWorn, wear, type Worn } from './core/dressup';
+import { loadWorn, saveWorn, wearExclusive, type Worn } from './core/dressup';
 import { loadMotion, reduceMotion, saveMotion, type MotionSetting } from './core/motion';
 import { wipeEverything } from './core/wipe';
 import { RevealScreen } from './screens/RevealScreen';
@@ -38,7 +39,7 @@ import {
   saveSound,
 } from './settings';
 
-type Screen = 'home' | 'bathroom' | 'brush' | 'reveal' | 'result' | 'collection' | 'rewards' | 'inventory' | 'gate' | 'parent';
+type Screen = 'home' | 'bathroom' | 'brush' | 'reveal' | 'result' | 'collection' | 'rewards' | 'inventory' | 'dressup' | 'gate' | 'parent';
 
 interface Result {
   events: RewardEvent[];
@@ -176,9 +177,10 @@ export function App() {
       />
     );
   }
-  if (screen === 'inventory') return <InventoryScreen inventory={inventory} onBack={() => setScreen('home')} />;
+  if (screen === 'dressup') return <DressUpScreen inventory={inventory} worn={worn} onWear={(id, i) => changeWorn(wearExclusive(worn, id, i))} onBack={() => setScreen('inventory')} />;
+  if (screen === 'inventory') return <InventoryScreen inventory={inventory} onDressUp={() => setScreen('dressup')} onBack={() => setScreen('home')} />;
   if (screen === 'rewards') return <RewardsScreen progress={progress} brushesToday={brushesToday} onBack={() => setScreen('home')} />;
-  if (screen === 'collection') return <CollectionScreen progress={progress} worn={worn} onWear={(id, i) => changeWorn(wear(worn, id, i))} bonusStickers={totalBathroomStickers(bathroom.entries)} onBack={() => setScreen('home')} />;
+  if (screen === 'collection') return <CollectionScreen progress={progress} worn={worn} onWear={(id, i) => changeWorn(wearExclusive(worn, id, i))} bonusStickers={totalBathroomStickers(bathroom.entries)} onBack={() => setScreen('home')} />;
   if (screen === 'reveal' && result) {
     return <RevealScreen reveals={revealsFor(result.events)} sound={soundOpts.music} onDone={() => setScreen('result')} />;
   }

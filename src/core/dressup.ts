@@ -42,3 +42,22 @@ export function wornIndex(worn: Worn, creatureId: string, ownedCount: number): n
   const i = worn[creatureId];
   return i !== undefined && i < ownedCount ? i : null;
 }
+
+/** The friend wearing this accessory right now, or null. Only owned accessories count. */
+export function wearerOf(worn: Worn, index: number, ownedCount: number): string | null {
+  if (index >= ownedCount) return null;
+  for (const [id, i] of Object.entries(worn)) if (i === index) return id;
+  return null;
+}
+
+/**
+ * Puts an accessory on a friend. An accessory is on one friend at a time, so it moves
+ * from whoever wore it before. Pass null to take the friend's accessory off. Pure.
+ */
+export function wearExclusive(worn: Worn, creatureId: string, index: number | null): Worn {
+  const next = wear(worn, creatureId, index);
+  if (index !== null) {
+    for (const [id, i] of Object.entries(next)) if (id !== creatureId && i === index) delete next[id];
+  }
+  return next;
+}
