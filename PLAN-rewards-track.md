@@ -25,28 +25,28 @@ A long path that scrolls left to right, like a battle pass. It never resets. Eve
 
 ### Chapters
 
-Roughly 10 to 15 days each, as agreed. I made the first two shorter so he gets a friend quickly while he is still new to this.
+Early chapters are short so he gets a hook, then they stretch out to about 15 days. Chapter 1 is only 3 days, so a friend lands almost at once.
 
-| Chapter | Days | Ends with |
-|---|---|---|
-| Start: Tide Pool | 1 to 7 | Sparkle Snail |
-| 2 | 8 to 17 | Bubblebop |
-| 3 | 18 to 29 | Minty Moth |
-| 4 | 30 to 41 | Gleamfin |
-| 5 | 42 to 55 | Fuzzbeam |
-| 6 | 56 to 69 | Twirlfox |
-| 7 | 70 to 83 | Pebblepup |
-| 8 | 84 to 98 | Snorkle |
-| 9 | 99 to 113 | Glimmerbug |
-| 10 | 114 to 128 | Wobblewhale |
-| 11 | 129 to 143 | Starnibble |
-| After that | 15 days each, forever | A themed sticker pack and accessory, no new friend |
+| Chapter | Days | Length | Ends with |
+|---|---|---|---|
+| 1: Tide Pool | 1 to 3 | 3 | Sparkle Snail |
+| 2 | 4 to 10 | 7 | Bubblebop |
+| 3 | 11 to 20 | 10 | Minty Moth |
+| 4 | 21 to 32 | 12 | Gleamfin |
+| 5 | 33 to 46 | 14 | Fuzzbeam |
+| 6 | 47 to 61 | 15 | Twirlfox |
+| 7 | 62 to 76 | 15 | Pebblepup |
+| 8 | 77 to 91 | 15 | Snorkle |
+| 9 | 92 to 106 | 15 | Glimmerbug |
+| 10 | 107 to 121 | 15 | Wobblewhale |
+| 11 | 122 to 136 | 15 | Starnibble |
+| After that | 15 days each, forever | 15 | A themed sticker pack and accessory, no new friend |
 
 Chompy still joins after the very first brush, as today. Each chapter has a theme (tide pool, sunken ship, kelp forest, and so on) that changes the track's background colours, with a banner at the start.
 
 ### Stops along the way
 
-- A small stop every 2 to 3 days (2, 3, 2, 3 and so on), alternating a sticker and an accessory. That is about 6 per chapter.
+- Small stops that start frequent and spread out: something on every day in chapter 1, every day or two in chapter 2, every 2 days in chapter 3, then every 2 to 3 days from chapter 4 on. They alternate sticker and accessory.
 - The chapter end is a big stop: the new friend, or the pack in later chapters. It gets the full reveal screen and a bigger celebration (confetti, fanfare), reusing what we have.
 - Stops he has not reached yet show a "?" shape so he can see something is coming, like the empty slots in Collection. The next big prize is always visible at the right edge.
 - These are in addition to today's daily sticker and full-day accessory, which stay as they are. The track prizes are special, chapter-themed items, so nothing existing gets taken away or has to be converted.
@@ -106,6 +106,6 @@ PRs 1 to 3 can go first and ship the dress-up part quickly. PRs 4 to 7 are the t
 ## Questions for Alexander
 
 1. **Friends move from streaks to chapter ends.** Today friends unlock at streak milestones, which a miss can delay. On the track they unlock at fixed days (table above), so a miss never costs him a friend. Any friend he already has stays. This makes the spec's day table out of date, and I would update it. OK to switch?
-2. **Chapter 1 is only 7 days.** Fine, or should every chapter be at least 10?
+2. **Decided:** chapter 1 is 3 days as a hook, with small rewards close together early, then chapters stretch out.
 3. **Second brush gives stars toward rank, not track steps.** Right balance, or should the evening brush also give a small prize?
 4. **How much art now?** Placeholder shapes first (faster), or wait for themed art before shipping the track?
