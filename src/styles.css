@@ -1592,3 +1592,19 @@ html[data-motion='reduce'] .mbuddy {
   border-radius: 7px;
   background: #0b7f8f;
 }
+
+/* Dress-up screen */
+.dress-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.dress-stage .creature {
+  width: 180px;
+  height: 180px;
+}
+.worn-by {
+  display: block;
+  font-size: 0.65rem;
+  color: #3d5f6b;
+}
