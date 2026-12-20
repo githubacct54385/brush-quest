@@ -1730,3 +1730,32 @@ html[data-motion='reduce'] .track-token {
   text-align: left;
   cursor: pointer;
 }
+
+/* The few stops shown on the result screen. The token slides in from the previous stop. */
+.track-peek {
+  margin: 8px 0;
+  overflow: hidden;
+  padding-top: 14px;
+}
+.track-peek ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.track-slide {
+  animation: token-slide 0.9s ease-out both, token-bob 1.4s 0.9s ease-in-out infinite;
+}
+@keyframes token-slide {
+  from {
+    transform: translateX(-58px);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+html[data-motion='reduce'] .track-slide {
+  animation: none;
+}

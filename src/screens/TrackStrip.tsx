@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'preact/hooks';
 import { CreatureArt } from '../art/CreatureArt';
 import { AccessoryIcon, StickerIcon } from '../art/Collectibles';
-import { chapterAt, type Chapter, type Stop, type TrackState } from '../core/track';
+import { chapterAt, chapterOfStep, type Chapter, type Stop, type TrackState } from '../core/track';
 
 /** Placeholder look for each kind of stop. Themed art comes later. */
 function StopIcon({ stop, reached }: { stop: Stop; reached: boolean }) {
@@ -74,5 +74,39 @@ export function MiniTrack({ track, onOpen }: { track: TrackState; onOpen: () => 
         {days === 1 ? 'Next prize tomorrow if you brush!' : `Next prize in ${days} brushing days`} · {track.chapter.name}
       </span>
     </button>
+  );
+}
+
+/** A few stops around where he is. The token slides from where it was to where it is now. */
+export function TrackPeek({ track, movedFrom }: { track: TrackState; movedFrom: number }) {
+  const first = Math.max(1, track.steps - 1);
+  const nodes = Array.from({ length: 5 }, (_, i) => first + i);
+  const chapterFor = (step: number) => chapterOfStep(step);
+  const slide = track.steps > movedFrom && movedFrom >= first;
+  return (
+    <div class="track-peek" role="group" aria-label={`Track: day ${track.steps} of your journey. ${track.chapter.name}.`}>
+      <ol>
+        {nodes.map((step) => {
+          const c = chapterFor(step);
+          const stop = c.stops.find((s) => s.step === step);
+          const here = step === track.steps;
+          return (
+            <li key={step} class={['track-node', stop ? 'has-stop' : '', stop?.big ? 'big-stop' : '', step <= track.steps ? 'reached' : '', here ? 'here' : ''].filter(Boolean).join(' ')}>
+              <span class="track-day">{step}</span>
+              {stop && (
+                <span class="track-prize" aria-hidden="true">
+                  <StopIcon stop={stop} reached={step <= track.steps} />
+                </span>
+              )}
+              {here && (
+                <span class={slide ? 'track-token track-slide' : 'track-token'} aria-hidden="true">
+                  🦷
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </div>
   );
 }

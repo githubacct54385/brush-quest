@@ -26,7 +26,7 @@ export function HomeSummary({ progress, track, onCollection, onRewards, onInvent
         <p class="next">
           {next.creature.unlockStreak === 0
             ? 'Brush to meet your first friend!'
-            : `Next friend in ${next.streakNeeded} ${next.streakNeeded === 1 ? 'day' : 'days'} of full brushing.`}
+            : `Next friend in ${next.daysNeeded} ${next.daysNeeded === 1 ? 'day' : 'days'} of brushing.`}
         </p>
       )}
       <button class="chip" onClick={onRewards}>

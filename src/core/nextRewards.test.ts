@@ -22,7 +22,7 @@ describe('nextRewards', () => {
     const goals = nextRewards(computeProgress(log, '2026-03-03'), 0);
     const f = get(goals, 'friend')!;
     expect([f.done, f.total]).toEqual([2, 3]);
-    expect(f.hint).toBe('1 more day of full brushing.');
+    expect(f.hint).toBe('1 more day of brushing.');
     expect(f.creatureId).toBe('sparkle-snail');
   });
 
