@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { addDays, daysBetween } from './dates';
-import { computeProgress, type BrushEntry } from './rewards';
+import { computeProgress as computeWith, type BrushEntry } from './rewards';
 import { formForXp } from './creatures';
+
+/** These tests cover the older streak-milestone unlocks, so they turn that rule on. */
+const computeProgress = (l: readonly BrushEntry[], today: string) => computeWith(l, today, { streakUnlocksUntil: 'always' });
 
 const START = '2026-01-01';
 const dayN = (n: number) => addDays(START, n - 1);
@@ -50,7 +53,8 @@ describe('first brush', () => {
     const p = computeProgress([{ date: START, slot: 'morning' }], START);
     expect(p.creatures.map((c) => c.id)).toEqual(['chompy']);
     expect(p.totalBrushes).toBe(1);
-    expect(p.stickers).toBe(1);
+    // The daily sticker, plus the sticker at the first stop on the track.
+    expect(p.stickers).toBe(2);
     expect(p.accessories).toBe(0);
   });
 
@@ -93,9 +97,9 @@ describe('perfect streak progression table (SPEC.md)', () => {
     const p = state(7);
     expect(has(p, 'bubblebop')).toBe(true);
     expect(p.weekChests).toBe(1);
-    // 7 daily stickers + 3 chest stickers
-    expect(p.stickers).toBe(10);
-    expect(p.accessories).toBe(7);
+    // 7 daily stickers + 3 chest stickers + 3 track stops. 7 daily accessories + 2 track stops.
+    expect(p.stickers).toBe(13);
+    expect(p.accessories).toBe(9);
   });
   it('day 10: Chompy and Snail F3, Bubblebop F2', () => {
     const p = state(10);
@@ -128,7 +132,7 @@ describe('perfect streak progression table (SPEC.md)', () => {
     expect(p.totalBrushes).toBe(100);
     expect(p.streak).toBe(50);
     expect(p.next?.creature.id).toBe('pebblepup');
-    expect(p.next?.streakNeeded).toBe(25);
+    expect(p.next?.daysNeeded).toBe(26);
   });
   it('reports form-ups and unlocks as events', () => {
     const p = state(3);
@@ -196,5 +200,41 @@ describe('gentle misses', () => {
   it('ignores entries dated after today', () => {
     const p = computeProgress([{ date: dayN(5), slot: 'morning' }], dayN(1));
     expect(p.totalBrushes).toBe(0);
+  });
+});
+
+describe('the rewards track', () => {
+  const oneBrushDays = (n: number): BrushEntry[] => Array.from({ length: n }, (_, i) => ({ date: dayN(i + 1), slot: 'morning' as const }));
+
+  it('brings Sparkle Snail on day 3 even with one brush a day and no streak rule', () => {
+    const p = computeWith(oneBrushDays(3), dayN(3));
+    expect(p.creatures.map((c) => c.id)).toEqual(['chompy', 'sparkle-snail']);
+    expect(p.events).toContainEqual({ type: 'unlock', date: dayN(3), creatureId: 'sparkle-snail' });
+  });
+  it('a missed day never delays or costs a friend, it only waits for the next brush', () => {
+    const log = [...oneBrushDays(2), { date: dayN(6), slot: 'morning' as const }];
+    expect(computeWith(log, dayN(6)).creatures.map((c) => c.id)).toEqual(['chompy', 'sparkle-snail']);
+  });
+  it('gives a sticker or accessory at small stops and records each stop as an event', () => {
+    const p = computeWith(oneBrushDays(2), dayN(2));
+    expect(p.events.filter((e) => e.type === 'trackStop').map((e) => (e.type === 'trackStop' ? [e.step, e.kind] : []))).toEqual([
+      [1, 'sticker'],
+      [2, 'accessory'],
+    ]);
+    expect(p.accessories).toBe(1);
+  });
+  it('announces a rank-up when the brush count crosses a threshold', () => {
+    const p = computeWith(oneBrushDays(10), dayN(10));
+    expect(p.events).toContainEqual({ type: 'rankUp', date: dayN(10), rankId: 'bubble-scrubber', rankName: 'Bubble Scrubber' });
+  });
+  it('keeps streak-unlocked friends he already earned (grandfathering) and then follows the track', () => {
+    const p = computeWith(log(14), dayN(14), { streakUnlocksUntil: dayN(7) });
+    expect(has(p, 'bubblebop')).toBe(true);
+    expect(has(p, 'minty-moth')).toBe(false);
+  });
+  it('reports days to the next friend from the track', () => {
+    const p = computeWith(oneBrushDays(1), dayN(1));
+    expect(p.next).toMatchObject({ daysNeeded: 2, chapterDays: 3 });
+    expect(p.next?.creature.id).toBe('sparkle-snail');
   });
 });

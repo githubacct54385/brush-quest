@@ -27,16 +27,13 @@ export function nextRewards(progress: Progress, brushesToday: number): Goal[] {
 
   const next = progress.next;
   if (next) {
-    const need = next.creature.unlockStreak;
+    const first = next.creature.unlockStreak === 0;
     goals.push({
       id: 'friend',
-      title: need === 0 ? 'Meet your first friend' : 'Next friend',
-      done: need === 0 ? 0 : Math.min(progress.streak, need),
-      total: Math.max(need, 1),
-      hint:
-        need === 0
-          ? 'Brush once to meet your first friend!'
-          : `${plural(next.streakNeeded, 'more day', 'more days')} of full brushing.`,
+      title: first ? 'Meet your first friend' : 'Next friend',
+      done: first ? 0 : next.chapterDays - next.daysNeeded,
+      total: next.chapterDays,
+      hint: first ? 'Brush once to meet your first friend!' : `${plural(next.daysNeeded, 'more day', 'more days')} of brushing.`,
       creatureId: next.creature.id,
       form: 1,
     });

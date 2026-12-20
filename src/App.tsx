@@ -25,7 +25,8 @@ import { ParentScreen } from './screens/ParentScreen';
 import type { LengthSettings } from './core/length';
 import { formatSide } from './settings';
 import { HomeTiles } from './screens/HomeTiles';
-import { trackState } from './core/track';
+import { trackState, type TrackState } from './core/track';
+import { loadStreakCutoff } from './core/trackSince';
 import { HomeSummary } from './screens/HomeSummary';
 import { BathroomScreen } from './screens/BathroomScreen';
 import { addEntry, loadBathroom, saveBathroom, totalBathroomStickers, type BathroomData } from './core/bathroom';
@@ -49,6 +50,9 @@ interface Result {
   saved: boolean;
   /** True when two brushes already counted today, so this one earns nothing. */
   alreadyDone: boolean;
+  /** His place on the track after this brush, and where the token was before it. */
+  track: TrackState;
+  movedFrom: number;
 }
 
 export function App() {
@@ -110,12 +114,13 @@ export function App() {
   };
 
   const today = localDateKey(new Date());
+  const [streakCutoff, setStreakCutoff] = useState(() => loadStreakCutoff(loadData().log, today));
   const side = useMemo(() => effectiveSideSeconds(length, daySummaries(data)), [length, data]);
   const changeLength = (next: LengthSettings) => {
     setLength(next);
     saveLength(next);
   };
-  const progress = useMemo(() => computeProgress(data.log, today), [data, today]);
+  const progress = useMemo(() => computeProgress(data.log, today, { streakUnlocksUntil: streakCutoff }), [data, today, streakCutoff]);
 
   const inventory = useMemo(() => buildInventory(progress, totalBathroomStickers(bathroom.entries)), [progress, bathroom]);
   const buddySticker = (id: string) => {
@@ -130,17 +135,17 @@ export function App() {
     const now = new Date();
     const entry = nextFreeSlot(data, now);
     if (!entry) {
-      setResult({ events: [], saved: true, alreadyDone: true });
+      setResult({ events: [], saved: true, alreadyDone: true, track, movedFrom: track.steps });
       setScreen('result');
       return;
     }
-    const before = computeProgress(data.log, entry.date);
+    const before = computeProgress(data.log, entry.date, { streakUnlocksUntil: streakCutoff });
     const next = addBrush(data, entry);
-    const after = computeProgress(next.log, entry.date);
+    const after = computeProgress(next.log, entry.date, { streakUnlocksUntil: streakCutoff });
     const saved = saveData(next);
     setData(next);
     const events = after.events.slice(before.events.length);
-    setResult({ events, saved, alreadyDone: false });
+    setResult({ events, saved, alreadyDone: false, track: trackState(next.log), movedFrom: track.steps });
     setScreen(revealsFor(events).length > 0 ? 'reveal' : 'result');
   };
 
@@ -148,6 +153,7 @@ export function App() {
   const wipeAll = () => {
     wipeEverything();
     setData(loadData());
+    setStreakCutoff(loadStreakCutoff([], today));
     setBathroom(loadBathroom());
     setWorn(loadWorn());
     setWornStickers(loadWornStickers());

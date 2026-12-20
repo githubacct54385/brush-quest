@@ -173,3 +173,9 @@ export function trackState(log: readonly BrushEntry[]): TrackState {
     rank: rankFor(totalBrushes),
   };
 }
+
+/** The step at which a friend arrives on the track (the end of their chapter), or null for the starter and unknown ids. */
+export function friendStep(creatureId: string): number | null {
+  const i = CHAPTER_FRIENDS.findIndex((c) => c.id === creatureId);
+  return i < 0 ? null : chapterAt(i).endStep;
+}

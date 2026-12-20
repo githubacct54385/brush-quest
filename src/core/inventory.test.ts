@@ -20,14 +20,15 @@ describe('inventory', () => {
     const log = [...day('2026-03-01'), ...day('2026-03-02'), ...day('2026-03-03')];
     const inv = buildInventory(computeProgress(log, '2026-03-04'));
     expect(inv.friends.map((f) => f.name)).toEqual(['Chompfin', 'Sparkle Snail']);
-    expect(inv.stickers).toHaveLength(3);
-    expect(inv.decorations).toHaveLength(3);
-    expect(inv.decorations.map((d) => d.id)).toEqual(['decoration-0', 'decoration-1', 'decoration-2']);
+    // A daily sticker and accessory per day, plus the first three stops on the track.
+    expect(inv.stickers).toHaveLength(4);
+    expect(inv.decorations).toHaveLength(4);
+    expect(inv.decorations.map((d) => d.id)).toEqual(['decoration-0', 'decoration-1', 'decoration-2', 'decoration-3']);
   });
 
   it('adds bathroom stickers but caps at the pool size', () => {
     const p = computeProgress(day('2026-03-01'), '2026-03-01');
-    expect(buildInventory(p, 2).stickers).toHaveLength(3);
+    expect(buildInventory(p, 2).stickers).toHaveLength(4);
     expect(buildInventory(p, 500).stickers).toHaveLength(40);
   });
 
