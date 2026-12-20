@@ -15,6 +15,8 @@ import {
 import { BrushScreen } from './screens/BrushScreen';
 import { RewardsScreen } from './screens/RewardsScreen';
 import { DressUpScreen } from './screens/DressUpScreen';
+import { BuddyScreen } from './screens/BuddyScreen';
+import { loadBuddy, pickBuddy, saveBuddy } from './core/buddy';
 import { InventoryScreen } from './screens/InventoryScreen';
 import { buildInventory } from './core/inventory';
 import { CollectionScreen } from './screens/CollectionScreen';
@@ -39,7 +41,7 @@ import {
   saveSound,
 } from './settings';
 
-type Screen = 'home' | 'bathroom' | 'brush' | 'reveal' | 'result' | 'collection' | 'rewards' | 'inventory' | 'dressup' | 'gate' | 'parent';
+type Screen = 'home' | 'bathroom' | 'brush' | 'reveal' | 'result' | 'collection' | 'rewards' | 'inventory' | 'dressup' | 'buddy' | 'gate' | 'parent';
 
 interface Result {
   events: RewardEvent[];
@@ -81,6 +83,11 @@ export function App() {
   const changeWorn = (next: Worn) => {
     setWorn(next);
     saveWorn(next);
+  };
+  const [buddyId, setBuddyId] = useState<string | null>(loadBuddy);
+  const changeBuddy = (id: string | null) => {
+    setBuddyId(id);
+    saveBuddy(id);
   };
   const [bathroom, setBathroom] = useState<BathroomData>(loadBathroom);
   const changeBathroom = (next: BathroomData) => {
@@ -131,6 +138,7 @@ export function App() {
     setData(loadData());
     setBathroom(loadBathroom());
     setWorn(loadWorn());
+    setBuddyId(loadBuddy());
     setLength(loadLength());
     setSoundOpts(loadSound());
     setMotion(loadMotion());
@@ -142,8 +150,8 @@ export function App() {
   };
 
   if (screen === 'brush' && sound.current) {
-    const newest = progress.creatures[progress.creatures.length - 1];
-    return <BrushScreen sound={sound.current} buddy={newest && { id: newest.id, form: newest.form }} totalSeconds={totalSeconds(side)} onVoice={(voice) => { const next = { ...soundOpts, voice }; setSoundOpts(next); saveSound(next); }} onExit={() => setScreen('home')} onComplete={completeBrush} />;
+    const buddy = pickBuddy(progress.creatures, buddyId);
+    return <BrushScreen sound={sound.current} buddy={buddy && { id: buddy.id, form: buddy.form }} totalSeconds={totalSeconds(side)} onVoice={(voice) => { const next = { ...soundOpts, voice }; setSoundOpts(next); saveSound(next); }} onExit={() => setScreen('home')} onComplete={completeBrush} />;
   }
   if (screen === 'bathroom') {
     return (
@@ -177,6 +185,7 @@ export function App() {
       />
     );
   }
+  if (screen === 'buddy') return <BuddyScreen inventory={inventory} worn={worn} chosen={buddyId} onChoose={changeBuddy} onBack={() => setScreen('home')} />;
   if (screen === 'dressup') return <DressUpScreen inventory={inventory} worn={worn} onWear={(id, i) => changeWorn(wearExclusive(worn, id, i))} onBack={() => setScreen('inventory')} />;
   if (screen === 'inventory') return <InventoryScreen inventory={inventory} onDressUp={() => setScreen('dressup')} onBack={() => setScreen('home')} />;
   if (screen === 'rewards') return <RewardsScreen progress={progress} brushesToday={brushesToday} onBack={() => setScreen('home')} />;
@@ -233,7 +242,7 @@ export function App() {
           ))}
         </div>
       </div>
-      <HomeSummary progress={progress} onCollection={() => setScreen('collection')} onRewards={() => setScreen('rewards')} onInventory={() => setScreen('inventory')} />
+      <HomeSummary progress={progress} onCollection={() => setScreen('collection')} onRewards={() => setScreen('rewards')} onInventory={() => setScreen('inventory')} onBuddy={() => setScreen('buddy')} />
       <button class="link" onClick={() => setScreen('gate')}>
         Grown-ups
       </button>

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { ALL_KEYS, wipeEverything } from './wipe';
 import { BATHROOM_KEY, EMPTY_BATHROOM, loadBathroom, saveBathroom } from './bathroom';
 import { loadVoiceSettings, saveVoiceSettings, DEFAULT_VOICE } from './voice';
+import { loadBuddy, saveBuddy } from './buddy';
 import { loadWorn, saveWorn } from './dressup';
 import { loadData, saveData, addBrush, emptyData } from './store';
 import { loadMotion, saveMotion } from './motion';
@@ -26,12 +27,13 @@ describe('wipeEverything', () => {
     saveData(addBrush(emptyData(), { date: '2026-01-05', slot: 'morning' }), s);
     saveBathroom({ enabled: false, entries: [{ date: '2026-01-05', level: 4 }] }, s);
     saveWorn({ chompy: 2 }, s);
+    saveBuddy('chompy', s);
     saveVoiceSettings({ voiceURI: 'Samantha', rate: 0.7 }, s);
     saveLength({ sideSeconds: 25, ramp: true, rampStart: '2026-01-01' }, s);
     saveSound({ music: false, voice: false }, s);
     saveMotion('on', s);
     s.setItem('brush-quest:session-seconds', '60');
-    expect(s.m.size).toBeGreaterThanOrEqual(7);
+    expect(s.m.size).toBeGreaterThanOrEqual(8);
 
     wipeEverything(s);
 
@@ -39,6 +41,7 @@ describe('wipeEverything', () => {
     expect(loadData(s)).toEqual(emptyData());
     expect(loadBathroom(s)).toEqual(EMPTY_BATHROOM);
     expect(loadWorn(s)).toEqual({});
+    expect(loadBuddy(s)).toBeNull();
     expect(loadVoiceSettings(s)).toEqual(DEFAULT_VOICE);
     expect(loadLength(s).sideSeconds).toBe(15);
     expect(loadSound(s)).toEqual({ music: true, voice: false });
