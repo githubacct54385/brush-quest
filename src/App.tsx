@@ -25,6 +25,7 @@ import { ParentScreen } from './screens/ParentScreen';
 import type { LengthSettings } from './core/length';
 import { formatSide } from './settings';
 import { HomeTiles } from './screens/HomeTiles';
+import { trackState } from './core/track';
 import { HomeSummary } from './screens/HomeSummary';
 import { BathroomScreen } from './screens/BathroomScreen';
 import { addEntry, loadBathroom, saveBathroom, totalBathroomStickers, type BathroomData } from './core/bathroom';
@@ -122,6 +123,7 @@ export function App() {
     return d ? { shape: d.kind, hex: d.hex } : null;
   };
   const buddyDecoration = (id: string) => wornDecoration(worn, id, inventory.decorations);
+  const track = useMemo(() => trackState(data.log), [data]);
   const brushesToday = useMemo(() => data.log.filter((e) => e.date === today).length, [data, today]);
 
   const completeBrush = () => {
@@ -199,7 +201,7 @@ export function App() {
   if (screen === 'buddy') return <BuddyScreen inventory={inventory} worn={worn} chosen={buddyId} onChoose={changeBuddy} onBack={() => setScreen('home')} />;
   if (screen === 'dressup') return <DressUpScreen inventory={inventory} worn={worn} wornStickers={wornStickers} onWear={(id, i) => changeWorn(wearExclusive(worn, id, i))} onWearSticker={(id, i) => changeWornStickers(wearExclusive(wornStickers, id, i))} onBack={() => setScreen('inventory')} />;
   if (screen === 'inventory') return <InventoryScreen inventory={inventory} onDressUp={() => setScreen('dressup')} onBack={() => setScreen('home')} />;
-  if (screen === 'rewards') return <RewardsScreen progress={progress} brushesToday={brushesToday} onBack={() => setScreen('home')} />;
+  if (screen === 'rewards') return <RewardsScreen progress={progress} track={track} brushesToday={brushesToday} onBack={() => setScreen('home')} />;
   if (screen === 'collection') return <CollectionScreen progress={progress} worn={worn} onWear={(id, i) => changeWorn(wearExclusive(worn, id, i))} bonusStickers={totalBathroomStickers(bathroom.entries)} onBack={() => setScreen('home')} />;
   if (screen === 'reveal' && result) {
     return <RevealScreen reveals={revealsFor(result.events)} sound={soundOpts.music} onDone={() => setScreen('result')} />;
@@ -253,7 +255,7 @@ export function App() {
           ))}
         </div>
       </div>
-      <HomeSummary progress={progress} onCollection={() => setScreen('collection')} onRewards={() => setScreen('rewards')} onInventory={() => setScreen('inventory')} onBuddy={() => setScreen('buddy')} />
+      <HomeSummary progress={progress} track={track} onCollection={() => setScreen('collection')} onRewards={() => setScreen('rewards')} onInventory={() => setScreen('inventory')} onBuddy={() => setScreen('buddy')} />
       <button class="link" onClick={() => setScreen('gate')}>
         Grown-ups
       </button>
