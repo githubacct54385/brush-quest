@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import type { Sound } from '../audio';
+import type { AccessoryKind } from '../core/collectibles';
 import { MouthScene } from '../art/MouthScene';
 import { CountdownRing, MouthDiagram } from '../components';
 import { encouragement } from '../core/encouragement';
@@ -24,6 +25,7 @@ const BANNER_MS = 2200;
 export function BrushScreen({
   sound,
   buddy,
+  buddyAccessory,
   onVoice,
   onExit,
   onComplete,
@@ -31,6 +33,8 @@ export function BrushScreen({
 }: {
   sound: Sound;
   buddy?: { id: string; form: 1 | 2 | 3 };
+  /** What the buddy wears while brushing. */
+  buddyAccessory?: { kind: AccessoryKind; hex: string } | null;
   onVoice: (voice: boolean) => void;
   onExit: () => void;
   onComplete: () => void;
@@ -172,7 +176,7 @@ export function BrushScreen({
           )}
         </div>
       )}
-      <MouthScene creature={helper} progress={quarterProgress(session)} paused={paused} quarter={quarter} />
+      <MouthScene creature={helper} accessory={buddyAccessory} progress={quarterProgress(session)} paused={paused} quarter={quarter} />
       <div class="dive-dock">
       <div class="dive-row">
         <div class="mouth-card">

@@ -28,7 +28,7 @@ import { HomeTiles } from './screens/HomeTiles';
 import { HomeSummary } from './screens/HomeSummary';
 import { BathroomScreen } from './screens/BathroomScreen';
 import { addEntry, loadBathroom, saveBathroom, totalBathroomStickers, type BathroomData } from './core/bathroom';
-import { loadWorn, saveWorn, wearExclusive, type Worn } from './core/dressup';
+import { loadWorn, saveWorn, wearExclusive, wornDecoration, type Worn } from './core/dressup';
 import { loadMotion, reduceMotion, saveMotion, type MotionSetting } from './core/motion';
 import { wipeEverything } from './core/wipe';
 import { RevealScreen } from './screens/RevealScreen';
@@ -112,6 +112,7 @@ export function App() {
   const progress = useMemo(() => computeProgress(data.log, today), [data, today]);
 
   const inventory = useMemo(() => buildInventory(progress, totalBathroomStickers(bathroom.entries)), [progress, bathroom]);
+  const buddyDecoration = (id: string) => wornDecoration(worn, id, inventory.decorations);
   const brushesToday = useMemo(() => data.log.filter((e) => e.date === today).length, [data, today]);
 
   const completeBrush = () => {
@@ -151,7 +152,7 @@ export function App() {
 
   if (screen === 'brush' && sound.current) {
     const buddy = pickBuddy(progress.creatures, buddyId);
-    return <BrushScreen sound={sound.current} buddy={buddy && { id: buddy.id, form: buddy.form }} totalSeconds={totalSeconds(side)} onVoice={(voice) => { const next = { ...soundOpts, voice }; setSoundOpts(next); saveSound(next); }} onExit={() => setScreen('home')} onComplete={completeBrush} />;
+    return <BrushScreen sound={sound.current} buddy={buddy && { id: buddy.id, form: buddy.form }} buddyAccessory={buddy ? buddyDecoration(buddy.id) : null} totalSeconds={totalSeconds(side)} onVoice={(voice) => { const next = { ...soundOpts, voice }; setSoundOpts(next); saveSound(next); }} onExit={() => setScreen('home')} onComplete={completeBrush} />;
   }
   if (screen === 'bathroom') {
     return (

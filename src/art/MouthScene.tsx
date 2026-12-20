@@ -1,3 +1,4 @@
+import type { AccessoryKind } from '../core/collectibles';
 import { CreatureArt } from './CreatureArt';
 import { creatureMove } from '../core/scene';
 import { TEETH, brushTooth, teethLeft, toothClean, toothColor, type Tooth } from '../core/mouth';
@@ -59,11 +60,14 @@ function ToothShape({ tooth, clean, active }: { tooth: Tooth; clean: number; act
  */
 export function MouthScene({
   creature,
+  accessory,
   progress,
   paused,
   quarter,
 }: {
   creature: { id: string; form: 1 | 2 | 3 };
+  /** What the friend is wearing, if anything. */
+  accessory?: { kind: AccessoryKind; hex: string } | null;
   /** 0 to 1 within the current quarter. */
   progress: number;
   paused: boolean;
@@ -117,7 +121,7 @@ export function MouthScene({
         {/* The creature peeks over the lip on the other side, cheering. */}
         <svg x={right ? -6 : 266} y="156" width="100" height="100" overflow="visible">
           <g class={move ? `mbuddy move-${move}` : 'mbuddy mbuddy-bob'}>
-            <CreatureArt id={creature.id} form={creature.form} />
+            <CreatureArt id={creature.id} form={creature.form} accessory={accessory} />
           </g>
         </svg>
       </svg>
