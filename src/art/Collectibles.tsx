@@ -2,7 +2,8 @@ import type { AccessoryKind, StickerShape } from '../core/collectibles';
 
 const INK = '#23407a';
 
-export function StickerIcon({ shape, hex, label }: { shape: StickerShape; hex: string; label: string }) {
+/** With `bare`, returns just the shapes so it can sit inside another svg. */
+export function StickerIcon({ shape, hex, label, bare = false }: { shape: StickerShape; hex: string; label: string; bare?: boolean }) {
   const common = { fill: hex, stroke: INK, 'stroke-width': 3, 'stroke-linejoin': 'round' as const };
   let body;
   switch (shape) {
@@ -38,6 +39,7 @@ export function StickerIcon({ shape, hex, label }: { shape: StickerShape; hex: s
         </>
       );
   }
+  if (bare) return <>{body}</>;
   return (
     <svg class="sticker" viewBox="0 0 60 60" role="img" aria-label={label}>
       {body}
