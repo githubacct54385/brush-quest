@@ -7,7 +7,7 @@ const labelFor = (id: string, form: 1 | 2 | 3) => {
   return def ? creatureName(def, form) : undefined;
 };
 
-export function HomeSummary({ progress, onCollection }: { progress: Progress; onCollection: () => void }) {
+export function HomeSummary({ progress, onCollection, onRewards }: { progress: Progress; onCollection: () => void; onRewards: () => void }) {
   const next = progress.next;
   return (
     <section class="summary" aria-label="Your progress">
@@ -26,6 +26,9 @@ export function HomeSummary({ progress, onCollection }: { progress: Progress; on
             : `Next friend in ${next.streakNeeded} ${next.streakNeeded === 1 ? 'day' : 'days'} of full brushing.`}
         </p>
       )}
+      <button class="chip" onClick={onRewards}>
+        My rewards
+      </button>
     </section>
   );
 }

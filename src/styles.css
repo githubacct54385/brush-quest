@@ -1544,3 +1544,51 @@ html[data-motion='reduce'] .tooth-spark,
 html[data-motion='reduce'] .mbuddy {
   animation: none;
 }
+
+/* Rewards progress screen */
+.goals {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0;
+  display: grid;
+  gap: 10px;
+}
+.goal {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 12%);
+  color: #0b3a4d;
+}
+.goal .creature {
+  width: 64px;
+  height: 64px;
+  flex: none;
+}
+.goal-body {
+  flex: 1;
+  min-width: 0;
+}
+.goal-body h2 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+.goal-body p {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+}
+.meter {
+  height: 14px;
+  border-radius: 7px;
+  background: #d9f2f4;
+  overflow: hidden;
+}
+.meter span {
+  display: block;
+  height: 100%;
+  border-radius: 7px;
+  background: #0b7f8f;
+}
