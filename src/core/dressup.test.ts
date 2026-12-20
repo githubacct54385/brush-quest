@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DRESSUP_KEY, loadWorn, saveWorn, wear, wornIndex } from './dressup';
+import { DRESSUP_KEY, loadWorn, saveWorn, wear, wearExclusive, wearerOf, wornIndex } from './dressup';
 
 const mem = () => {
   const m = new Map<string, string>();
@@ -28,5 +28,21 @@ describe('dress-up', () => {
     expect(loadWorn(s)).toEqual({});
     s.setItem(DRESSUP_KEY, 'nope');
     expect(loadWorn(s)).toEqual({});
+  });
+});
+
+describe('one accessory per friend', () => {
+  it('moves an accessory from the friend who wore it', () => {
+    const a = wearExclusive({ chompy: 2, snorkle: 0 }, 'pebblepup', 2);
+    expect(a).toEqual({ pebblepup: 2, snorkle: 0 });
+  });
+  it('keeps others when taking one off or changing', () => {
+    expect(wearExclusive({ chompy: 2, snorkle: 0 }, 'chompy', null)).toEqual({ snorkle: 0 });
+    expect(wearExclusive({ chompy: 2 }, 'chompy', 1)).toEqual({ chompy: 1 });
+  });
+  it('finds who wears an owned accessory', () => {
+    expect(wearerOf({ chompy: 2 }, 2, 3)).toBe('chompy');
+    expect(wearerOf({ chompy: 2 }, 2, 2)).toBeNull();
+    expect(wearerOf({}, 0, 3)).toBeNull();
   });
 });
