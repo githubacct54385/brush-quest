@@ -61,3 +61,10 @@ export function wearExclusive(worn: Worn, creatureId: string, index: number | nu
   }
   return next;
 }
+
+/** What a friend is wearing, ready to draw (kind and colour), or null. `decorations` is in the order earned. */
+export function wornDecoration<T extends { kind: string; hex: string }>(worn: Worn, creatureId: string, decorations: readonly T[]): { kind: T['kind']; hex: string } | null {
+  const i = wornIndex(worn, creatureId, decorations.length);
+  const d = i === null ? undefined : decorations[i];
+  return d ? { kind: d.kind, hex: d.hex } : null;
+}

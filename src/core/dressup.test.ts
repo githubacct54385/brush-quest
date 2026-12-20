@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DRESSUP_KEY, loadWorn, saveWorn, wear, wearExclusive, wearerOf, wornIndex } from './dressup';
+import { DRESSUP_KEY, loadWorn, saveWorn, wear, wearExclusive, wearerOf, wornDecoration, wornIndex } from './dressup';
 
 const mem = () => {
   const m = new Map<string, string>();
@@ -44,5 +44,19 @@ describe('one accessory per friend', () => {
     expect(wearerOf({ chompy: 2 }, 2, 3)).toBe('chompy');
     expect(wearerOf({ chompy: 2 }, 2, 2)).toBeNull();
     expect(wearerOf({}, 0, 3)).toBeNull();
+  });
+});
+
+describe('wornDecoration', () => {
+  const decorations = [
+    { kind: 'hat', hex: '#111111' },
+    { kind: 'bow', hex: '#222222' },
+  ];
+  it('returns the kind and colour of what the friend wears', () => {
+    expect(wornDecoration({ chompy: 1 }, 'chompy', decorations)).toEqual({ kind: 'bow', hex: '#222222' });
+  });
+  it('returns null when nothing is worn or the item is no longer owned', () => {
+    expect(wornDecoration({}, 'chompy', decorations)).toBeNull();
+    expect(wornDecoration({ chompy: 5 }, 'chompy', decorations)).toBeNull();
   });
 });
