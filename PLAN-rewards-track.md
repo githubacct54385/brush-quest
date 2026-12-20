@@ -1,6 +1,6 @@
 # Plan: the rewards track and dressing up friends
 
-Status: proposal for Alexander to read. Nothing here is built yet.
+Status: agreed with Alexander. Nothing here is built yet.
 
 ## What we are building, in one minute
 
@@ -103,9 +103,9 @@ Each one is small enough to review on its own, and each leaves the app working.
 
 PRs 1 to 3 can go first and ship the dress-up part quickly. PRs 4 to 7 are the track.
 
-## Questions for Alexander
+## Decisions (all four settled with Alexander)
 
-1. **Friends move from streaks to chapter ends.** Today friends unlock at streak milestones, which a miss can delay. On the track they unlock at fixed days (table above), so a miss never costs him a friend. Any friend he already has stays. This makes the spec's day table out of date, and I would update it. OK to switch?
-2. **Decided:** chapter 1 is 3 days as a hook, with small rewards close together early, then chapters stretch out.
-3. **Second brush gives stars toward rank, not track steps.** Right balance, or should the evening brush also give a small prize?
-4. **How much art now?** Placeholder shapes first (faster), or wait for themed art before shipping the track?
+1. **Friends unlock at fixed chapter ends**, not streak milestones, so a miss never costs a friend. Friends he already has stay. The spec's day table will be updated when this is built.
+2. **Chapter 1 is 3 days** as a hook, with small prizes close together early, then chapters stretch out.
+3. **The second brush of the day earns stars toward rank**, not extra track steps.
+4. **The track ships first with placeholder art**, and the themed art follows in batches.
