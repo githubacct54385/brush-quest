@@ -31,6 +31,11 @@ A phone-first, fully offline PWA that helps a 6-year-old brush his teeth well, t
 - A parent can mark a brush as missed.
 - A parent can also log a brush done without the timer.
 
+## Rewards track
+See PLAN-rewards-track.md for the full design. In short: one long path with no resets. He moves one step for every day he brushes at least once, and a miss never moves him back. The path is split into chapters (3, 7, 10, 12, 14, then 15 days each, forever). Each chapter has a theme, small stops (a sticker or an accessory) and a big stop at the end: a new friend, or in later chapters a sticker and an accessory. Both brushes count towards his rank (Plaque Rookie up to Cavity Crusher), so brushing twice a day ranks up faster without changing the pace of the track. He can dress a friend with an accessory and a sticker, and the friend wears them while he brushes.
+
+**This replaces the streak milestones for new friends.** Friends arrive at the end of chapters, so a missed day never costs one. Anyone who already earned a friend by streak keeps it. Where the table below and the track disagree, the track wins; the streak still drives week chests, and the daily sticker and full-day accessory still apply on top of the track prizes.
+
 ## Rewards
 Design goal: a 6-year-old gets something fun after every brush, not after days of waiting.
 
@@ -38,7 +43,7 @@ Design goal: a 6-year-old gets something fun after every brush, not after days o
 - **Two brushes a day count.** At most two brushes per calendar day count for rewards, creature points and streaks: the first two, at any time of day. Two counted brushes make a full day. Ideally one is in the morning and one at night, but the app does not enforce when. He can still run extra brushes whenever he likes (no lockout), but they are not logged, earn nothing, and the result screen says so kindly. Internally the two counted brushes of a day are stored as the 'morning' and 'evening' slots, in order.
 - **Every brush feeds his creatures.** Each completed brush gives 1 point to every creature he owns. Creatures change form after a handful of brushes (see the table), not after streak days.
 - **Every day:** a sticker for the first brush of the day. Completing both brushes (a full day) also gives an accessory for his creatures.
-- **Streak milestones** unlock a new creature as a bonus, rarer at later milestones. Unlocked creatures start at form 1 and then level up as above.
+- **Track chapters** unlock a new creature at each chapter end (see the Rewards track section). Unlocked creatures start at form 1 and then level up as above. The old streak milestones no longer unlock friends.
 - **Collection screen** shows every creature slot, with empty slots for creatures not yet unlocked, so he can see what is coming.
 - **Misses are gentle.** One grace day per week: a single missed day does not break the streak. After that, a missed day pauses the streak and drops it by 3 days, never to zero. Creatures, forms, stickers and accessories are never lost. A miss only slows the next milestone.
 - **Optional "graduation" milestone (adult toothpaste):** off by default and never required. The parent can turn it on and choose the milestone, or trigger it manually. It is not tied to a fixed day. Kid toothpaste can continue indefinitely, and all creature and sticker rewards are identical either way. The app does not push either choice. When to switch is to be confirmed with his dentist.
