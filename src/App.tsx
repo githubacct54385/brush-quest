@@ -28,7 +28,7 @@ import { HomeTiles } from './screens/HomeTiles';
 import { HomeSummary } from './screens/HomeSummary';
 import { BathroomScreen } from './screens/BathroomScreen';
 import { addEntry, loadBathroom, saveBathroom, totalBathroomStickers, type BathroomData } from './core/bathroom';
-import { loadWorn, saveWorn, wearExclusive, wornDecoration, type Worn } from './core/dressup';
+import { loadWorn, saveWorn, wearExclusive, wornDecoration, loadWornStickers, saveWornStickers, type Worn } from './core/dressup';
 import { loadMotion, reduceMotion, saveMotion, type MotionSetting } from './core/motion';
 import { wipeEverything } from './core/wipe';
 import { RevealScreen } from './screens/RevealScreen';
@@ -84,6 +84,11 @@ export function App() {
     setWorn(next);
     saveWorn(next);
   };
+  const [wornStickers, setWornStickers] = useState<Worn>(loadWornStickers);
+  const changeWornStickers = (next: Worn) => {
+    setWornStickers(next);
+    saveWornStickers(next);
+  };
   const [buddyId, setBuddyId] = useState<string | null>(loadBuddy);
   const changeBuddy = (id: string | null) => {
     setBuddyId(id);
@@ -112,6 +117,10 @@ export function App() {
   const progress = useMemo(() => computeProgress(data.log, today), [data, today]);
 
   const inventory = useMemo(() => buildInventory(progress, totalBathroomStickers(bathroom.entries)), [progress, bathroom]);
+  const buddySticker = (id: string) => {
+    const d = wornDecoration(wornStickers, id, inventory.stickers);
+    return d ? { shape: d.kind, hex: d.hex } : null;
+  };
   const buddyDecoration = (id: string) => wornDecoration(worn, id, inventory.decorations);
   const brushesToday = useMemo(() => data.log.filter((e) => e.date === today).length, [data, today]);
 
@@ -139,6 +148,7 @@ export function App() {
     setData(loadData());
     setBathroom(loadBathroom());
     setWorn(loadWorn());
+    setWornStickers(loadWornStickers());
     setBuddyId(loadBuddy());
     setLength(loadLength());
     setSoundOpts(loadSound());
@@ -152,7 +162,7 @@ export function App() {
 
   if (screen === 'brush' && sound.current) {
     const buddy = pickBuddy(progress.creatures, buddyId);
-    return <BrushScreen sound={sound.current} buddy={buddy && { id: buddy.id, form: buddy.form }} buddyAccessory={buddy ? buddyDecoration(buddy.id) : null} totalSeconds={totalSeconds(side)} onVoice={(voice) => { const next = { ...soundOpts, voice }; setSoundOpts(next); saveSound(next); }} onExit={() => setScreen('home')} onComplete={completeBrush} />;
+    return <BrushScreen sound={sound.current} buddy={buddy && { id: buddy.id, form: buddy.form }} buddyAccessory={buddy ? buddyDecoration(buddy.id) : null} buddySticker={buddy ? buddySticker(buddy.id) : null} totalSeconds={totalSeconds(side)} onVoice={(voice) => { const next = { ...soundOpts, voice }; setSoundOpts(next); saveSound(next); }} onExit={() => setScreen('home')} onComplete={completeBrush} />;
   }
   if (screen === 'bathroom') {
     return (
@@ -187,7 +197,7 @@ export function App() {
     );
   }
   if (screen === 'buddy') return <BuddyScreen inventory={inventory} worn={worn} chosen={buddyId} onChoose={changeBuddy} onBack={() => setScreen('home')} />;
-  if (screen === 'dressup') return <DressUpScreen inventory={inventory} worn={worn} onWear={(id, i) => changeWorn(wearExclusive(worn, id, i))} onBack={() => setScreen('inventory')} />;
+  if (screen === 'dressup') return <DressUpScreen inventory={inventory} worn={worn} wornStickers={wornStickers} onWear={(id, i) => changeWorn(wearExclusive(worn, id, i))} onWearSticker={(id, i) => changeWornStickers(wearExclusive(wornStickers, id, i))} onBack={() => setScreen('inventory')} />;
   if (screen === 'inventory') return <InventoryScreen inventory={inventory} onDressUp={() => setScreen('dressup')} onBack={() => setScreen('home')} />;
   if (screen === 'rewards') return <RewardsScreen progress={progress} brushesToday={brushesToday} onBack={() => setScreen('home')} />;
   if (screen === 'collection') return <CollectionScreen progress={progress} worn={worn} onWear={(id, i) => changeWorn(wearExclusive(worn, id, i))} bonusStickers={totalBathroomStickers(bathroom.entries)} onBack={() => setScreen('home')} />;
