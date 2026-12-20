@@ -14,6 +14,8 @@ import {
 } from './core/store';
 import { BrushScreen } from './screens/BrushScreen';
 import { RewardsScreen } from './screens/RewardsScreen';
+import { InventoryScreen } from './screens/InventoryScreen';
+import { buildInventory } from './core/inventory';
 import { CollectionScreen } from './screens/CollectionScreen';
 import { GateScreen } from './screens/GateScreen';
 import { ParentScreen } from './screens/ParentScreen';
@@ -36,7 +38,7 @@ import {
   saveSound,
 } from './settings';
 
-type Screen = 'home' | 'bathroom' | 'brush' | 'reveal' | 'result' | 'collection' | 'rewards' | 'gate' | 'parent';
+type Screen = 'home' | 'bathroom' | 'brush' | 'reveal' | 'result' | 'collection' | 'rewards' | 'inventory' | 'gate' | 'parent';
 
 interface Result {
   events: RewardEvent[];
@@ -101,6 +103,7 @@ export function App() {
   };
   const progress = useMemo(() => computeProgress(data.log, today), [data, today]);
 
+  const inventory = useMemo(() => buildInventory(progress, totalBathroomStickers(bathroom.entries)), [progress, bathroom]);
   const brushesToday = useMemo(() => data.log.filter((e) => e.date === today).length, [data, today]);
 
   const completeBrush = () => {
@@ -173,6 +176,7 @@ export function App() {
       />
     );
   }
+  if (screen === 'inventory') return <InventoryScreen inventory={inventory} onBack={() => setScreen('home')} />;
   if (screen === 'rewards') return <RewardsScreen progress={progress} brushesToday={brushesToday} onBack={() => setScreen('home')} />;
   if (screen === 'collection') return <CollectionScreen progress={progress} worn={worn} onWear={(id, i) => changeWorn(wear(worn, id, i))} bonusStickers={totalBathroomStickers(bathroom.entries)} onBack={() => setScreen('home')} />;
   if (screen === 'reveal' && result) {
@@ -227,7 +231,7 @@ export function App() {
           ))}
         </div>
       </div>
-      <HomeSummary progress={progress} onCollection={() => setScreen('collection')} onRewards={() => setScreen('rewards')} />
+      <HomeSummary progress={progress} onCollection={() => setScreen('collection')} onRewards={() => setScreen('rewards')} onInventory={() => setScreen('inventory')} />
       <button class="link" onClick={() => setScreen('gate')}>
         Grown-ups
       </button>

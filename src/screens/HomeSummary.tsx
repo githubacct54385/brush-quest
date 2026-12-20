@@ -7,7 +7,7 @@ const labelFor = (id: string, form: 1 | 2 | 3) => {
   return def ? creatureName(def, form) : undefined;
 };
 
-export function HomeSummary({ progress, onCollection, onRewards }: { progress: Progress; onCollection: () => void; onRewards: () => void }) {
+export function HomeSummary({ progress, onCollection, onRewards, onInventory }: { progress: Progress; onCollection: () => void; onRewards: () => void; onInventory: () => void }) {
   const next = progress.next;
   return (
     <section class="summary" aria-label="Your progress">
@@ -28,6 +28,9 @@ export function HomeSummary({ progress, onCollection, onRewards }: { progress: P
       )}
       <button class="chip" onClick={onRewards}>
         My rewards
+      </button>{' '}
+      <button class="chip" onClick={onInventory}>
+        My stuff
       </button>
     </section>
   );
