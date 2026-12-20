@@ -13,7 +13,7 @@ describe('inventory', () => {
     expect(inv.friends).toEqual([]);
     expect(inv.stickers).toEqual([]);
     expect(inv.decorations).toEqual([]);
-    expect(inv.totals).toEqual({ friends: 12, stickers: 40, decorations: 25 });
+    expect(inv.totals).toEqual({ friends: 12, stickers: 64, decorations: 40 });
   });
 
   it('lists friends with their form names and what was earned', () => {
@@ -29,7 +29,7 @@ describe('inventory', () => {
   it('adds bathroom stickers but caps at the pool size', () => {
     const p = computeProgress(day('2026-03-01'), '2026-03-01');
     expect(buildInventory(p, 2).stickers).toHaveLength(4);
-    expect(buildInventory(p, 500).stickers).toHaveLength(40);
+    expect(buildInventory(p, 500).stickers).toHaveLength(64);
   });
 
   it('round-trips decoration ids', () => {

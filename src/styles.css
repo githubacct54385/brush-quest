@@ -1759,3 +1759,10 @@ html[data-motion='reduce'] .track-token {
 html[data-motion='reduce'] .track-slide {
   animation: none;
 }
+
+.rank-badge {
+  width: 44px;
+  height: 52px;
+  vertical-align: middle;
+  margin-right: 8px;
+}

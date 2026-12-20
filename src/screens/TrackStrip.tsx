@@ -1,13 +1,16 @@
 import { useEffect, useRef } from 'preact/hooks';
 import { CreatureArt } from '../art/CreatureArt';
 import { AccessoryIcon, StickerIcon } from '../art/Collectibles';
+import { ACCESSORY_KINDS, COLORS, STICKER_SHAPES } from '../core/collectibles';
 import { chapterAt, chapterOfStep, type Chapter, type Stop, type TrackState } from '../core/track';
 
 /** Placeholder look for each kind of stop. Themed art comes later. */
 function StopIcon({ stop, reached }: { stop: Stop; reached: boolean }) {
+  // Each stop gets its own shape and colour so the track looks varied until themed art arrives.
+  const colour = COLORS[stop.step % COLORS.length]?.hex ?? '#ffc83d';
   if (stop.kind === 'friend' && stop.creatureId) return <CreatureArt id={stop.creatureId} form={1} silhouette={!reached} />;
-  if (stop.kind === 'sticker') return <StickerIcon shape="star" hex="#ffc83d" label="" />;
-  if (stop.kind === 'accessory') return <AccessoryIcon kind="bow" hex="#ff7a6b" label="" />;
+  if (stop.kind === 'sticker') return <StickerIcon shape={STICKER_SHAPES[stop.step % STICKER_SHAPES.length] ?? 'star'} hex={colour} label="" />;
+  if (stop.kind === 'accessory') return <AccessoryIcon kind={ACCESSORY_KINDS[stop.step % ACCESSORY_KINDS.length] ?? 'bow'} hex={colour} label="" />;
   return <AccessoryIcon kind="crown" hex="#ffc83d" label="" />;
 }
 

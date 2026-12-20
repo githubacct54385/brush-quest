@@ -1,6 +1,7 @@
 import { CREATURES, creatureName } from '../core/creatures';
 import type { RewardEvent } from '../core/rewards';
 import type { TrackState } from '../core/track';
+import { RankBadge } from '../art/RankBadge';
 import { TrackPeek } from './TrackStrip';
 
 const nameOf = (id: string, form: 1 | 2 | 3 = 1) => {
@@ -68,6 +69,7 @@ export function ResultScreen({
         </p>
       )}
       {!saved && <p class="note">This device could not save your brushing. Ask a grown-up.</p>}
+      {events.some((e) => e.type === 'rankUp') && <RankBadge index={track.rank.index} />}
       <TrackPeek track={track} movedFrom={movedFrom} />
       <ul class="rewards">
         {lines.map((l) => (

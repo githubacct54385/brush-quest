@@ -2,6 +2,7 @@ import { CreatureArt } from '../art/CreatureArt';
 import { nextRewards } from '../core/nextRewards';
 import type { Progress } from '../core/rewards';
 import type { TrackState } from '../core/track';
+import { RankBadge } from '../art/RankBadge';
 import { TrackStrip } from './TrackStrip';
 
 /** "What am I about to get?" One bar per thing he is working towards. */
@@ -11,6 +12,7 @@ export function RewardsScreen({ progress, track, brushesToday, onBack }: { progr
     <section class="phone">
       <h1>My rewards</h1>
       <p class="track-rank">
+        <RankBadge index={track.rank.index} />
         {track.rank.rank.name}
         {track.rank.next && <small> · {track.rank.brushesToNext} more {track.rank.brushesToNext === 1 ? 'brush' : 'brushes'} to {track.rank.next.name}</small>}
       </p>
