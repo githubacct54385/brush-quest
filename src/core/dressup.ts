@@ -5,9 +5,9 @@ export type Worn = Record<string, number>;
 
 export const DRESSUP_KEY = 'brush-quest:dressup';
 
-export function loadWorn(store: KeyValueStore = localStorage): Worn {
+export function loadWorn(store: KeyValueStore = localStorage, key: string = DRESSUP_KEY): Worn {
   try {
-    const raw = store.getItem(DRESSUP_KEY);
+    const raw = store.getItem(key);
     if (raw === null) return {};
     const v = JSON.parse(raw) as unknown;
     if (typeof v !== 'object' || v === null || Array.isArray(v)) return {};
@@ -21,9 +21,9 @@ export function loadWorn(store: KeyValueStore = localStorage): Worn {
   }
 }
 
-export function saveWorn(worn: Worn, store: KeyValueStore = localStorage): void {
+export function saveWorn(worn: Worn, store: KeyValueStore = localStorage, key: string = DRESSUP_KEY): void {
   try {
-    store.setItem(DRESSUP_KEY, JSON.stringify(worn));
+    store.setItem(key, JSON.stringify(worn));
   } catch {
     // Dress-up is a nicety; ignore a full or blocked store.
   }
@@ -60,4 +60,22 @@ export function wearExclusive(worn: Worn, creatureId: string, index: number | nu
     for (const [id, i] of Object.entries(next)) if (id !== creatureId && i === index) delete next[id];
   }
   return next;
+}
+
+/** What a friend is wearing, ready to draw (kind and colour), or null. `decorations` is in the order earned. */
+export function wornDecoration<T extends { kind: string; hex: string }>(worn: Worn, creatureId: string, decorations: readonly T[]): { kind: T['kind']; hex: string } | null {
+  const i = wornIndex(worn, creatureId, decorations.length);
+  const d = i === null ? undefined : decorations[i];
+  return d ? { kind: d.kind, hex: d.hex } : null;
+}
+
+/** Which sticker (by its position in the earned list) each friend wears. Local only. */
+export const STICKER_WORN_KEY = 'brush-quest:dressup-stickers';
+
+export function loadWornStickers(store: KeyValueStore = localStorage): Worn {
+  return loadWorn(store, STICKER_WORN_KEY);
+}
+
+export function saveWornStickers(worn: Worn, store: KeyValueStore = localStorage): void {
+  saveWorn(worn, store, STICKER_WORN_KEY);
 }

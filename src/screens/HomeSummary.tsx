@@ -1,13 +1,15 @@
 import { CreatureArt } from '../art/CreatureArt';
 import { CREATURES, creatureName } from '../core/creatures';
 import type { Progress } from '../core/rewards';
+import type { TrackState } from '../core/track';
+import { MiniTrack } from './TrackStrip';
 
 const labelFor = (id: string, form: 1 | 2 | 3) => {
   const def = CREATURES.find((d) => d.id === id);
   return def ? creatureName(def, form) : undefined;
 };
 
-export function HomeSummary({ progress, onCollection, onRewards, onInventory, onBuddy }: { progress: Progress; onCollection: () => void; onRewards: () => void; onInventory: () => void; onBuddy: () => void }) {
+export function HomeSummary({ progress, track, onCollection, onRewards, onInventory, onBuddy }: { progress: Progress; track: TrackState; onCollection: () => void; onRewards: () => void; onInventory: () => void; onBuddy: () => void }) {
   const next = progress.next;
   return (
     <section class="summary" aria-label="Your progress">
@@ -19,11 +21,12 @@ export function HomeSummary({ progress, onCollection, onRewards, onInventory, on
           <span>My friends</span>
         </button>
       )}
+      <MiniTrack track={track} onOpen={onRewards} />
       {next && (
         <p class="next">
           {next.creature.unlockStreak === 0
             ? 'Brush to meet your first friend!'
-            : `Next friend in ${next.streakNeeded} ${next.streakNeeded === 1 ? 'day' : 'days'} of full brushing.`}
+            : `Next friend in ${next.daysNeeded} ${next.daysNeeded === 1 ? 'day' : 'days'} of brushing.`}
         </p>
       )}
       <button class="chip" onClick={onRewards}>

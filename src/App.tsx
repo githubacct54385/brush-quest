@@ -25,10 +25,12 @@ import { ParentScreen } from './screens/ParentScreen';
 import type { LengthSettings } from './core/length';
 import { formatSide } from './settings';
 import { HomeTiles } from './screens/HomeTiles';
+import { trackState, type TrackState } from './core/track';
+import { loadStreakCutoff } from './core/trackSince';
 import { HomeSummary } from './screens/HomeSummary';
 import { BathroomScreen } from './screens/BathroomScreen';
 import { addEntry, loadBathroom, saveBathroom, totalBathroomStickers, type BathroomData } from './core/bathroom';
-import { loadWorn, saveWorn, wearExclusive, type Worn } from './core/dressup';
+import { loadWorn, saveWorn, wearExclusive, wornDecoration, loadWornStickers, saveWornStickers, type Worn } from './core/dressup';
 import { loadMotion, reduceMotion, saveMotion, type MotionSetting } from './core/motion';
 import { wipeEverything } from './core/wipe';
 import { RevealScreen } from './screens/RevealScreen';
@@ -48,6 +50,9 @@ interface Result {
   saved: boolean;
   /** True when two brushes already counted today, so this one earns nothing. */
   alreadyDone: boolean;
+  /** His place on the track after this brush, and where the token was before it. */
+  track: TrackState;
+  movedFrom: number;
 }
 
 export function App() {
@@ -84,6 +89,11 @@ export function App() {
     setWorn(next);
     saveWorn(next);
   };
+  const [wornStickers, setWornStickers] = useState<Worn>(loadWornStickers);
+  const changeWornStickers = (next: Worn) => {
+    setWornStickers(next);
+    saveWornStickers(next);
+  };
   const [buddyId, setBuddyId] = useState<string | null>(loadBuddy);
   const changeBuddy = (id: string | null) => {
     setBuddyId(id);
@@ -104,31 +114,38 @@ export function App() {
   };
 
   const today = localDateKey(new Date());
+  const [streakCutoff, setStreakCutoff] = useState(() => loadStreakCutoff(loadData().log, today));
   const side = useMemo(() => effectiveSideSeconds(length, daySummaries(data)), [length, data]);
   const changeLength = (next: LengthSettings) => {
     setLength(next);
     saveLength(next);
   };
-  const progress = useMemo(() => computeProgress(data.log, today), [data, today]);
+  const progress = useMemo(() => computeProgress(data.log, today, { streakUnlocksUntil: streakCutoff }), [data, today, streakCutoff]);
 
   const inventory = useMemo(() => buildInventory(progress, totalBathroomStickers(bathroom.entries)), [progress, bathroom]);
+  const buddySticker = (id: string) => {
+    const d = wornDecoration(wornStickers, id, inventory.stickers);
+    return d ? { shape: d.kind, hex: d.hex } : null;
+  };
+  const buddyDecoration = (id: string) => wornDecoration(worn, id, inventory.decorations);
+  const track = useMemo(() => trackState(data.log), [data]);
   const brushesToday = useMemo(() => data.log.filter((e) => e.date === today).length, [data, today]);
 
   const completeBrush = () => {
     const now = new Date();
     const entry = nextFreeSlot(data, now);
     if (!entry) {
-      setResult({ events: [], saved: true, alreadyDone: true });
+      setResult({ events: [], saved: true, alreadyDone: true, track, movedFrom: track.steps });
       setScreen('result');
       return;
     }
-    const before = computeProgress(data.log, entry.date);
+    const before = computeProgress(data.log, entry.date, { streakUnlocksUntil: streakCutoff });
     const next = addBrush(data, entry);
-    const after = computeProgress(next.log, entry.date);
+    const after = computeProgress(next.log, entry.date, { streakUnlocksUntil: streakCutoff });
     const saved = saveData(next);
     setData(next);
     const events = after.events.slice(before.events.length);
-    setResult({ events, saved, alreadyDone: false });
+    setResult({ events, saved, alreadyDone: false, track: trackState(next.log), movedFrom: track.steps });
     setScreen(revealsFor(events).length > 0 ? 'reveal' : 'result');
   };
 
@@ -136,8 +153,10 @@ export function App() {
   const wipeAll = () => {
     wipeEverything();
     setData(loadData());
+    setStreakCutoff(loadStreakCutoff([], today));
     setBathroom(loadBathroom());
     setWorn(loadWorn());
+    setWornStickers(loadWornStickers());
     setBuddyId(loadBuddy());
     setLength(loadLength());
     setSoundOpts(loadSound());
@@ -151,7 +170,7 @@ export function App() {
 
   if (screen === 'brush' && sound.current) {
     const buddy = pickBuddy(progress.creatures, buddyId);
-    return <BrushScreen sound={sound.current} buddy={buddy && { id: buddy.id, form: buddy.form }} totalSeconds={totalSeconds(side)} onVoice={(voice) => { const next = { ...soundOpts, voice }; setSoundOpts(next); saveSound(next); }} onExit={() => setScreen('home')} onComplete={completeBrush} />;
+    return <BrushScreen sound={sound.current} buddy={buddy && { id: buddy.id, form: buddy.form }} buddyAccessory={buddy ? buddyDecoration(buddy.id) : null} buddySticker={buddy ? buddySticker(buddy.id) : null} totalSeconds={totalSeconds(side)} onVoice={(voice) => { const next = { ...soundOpts, voice }; setSoundOpts(next); saveSound(next); }} onExit={() => setScreen('home')} onComplete={completeBrush} />;
   }
   if (screen === 'bathroom') {
     return (
@@ -186,9 +205,9 @@ export function App() {
     );
   }
   if (screen === 'buddy') return <BuddyScreen inventory={inventory} worn={worn} chosen={buddyId} onChoose={changeBuddy} onBack={() => setScreen('home')} />;
-  if (screen === 'dressup') return <DressUpScreen inventory={inventory} worn={worn} onWear={(id, i) => changeWorn(wearExclusive(worn, id, i))} onBack={() => setScreen('inventory')} />;
+  if (screen === 'dressup') return <DressUpScreen inventory={inventory} worn={worn} wornStickers={wornStickers} onWear={(id, i) => changeWorn(wearExclusive(worn, id, i))} onWearSticker={(id, i) => changeWornStickers(wearExclusive(wornStickers, id, i))} onBack={() => setScreen('inventory')} />;
   if (screen === 'inventory') return <InventoryScreen inventory={inventory} onDressUp={() => setScreen('dressup')} onBack={() => setScreen('home')} />;
-  if (screen === 'rewards') return <RewardsScreen progress={progress} brushesToday={brushesToday} onBack={() => setScreen('home')} />;
+  if (screen === 'rewards') return <RewardsScreen progress={progress} track={track} brushesToday={brushesToday} onBack={() => setScreen('home')} />;
   if (screen === 'collection') return <CollectionScreen progress={progress} worn={worn} onWear={(id, i) => changeWorn(wearExclusive(worn, id, i))} bonusStickers={totalBathroomStickers(bathroom.entries)} onBack={() => setScreen('home')} />;
   if (screen === 'reveal' && result) {
     return <RevealScreen reveals={revealsFor(result.events)} sound={soundOpts.music} onDone={() => setScreen('result')} />;
@@ -242,7 +261,7 @@ export function App() {
           ))}
         </div>
       </div>
-      <HomeSummary progress={progress} onCollection={() => setScreen('collection')} onRewards={() => setScreen('rewards')} onInventory={() => setScreen('inventory')} onBuddy={() => setScreen('buddy')} />
+      <HomeSummary progress={progress} track={track} onCollection={() => setScreen('collection')} onRewards={() => setScreen('rewards')} onInventory={() => setScreen('inventory')} onBuddy={() => setScreen('buddy')} />
       <button class="link" onClick={() => setScreen('gate')}>
         Grown-ups
       </button>

@@ -8,6 +8,10 @@ export const COLORS = [
   { id: 'mint', name: 'Mint', hex: '#3ccf9a' },
   { id: 'sky', name: 'Sky', hex: '#4aa8ff' },
   { id: 'grape', name: 'Grape', hex: '#9b6bff' },
+  // Added for the rewards track so the pools last longer. Earlier items keep their colours.
+  { id: 'rose', name: 'Rose', hex: '#ff6fb1' },
+  { id: 'lime', name: 'Lime', hex: '#a6d93a' },
+  { id: 'ocean', name: 'Ocean', hex: '#2f6fd6' },
 ] as const;
 
 export type StickerShape = (typeof STICKER_SHAPES)[number];
@@ -27,9 +31,9 @@ function build<K extends string>(kinds: readonly K[], index: number): Collectibl
   return { index, kind, colorId: color.id, hex: color.hex, name: `${color.name} ${kind}` };
 }
 
-/** 8 shapes x 5 colours = 40 distinct stickers. */
+/** 8 shapes x 8 colours = 64 distinct stickers. */
 export const STICKER_POOL_SIZE = STICKER_SHAPES.length * COLORS.length;
-/** 5 kinds x 5 colours = 25 distinct accessories. */
+/** 5 kinds x 8 colours = 40 distinct accessories. */
 export const ACCESSORY_POOL_SIZE = ACCESSORY_KINDS.length * COLORS.length;
 
 /** The stickers earned so far, in order. After the pool runs out, new ones repeat the pool (shiny duplicates are fine). */

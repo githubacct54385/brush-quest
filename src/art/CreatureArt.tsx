@@ -2,8 +2,8 @@ import type { ComponentChildren } from 'preact';
 import { CREATURES, creatureName } from '../core/creatures';
 import { ChompyArt } from './ChompyArt';
 import { DETAILED_ART } from './DetailedArt';
-import type { AccessoryKind } from '../core/collectibles';
-import { AccessoryIcon } from './Collectibles';
+import type { AccessoryKind, StickerShape } from '../core/collectibles';
+import { AccessoryIcon, StickerIcon } from './Collectibles';
 
 /**
  * Original creature art, drawn as SVG so it works offline and stays sharp at any size.
@@ -34,6 +34,9 @@ const SPOT_OVERRIDES: Record<string, Partial<Record<AccessoryKind, Spot>>> = {
   glimmerbug: { hat: spot(34, 1, 52), bow: spot(72, 17, 30), glasses: spot(28, 13, 64), scarf: spot(30, 56, 60), crown: spot(38, -1, 44) },
 };
 
+/** Where a worn sticker sits: a small badge low on the body. Placeholder position shared by every friend. */
+const STICKER_SPOT: Spot = spot(70, 74, 24);
+
 /** Every friend's drawing, by id. */
 const ART: Record<string, (form: Form) => ComponentChildren> = {
   chompy: (form) => <ChompyArt form={form} />,
@@ -49,6 +52,7 @@ export function CreatureArt({
   silhouette = false,
   label,
   accessory,
+  sticker,
 }: {
   id: string;
   form: Form;
@@ -56,6 +60,8 @@ export function CreatureArt({
   label?: string;
   /** An accessory the creature is wearing. */
   accessory?: { kind: AccessoryKind; hex: string } | null;
+  /** A sticker stuck on the creature. */
+  sticker?: { shape: StickerShape; hex: string } | null;
 }) {
   const def = CREATURES.find((c) => c.id === id);
   const name = def ? creatureName(def, form) : 'Creature';
@@ -67,6 +73,11 @@ export function CreatureArt({
       aria-label={label ?? (silhouette ? 'A friend you have not met yet' : `${name}, form ${form}`)}
     >
       {ART[id]?.(form)}
+      {!silhouette && sticker && (
+        <svg {...STICKER_SPOT} aria-hidden="true">
+          <StickerIcon shape={sticker.shape} hex={sticker.hex} label="" bare />
+        </svg>
+      )}
       {!silhouette && accessory && (
         <svg {...(SPOT_OVERRIDES[id]?.[accessory.kind] ?? ACCESSORY_SPOT[accessory.kind])} aria-hidden="true">
           <AccessoryIcon kind={accessory.kind} hex={accessory.hex} label="" bare />

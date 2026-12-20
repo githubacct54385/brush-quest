@@ -185,7 +185,7 @@ describe('deleting days', () => {
 
   describe('rewards recompute from what remains', () => {
     it('deleting the last days rolls the streak and creatures back', () => {
-      const full = computeProgress(week().log, '2026-01-07');
+      const full = computeProgress(week().log, '2026-01-07', { streakUnlocksUntil: 'always' });
       expect(full.streak).toBe(7);
       expect(full.creatures.map((c) => c.id)).toContain('bubblebop');
       const trimmed = removeDays(week(), ['2026-01-07', '2026-01-06', '2026-01-05']);
