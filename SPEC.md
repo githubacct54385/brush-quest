@@ -23,8 +23,8 @@ A phone-first, fully offline PWA that helps a 6-year-old brush his teeth well, t
 2. Clear on-screen cue for the current quarter, a countdown, and a cue when switching.
 3. Music plays during brushing. The parent can mute it.
 4. **Pause** button at any time. Pausing stops the timer and the music.
-5. **Ease-in**: he currently brushes about 30 seconds total and will find 30 seconds a side hard at first. The parent picks seconds per side (8, 10, 15, 20, 25 or 30; four sides, so 30 each is the full 2 minutes). The default is 15. A quick picker on the start screen and the Grown-ups area both set it. Optional **grow longer automatically**: one step up after every 3 full days (both brushes) since it was turned on, never past 30. A missed day only slows it down, and nothing is lost.
-6. **Spit step**: a short, separate step after brushing that teaches spitting as a skill (spit, do not rinse with water). Dentists usually advise spit without rinsing, so the fluoride stays on the teeth. **To confirm with his dentist.** Whether the app shows this step is a parent setting.
+5. **Ease-in**: he currently brushes about 30 seconds total and will find 30 seconds a side hard at first. The parent picks seconds per side (8, 10, 12, 15, 20, 25 or 30; four sides, so 30 each is the full 2 minutes). The default is 15. A quick picker on the start screen and the Grown-ups area both set it. Optional **grow longer automatically**: one step up after every 3 full days (both brushes) since it was turned on, never past 30. A missed day only slows it down, and nothing is lost.
+6. **Spit step** (revised 2026-12-22: at home the parent pauses halfway and he spits, so this is NOT a mandatory step; if built, it is an optional parent-set, off by default): a short, separate step after brushing that teaches spitting as a skill (spit, do not rinse with water). Dentists usually advise spit without rinsing, so the fluoride stays on the teeth. **To confirm with his dentist.** Whether the app shows this step is a parent setting.
 7. Finishing a session counts as a completed brush.
 
 ## Missed brushes
@@ -115,6 +115,15 @@ Brushing is active: he watches the screen and gets motivated while he brushes. B
 - **Look and feel:** visually separate from brushing (calm colours, no countdown, no music, no sound effects, no animation on the screen), so it feels like a different thing. The end reveal is brief and skippable, and is not the full creature reveal used for unlocks.
 - **Privacy:** local only, like everything else. Bathroom entries are hidden from the collection and export unless the parent chooses to include them, and the parent can turn the mode off completely.
 - **Health note:** the app is a habit helper, not medical advice. A parent with any concern should talk to the pediatrician.
+
+## Bath and shower log
+A parent-side record, separate from bathroom mode. No rewards: it is a basic routine.
+- Behind the Grown-ups gate (also reachable from a "Bath and shower log" link on home).
+- The parent logs a bath or shower for night or morning, for any of the last 14 days. Tapping again clears it.
+- **A night bath or shower covers the next morning.** If he skipped the night and nothing is logged for the morning, the app flags that he needs one today, with a notice on home.
+- The flag stays quiet until at least one entry exists, so it never nags before the feature is used.
+- History shows 14 days, newest first, with "Covered by the night before" where it applies, and a count of days washed in the last 7.
+- Stored on the device only (`brush-quest:wash`), removed by "Delete all data". Not part of the brushing backup file yet.
 
 ## Creature collection
 Original collectible creatures unlocked at streak milestones and levelled up by continued brushing. Concepts below are AI-generated starters, deliberately generic and unlike any existing franchise character. Names and details can change. Art is simple original SVG so it works offline.

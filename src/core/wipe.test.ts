@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { loadWash, saveWash } from './wash';
 import { ALL_KEYS, wipeEverything } from './wipe';
 import { BATHROOM_KEY, EMPTY_BATHROOM, loadBathroom, saveBathroom } from './bathroom';
 import { loadVoiceSettings, saveVoiceSettings, DEFAULT_VOICE } from './voice';
@@ -26,6 +27,7 @@ describe('wipeEverything', () => {
     const s = mem();
     saveData(addBrush(emptyData(), { date: '2026-01-05', slot: 'morning' }), s);
     saveBathroom({ enabled: false, entries: [{ date: '2026-01-05', level: 4 }] }, s);
+    saveWash([{ date: '2026-01-05', slot: 'night', kind: 'bath' }], s);
     saveWorn({ chompy: 2 }, s);
     saveBuddy('chompy', s);
     saveVoiceSettings({ voiceURI: 'Samantha', rate: 0.7 }, s);
@@ -40,6 +42,7 @@ describe('wipeEverything', () => {
     expect(s.m.size).toBe(0);
     expect(loadData(s)).toEqual(emptyData());
     expect(loadBathroom(s)).toEqual(EMPTY_BATHROOM);
+    expect(loadWash(s)).toEqual([]);
     expect(loadWorn(s)).toEqual({});
     expect(loadBuddy(s)).toBeNull();
     expect(loadVoiceSettings(s)).toEqual(DEFAULT_VOICE);

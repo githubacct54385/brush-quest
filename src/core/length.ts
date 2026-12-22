@@ -2,7 +2,7 @@ import type { DateKey } from './dates';
 import type { DaySummary } from './store';
 
 /** Seconds to brush each quarter. 8 is about what he does now (30 seconds total), 30 is the dentist guidance. */
-export const SIDE_OPTIONS = [8, 10, 15, 20, 25, 30] as const;
+export const SIDE_OPTIONS = [8, 10, 12, 15, 20, 25, 30] as const;
 export const FULL_SIDE_SECONDS = 30;
 export const DEFAULT_SIDE_SECONDS = 15;
 /** With ramp-up on, add one step after this many full days (both brushes). */

@@ -52,11 +52,12 @@ describe('ramp-up', () => {
   it('adds one step per 3 full days', () => {
     expect(RAMP_EVERY_DAYS).toBe(3);
     expect(effectiveSideSeconds(ramp(10), days(2))).toBe(10);
-    expect(effectiveSideSeconds(ramp(10), days(3))).toBe(15);
-    expect(effectiveSideSeconds(ramp(10), days(5))).toBe(15);
-    expect(effectiveSideSeconds(ramp(10), days(6))).toBe(20);
-    expect(effectiveSideSeconds(ramp(10), days(9))).toBe(25);
-    expect(effectiveSideSeconds(ramp(10), days(12))).toBe(30);
+    expect(effectiveSideSeconds(ramp(10), days(3))).toBe(12);
+    expect(effectiveSideSeconds(ramp(10), days(5))).toBe(12);
+    expect(effectiveSideSeconds(ramp(10), days(6))).toBe(15);
+    expect(effectiveSideSeconds(ramp(10), days(9))).toBe(20);
+    expect(effectiveSideSeconds(ramp(10), days(12))).toBe(25);
+    expect(effectiveSideSeconds(ramp(10), days(15))).toBe(30);
   });
   it('stops at 30 seconds per side', () => {
     expect(effectiveSideSeconds(ramp(10), days(28))).toBe(30);
@@ -69,7 +70,7 @@ describe('ramp-up', () => {
   });
   it('a missed day only slows it, nothing is lost', () => {
     const d = [...days(2), ...days(2, 4)]; // day 3 missed: four full days in total
-    expect(effectiveSideSeconds(ramp(10), d)).toBe(15);
+    expect(effectiveSideSeconds(ramp(10), d)).toBe(12);
   });
   it('does nothing without a start day', () => {
     expect(rampSteps({ sideSeconds: 10, ramp: true, rampStart: null }, days(9))).toBe(0);

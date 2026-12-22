@@ -34,7 +34,7 @@ describe('length setting', () => {
     expect(loadLength(fakeStore({ 'brush-quest:session-seconds': '30' })).sideSeconds).toBe(8);
   });
   it('rejects unsupported lengths', () => {
-    expect(() => saveLength({ sideSeconds: 12, ramp: false, rampStart: null }, fakeStore())).toThrow(RangeError);
+    expect(() => saveLength({ sideSeconds: 13, ramp: false, rampStart: null }, fakeStore())).toThrow(RangeError);
   });
   it('survives a store that throws', () => {
     const broken: KeyValueStore = {
