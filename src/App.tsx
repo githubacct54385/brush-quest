@@ -33,6 +33,8 @@ import { addEntry, loadBathroom, saveBathroom, totalBathroomStickers, type Bathr
 import { loadWorn, saveWorn, wearExclusive, wornDecoration, loadWornStickers, saveWornStickers, type Worn } from './core/dressup';
 import { loadMotion, reduceMotion, saveMotion, type MotionSetting } from './core/motion';
 import { wipeEverything } from './core/wipe';
+import { WashScreen } from './screens/WashScreen';
+import { loadWash, needsWashToday, saveWash, type WashEntry } from './core/wash';
 import { RevealScreen } from './screens/RevealScreen';
 import { revealsFor } from './core/reveal';
 import { ResultScreen } from './screens/ResultScreen';
@@ -43,7 +45,7 @@ import {
   saveSound,
 } from './settings';
 
-type Screen = 'home' | 'bathroom' | 'brush' | 'reveal' | 'result' | 'collection' | 'rewards' | 'inventory' | 'dressup' | 'buddy' | 'gate' | 'parent';
+type Screen = 'home' | 'bathroom' | 'brush' | 'reveal' | 'result' | 'collection' | 'rewards' | 'inventory' | 'dressup' | 'buddy' | 'gate' | 'parent' | 'wash';
 
 interface Result {
   events: RewardEvent[];
@@ -104,6 +106,13 @@ export function App() {
     setBathroom(next);
     saveBathroom(next);
   };
+  const [wash, setWash] = useState<WashEntry[]>(loadWash);
+  const changeWash = (next: WashEntry[]) => {
+    setWash(next);
+    saveWash(next);
+  };
+  // Where the grown-ups gate leads: the settings, or straight to the bath and shower log.
+  const [gateTo, setGateTo] = useState<'parent' | 'wash'>('parent');
   const sound = useRef<Sound | null>(null);
 
   // Created from the Brush tap, because phones only allow audio after a tap.
@@ -155,6 +164,7 @@ export function App() {
     setData(loadData());
     setStreakCutoff(loadStreakCutoff([], today));
     setBathroom(loadBathroom());
+    setWash(loadWash());
     setWorn(loadWorn());
     setWornStickers(loadWornStickers());
     setBuddyId(loadBuddy());
@@ -181,7 +191,8 @@ export function App() {
       />
     );
   }
-  if (screen === 'gate') return <GateScreen onPass={() => setScreen('parent')} onBack={() => setScreen('home')} />;
+  if (screen === 'wash') return <WashScreen entries={wash} today={today} onChange={changeWash} onBack={() => setScreen('home')} />;
+  if (screen === 'gate') return <GateScreen onPass={() => setScreen(gateTo)} onBack={() => setScreen('home')} />;
   if (screen === 'parent') {
     return (
       <ParentScreen
@@ -262,7 +273,18 @@ export function App() {
         </div>
       </div>
       <HomeSummary progress={progress} track={track} onCollection={() => setScreen('collection')} onRewards={() => setScreen('rewards')} onInventory={() => setScreen('inventory')} onBuddy={() => setScreen('buddy')} />
-      <button class="link" onClick={() => setScreen('gate')}>
+      {needsWashToday(wash, today) && (
+        <p class="notice" role="status">
+          Grown-ups: no bath or shower logged for last night or this morning.{' '}
+          <button class="chip" onClick={() => { setGateTo('wash'); setScreen('gate'); }}>
+            Open log
+          </button>
+        </p>
+      )}
+      <button class="link" onClick={() => { setGateTo('wash'); setScreen('gate'); }}>
+        Bath and shower log
+      </button>
+      <button class="link" onClick={() => { setGateTo('parent'); setScreen('gate'); }}>
         Grown-ups
       </button>
     </main>

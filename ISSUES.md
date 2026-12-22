@@ -23,3 +23,13 @@
 21. Creature reveal screen: silhouette, drumroll, flash, pop-in with name and cheer; longer reveal for rare creatures; short version for level-ups
 22. Bathroom mode: home screen with Brush and Bathroom, checklist, five-level helper ladder with rewards and level-up bonus, parent settings, privacy defaults
 23. Security hardening (CSP, pinned deps, locked-down CI, CodeQL, Dependabot, owner checklist)
+
+## Added 2026-12-22
+- Bath and shower log (parent-side, night covers next morning, no rewards): built in the bath tracker PR.
+- Add the bath and shower log to the backup export/import file.
+- Spit step: optional only, off by default. He currently pauses halfway and has his son spit, so it is not mandatory. Confirm with the dentist.
+- Music: original loops that get more energetic each quarter, with a mute button. Waiting for Alexander to review ideas.
+- Form-change celebration (glow, crossfade, name banner, cheer). Waiting for Alexander to review ideas.
+- Adult-toothpaste milestone: optional, off by default, parent sets the day count.
+- Merge or close Dependabot PRs #32, #35, #37 (TypeScript 7 needs a build check).
+- Close finished stale issues: #14, #46, and check #43, #15, #17, #11.
