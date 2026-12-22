@@ -5,7 +5,16 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    ignore:
+      # typescript-eslint does not support TypeScript 7 yet (peer range is <6.1.0), so npm ci fails.
+      # Remove this once a typescript-eslint release accepts TypeScript 7.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    groups:
+      # init and analyze must always be the same version, so they are updated together.
+      codeql-action:
+        patterns: ['github/codeql-action/*']
