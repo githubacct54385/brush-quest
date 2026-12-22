@@ -3,7 +3,12 @@ import { isDateKey, type KeyValueStore } from './store';
 
 /** A parent-side log of baths and showers. No rewards: it is a basic routine, just tracked. */
 export type WashSlot = 'night' | 'morning';
-export type WashKind = 'bath' | 'shower';
+/** 'later' means he did not wash in that slot and a grown-up chose to do it later (at night: "in the morning"; in the morning: "tomorrow"). */
+export type WashKind = 'bath' | 'shower' | 'later';
+export type RealWash = 'bath' | 'shower';
+
+/** True for an actual bath or shower, false for a "later" note or nothing. */
+export const isWashed = (kind: WashKind | null): kind is RealWash => kind === 'bath' || kind === 'shower';
 
 export interface WashEntry {
   date: DateKey;
@@ -15,7 +20,7 @@ export const WASH_KEY = 'brush-quest:wash';
 export const MAX_WASH_ENTRIES = 3000;
 
 const isSlot = (v: unknown): v is WashSlot => v === 'night' || v === 'morning';
-const isKind = (v: unknown): v is WashKind => v === 'bath' || v === 'shower';
+const isKind = (v: unknown): v is WashKind => v === 'bath' || v === 'shower' || v === 'later';
 
 /** Sorted by date (night before morning is not needed: one entry per date and slot). */
 function normalize(entries: readonly WashEntry[]): WashEntry[] {
@@ -59,11 +64,14 @@ export function washOn(entries: readonly WashEntry[], date: DateKey, slot: WashS
   return entries.find((e) => e.date === date && e.slot === slot)?.kind ?? null;
 }
 
-/** Sets a bath or shower for that day and slot. Tapping the same kind again clears it. */
-export function toggleWash(entries: readonly WashEntry[], date: DateKey, slot: WashSlot, kind: WashKind): WashEntry[] {
-  const current = washOn(entries, date, slot);
-  const rest = entries.filter((e) => !(e.date === date && e.slot === slot));
-  return current === kind ? normalize(rest) : normalize([...rest, { date, slot, kind }]);
+/** Sets what happened for that day and slot, replacing anything already there. */
+export function setWash(entries: readonly WashEntry[], date: DateKey, slot: WashSlot, kind: WashKind): WashEntry[] {
+  return normalize([...entries.filter((e) => !(e.date === date && e.slot === slot)), { date, slot, kind }]);
+}
+
+/** Removes the entry for that day and slot. */
+export function clearWash(entries: readonly WashEntry[], date: DateKey, slot: WashSlot): WashEntry[] {
+  return entries.filter((e) => !(e.date === date && e.slot === slot));
 }
 
 export type MorningStatus = 'done' | 'covered' | 'needed';
@@ -75,18 +83,27 @@ export type MorningStatus = 'done' | 'covered' | 'needed';
  * needed: neither, so he needs one this morning.
  */
 export function morningStatus(entries: readonly WashEntry[], date: DateKey): MorningStatus {
-  if (washOn(entries, date, 'morning')) return 'done';
-  if (washOn(entries, addDays(date, -1), 'night')) return 'covered';
+  if (isWashed(washOn(entries, date, 'morning'))) return 'done';
+  if (isWashed(washOn(entries, addDays(date, -1), 'night'))) return 'covered';
   return 'needed';
 }
 
 /**
- * True when today still needs a wash: nothing this morning, nothing last night, and nothing tonight yet.
- * Stays quiet until the log has at least one entry, so it never nags before the feature is in use.
+ * Where he stands today, for the home tile.
+ * new: nothing has ever been logged. ok: washed today or last night. later: a grown-up said "later". needed: nothing covers it.
  */
+export type WashStatus = 'new' | 'ok' | 'later' | 'needed';
+
+export function washStatus(entries: readonly WashEntry[], today: DateKey): WashStatus {
+  if (entries.length === 0) return 'new';
+  if (morningStatus(entries, today) !== 'needed' || isWashed(washOn(entries, today, 'night'))) return 'ok';
+  if (washOn(entries, today, 'night') === 'later' || washOn(entries, today, 'morning') === 'later') return 'later';
+  return 'needed';
+}
+
+/** True when he still needs a bath or shower and nothing has been put off. */
 export function needsWashToday(entries: readonly WashEntry[], today: DateKey): boolean {
-  if (entries.length === 0) return false;
-  return morningStatus(entries, today) === 'needed' && !washOn(entries, today, 'night');
+  return washStatus(entries, today) === 'needed';
 }
 
 export interface WashDay {
@@ -104,8 +121,8 @@ export function washHistory(entries: readonly WashEntry[], today: DateKey, count
   });
 }
 
-/** Days in the last 7 (including today) with at least one bath or shower. */
+/** Days in the last 7 (including today) with a bath or shower. */
 export function washDaysThisWeek(entries: readonly WashEntry[], today: DateKey): number {
   const from = addDays(today, -6);
-  return new Set(entries.filter((e) => e.date >= from && e.date <= today).map((e) => e.date)).size;
+  return new Set(entries.filter((e) => isWashed(e.kind) && e.date >= from && e.date <= today).map((e) => e.date)).size;
 }
