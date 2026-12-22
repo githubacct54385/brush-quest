@@ -116,14 +116,14 @@ Brushing is active: he watches the screen and gets motivated while he brushes. B
 - **Privacy:** local only, like everything else. Bathroom entries are hidden from the collection and export unless the parent chooses to include them, and the parent can turn the mode off completely.
 - **Health note:** the app is a habit helper, not medical advice. A parent with any concern should talk to the pediatrician.
 
-## Bath and shower log
-A parent-side record, separate from bathroom mode. No rewards: it is a basic routine.
-- Behind the Grown-ups gate (also reachable from a "Bath and shower log" link on home).
-- The parent logs a bath or shower for night or morning, for any of the last 14 days. Tapping again clears it.
-- **A night bath or shower covers the next morning.** If he skipped the night and nothing is logged for the morning, the app flags that he needs one today, with a notice on home.
-- The flag stays quiet until at least one entry exists, so it never nags before the feature is used.
-- History shows 14 days, newest first, with "Covered by the night before" where it applies, and a count of days washed in the last 7.
-- Stored on the device only (`brush-quest:wash`), removed by "Delete all data". Not part of the brushing backup file yet.
+## Bath and shower
+Its own tile on the home screen, next to Brush and Bathroom. A record for the parent to tap through. No rewards, it is a basic routine.
+- The tile shows at a glance: green "All up to date", amber "Bath or shower needed", pale "Planned for later", or "Tap to log" before anything is logged.
+- Tapping it opens four choices: "Yes, one was done" (pick bath or shower, then last night, this morning or tonight), "He is doing one now" (pick bath or shower, saved to the current time of day), "I'll do it in the morning", and "No, I'll do it tomorrow".
+- **A night bath or shower covers the next morning.** If he skipped the night and nothing is logged for the morning, the tile shows that one is needed.
+- A "later" choice stops the tile saying "needed" for today and shows "planned for later". It does not cover the next morning.
+- Below the choices: the last 14 days, night and morning, with "covered by the night before" where it applies, a count of days washed in the last 7, and a Remove button on each entry to undo a mistake.
+- Not behind the Grown-ups gate. Stored on the device only (`brush-quest:wash`), removed by "Delete all data". Not part of the brushing backup file yet.
 
 ## Creature collection
 Original collectible creatures unlocked at streak milestones and levelled up by continued brushing. Concepts below are AI-generated starters, deliberately generic and unlike any existing franchise character. Names and details can change. Art is simple original SVG so it works offline.

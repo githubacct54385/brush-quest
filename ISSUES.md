@@ -25,7 +25,7 @@
 23. Security hardening (CSP, pinned deps, locked-down CI, CodeQL, Dependabot, owner checklist)
 
 ## Added 2026-12-22
-- Bath and shower log (parent-side, night covers next morning, no rewards): built in the bath tracker PR.
+- Bath and shower tile (own home button, status at a glance, night covers next morning, no rewards): done.
 - Add the bath and shower log to the backup export/import file.
 - Spit step: optional only, off by default. He currently pauses halfway and has his son spit, so it is not mandatory. Confirm with the dentist.
 - Music: original loops that get more energetic each quarter, with a mute button. Waiting for Alexander to review ideas.

@@ -1,5 +1,6 @@
 import { bathroomSummary, type BathroomEntry } from '../core/bathroom';
 import type { Progress } from '../core/rewards';
+import type { WashStatus } from '../core/wash';
 
 function ToothIcon() {
   return (
@@ -27,21 +28,43 @@ function DropIcon() {
   );
 }
 
+function TubIcon() {
+  return (
+    <svg class="tile-icon" viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M6 24h36v4a10 10 0 0 1-10 10H16A10 10 0 0 1 6 28z" fill="#fff" stroke="#2b6a86" stroke-width="2.5" stroke-linejoin="round" />
+      <path d="M12 24V12a5 5 0 0 1 10 0" fill="none" stroke="#2b6a86" stroke-width="2.5" stroke-linecap="round" />
+      <circle cx="30" cy="16" r="2.5" fill="#cfe6f2" stroke="#2b6a86" stroke-width="1.5" />
+      <circle cx="37" cy="11" r="2" fill="#cfe6f2" stroke="#2b6a86" stroke-width="1.5" />
+    </svg>
+  );
+}
+
+const WASH_SUB: Record<WashStatus, string> = {
+  new: 'Tap to log a bath or shower',
+  ok: 'All up to date',
+  later: 'Planned for later',
+  needed: 'Bath or shower needed',
+};
+
 /** Brush and Bathroom as two equal tiles: siblings, each with its own icon and little summary. */
 export function HomeTiles({
   progress,
   bathroom,
   bathroomOn,
   today,
+  wash,
   onBrush,
   onBathroom,
+  onWash,
 }: {
   progress: Progress;
   bathroom: readonly BathroomEntry[];
   bathroomOn: boolean;
   today: string;
+  wash: WashStatus;
   onBrush: () => void;
   onBathroom: () => void;
+  onWash: () => void;
 }) {
   const b = bathroomSummary(bathroom, today);
   return (
@@ -64,6 +87,11 @@ export function HomeTiles({
           </span>
         </button>
       )}
+      <button class={`tile tile-wash tile-wash-${wash}`} onClick={onWash}>
+        <TubIcon />
+        <span class="tile-title">Bath or shower</span>
+        <span class="tile-sub">{WASH_SUB[wash]}</span>
+      </button>
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { WASH_KEY, loadWash, morningStatus, needsWashToday, parseWash, saveWash, toggleWash, washDaysThisWeek, washHistory, washOn, type WashEntry } from './wash';
+import { WASH_KEY, loadWash, morningStatus, needsWashToday, parseWash, saveWash, setWash, clearWash, washStatus, washDaysThisWeek, washHistory, washOn, type WashEntry } from './wash';
 
 const store = () => {
   const m = new Map<string, string>();
@@ -23,19 +23,36 @@ describe('wash log', () => {
     expect(needsWashToday(e, '2026-03-02')).toBe(true);
     expect(needsWashToday([...e, morning('2026-03-02')], '2026-03-02')).toBe(false);
     expect(needsWashToday([...e, night('2026-03-02')], '2026-03-02')).toBe(false);
+    expect(needsWashToday([...e, { date: '2026-03-02', slot: 'night', kind: 'later' }], '2026-03-02')).toBe(false);
     expect(needsWashToday([night('2026-03-01')], '2026-03-02')).toBe(false);
   });
   it('never nags before anything is logged', () => {
     expect(needsWashToday([], '2026-03-02')).toBe(false);
   });
-  it('tapping sets, switches and clears', () => {
-    let e = toggleWash([], '2026-03-02', 'night', 'bath');
+  it('setting replaces and clearing removes', () => {
+    let e = setWash([], '2026-03-02', 'night', 'bath');
     expect(washOn(e, '2026-03-02', 'night')).toBe('bath');
-    e = toggleWash(e, '2026-03-02', 'night', 'shower');
+    e = setWash(e, '2026-03-02', 'night', 'shower');
     expect(e).toHaveLength(1);
     expect(washOn(e, '2026-03-02', 'night')).toBe('shower');
-    e = toggleWash(e, '2026-03-02', 'night', 'shower');
-    expect(e).toEqual([]);
+    expect(clearWash(e, '2026-03-02', 'night')).toEqual([]);
+  });
+  it('a later note does not cover the morning or count as washed', () => {
+    const later: WashEntry = { date: '2026-03-01', slot: 'night', kind: 'later' };
+    expect(morningStatus([later], '2026-03-02')).toBe('needed');
+    expect(washDaysThisWeek([later], '2026-03-02')).toBe(0);
+  });
+  it('home status: new, ok, later, needed', () => {
+    expect(washStatus([], '2026-03-02')).toBe('new');
+    expect(washStatus([night('2026-03-01')], '2026-03-02')).toBe('ok');
+    expect(washStatus([morning('2026-03-02')], '2026-03-02')).toBe('ok');
+    expect(washStatus([night('2026-02-27')], '2026-03-02')).toBe('needed');
+    // a bath tonight keeps tomorrow morning covered and today ok
+    expect(washStatus([night('2026-03-02')], '2026-03-02')).toBe('ok');
+    const later: WashEntry = { date: '2026-03-02', slot: 'night', kind: 'later' };
+    expect(washStatus([night('2026-02-27'), later], '2026-03-02')).toBe('later');
+    // "in the morning" said last night: tomorrow morning is needed, not later
+    expect(washStatus([{ date: '2026-03-01', slot: 'night', kind: 'later' }], '2026-03-02')).toBe('needed');
   });
   it('history lists newest first with statuses', () => {
     const h = washHistory([night('2026-03-01')], '2026-03-02', 3);

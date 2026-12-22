@@ -1138,6 +1138,40 @@ html[data-motion='reduce'] .confetti {
   border: 2px solid #c3d6df;
 }
 
+/* Bath or shower: a full-width tile that shows at a glance whether he is up to date. */
+.tile-wash {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  justify-content: center;
+  min-height: 84px;
+  gap: 12px;
+  background: #e8f1f6;
+  color: #2b6a86;
+  border: 2px solid #c3d6df;
+}
+.tile-wash .tile-sub {
+  min-height: 0;
+  font-weight: 700;
+}
+.tile-wash-ok {
+  background: #e3f4e6;
+  border-color: #9fd3a8;
+  color: #226b32;
+}
+.tile-wash-needed {
+  background: #fff1d6;
+  border-color: #f0b34a;
+  color: #8a4b00;
+}
+.tile-wash-later {
+  background: #fff8e1;
+  border-color: #e8d28a;
+  color: #7a5b00;
+}
+.wash-day {
+  margin: 6px 0;
+}
+
 /* Sound help on the brush screen */
 .sound-help {
   margin: 4px 0;
