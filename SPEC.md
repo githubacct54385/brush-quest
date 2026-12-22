@@ -23,8 +23,8 @@ A phone-first, fully offline PWA that helps a 6-year-old brush his teeth well, t
 2. Clear on-screen cue for the current quarter, a countdown, and a cue when switching.
 3. Music plays during brushing. The parent can mute it.
 4. **Pause** button at any time. Pausing stops the timer and the music.
-5. **Ease-in**: he currently brushes about 30 seconds total and will find 30 seconds a side hard at first. The parent picks seconds per side (8, 10, 15, 20, 25 or 30; four sides, so 30 each is the full 2 minutes). The default is 15. A quick picker on the start screen and the Grown-ups area both set it. Optional **grow longer automatically**: one step up after every 3 full days (both brushes) since it was turned on, never past 30. A missed day only slows it down, and nothing is lost.
-6. **Spit step**: a short, separate step after brushing that teaches spitting as a skill (spit, do not rinse with water). Dentists usually advise spit without rinsing, so the fluoride stays on the teeth. **To confirm with his dentist.** Whether the app shows this step is a parent setting.
+5. **Ease-in**: he currently brushes about 30 seconds total and will find 30 seconds a side hard at first. The parent picks seconds per side (8, 10, 12, 15, 20, 25 or 30; four sides, so 30 each is the full 2 minutes). The default is 15. A quick picker on the start screen and the Grown-ups area both set it. Optional **grow longer automatically**: one step up after every 3 full days (both brushes) since it was turned on, never past 30. A missed day only slows it down, and nothing is lost.
+6. **Spit step** (revised 2026-12-22: at home the parent pauses halfway and he spits, so this is NOT a mandatory step; if built, it is an optional parent-set, off by default): a short, separate step after brushing that teaches spitting as a skill (spit, do not rinse with water). Dentists usually advise spit without rinsing, so the fluoride stays on the teeth. **To confirm with his dentist.** Whether the app shows this step is a parent setting.
 7. Finishing a session counts as a completed brush.
 
 ## Missed brushes
