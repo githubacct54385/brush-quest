@@ -116,6 +116,15 @@ Brushing is active: he watches the screen and gets motivated while he brushes. B
 - **Privacy:** local only, like everything else. Bathroom entries are hidden from the collection and export unless the parent chooses to include them, and the parent can turn the mode off completely.
 - **Health note:** the app is a habit helper, not medical advice. A parent with any concern should talk to the pediatrician.
 
+## Bath and shower log
+A parent-side record, separate from bathroom mode. No rewards: it is a basic routine.
+- Behind the Grown-ups gate (also reachable from a "Bath and shower log" link on home).
+- The parent logs a bath or shower for night or morning, for any of the last 14 days. Tapping again clears it.
+- **A night bath or shower covers the next morning.** If he skipped the night and nothing is logged for the morning, the app flags that he needs one today, with a notice on home.
+- The flag stays quiet until at least one entry exists, so it never nags before the feature is used.
+- History shows 14 days, newest first, with "Covered by the night before" where it applies, and a count of days washed in the last 7.
+- Stored on the device only (`brush-quest:wash`), removed by "Delete all data". Not part of the brushing backup file yet.
+
 ## Creature collection
 Original collectible creatures unlocked at streak milestones and levelled up by continued brushing. Concepts below are AI-generated starters, deliberately generic and unlike any existing franchise character. Names and details can change. Art is simple original SVG so it works offline.
 
