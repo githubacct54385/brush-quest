@@ -34,6 +34,8 @@ A phone-first, fully offline PWA that helps a 6-year-old brush his teeth well, t
 ## Rewards track
 See PLAN-rewards-track.md for the full design. In short: one long path with no resets. He moves one step for every day he brushes at least once, and a miss never moves him back. The path is split into chapters (3, 7, 10, 12, 14, then 15 days each, forever). Each chapter has a theme, small stops (a sticker or an accessory) and a big stop at the end: a new friend, or in later chapters a sticker and an accessory. Both brushes count towards his rank (Plaque Rookie up to Cavity Crusher), so brushing twice a day ranks up faster without changing the pace of the track. He can dress a friend with an accessory and a sticker, and the friend wears them while he brushes.
 
+**The whole track is visible.** The Rewards screen draws every designed chapter, from day 1 to day 136 where the last friend arrives, then one pack chapter and a "And it keeps going" note (a pack every 15 days, forever). Friends he has not reached show as silhouettes and other stops as "?", so he can see what is coming. "Where I am" and "Last friend" buttons jump along the strip. Once he is past the designed chapters, the strip always stays a couple of chapters ahead of him. Adding a friend or designed chapter extends the strip by itself.
+
 **This replaces the streak milestones for new friends.** Friends arrive at the end of chapters, so a missed day never costs one. Anyone who already earned a friend by streak keeps it. Where the table below and the track disagree, the track wins; the streak still drives week chests, and the daily sticker and full-day accessory still apply on top of the track prizes.
 
 ## Rewards
