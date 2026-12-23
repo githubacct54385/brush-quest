@@ -62,6 +62,14 @@ function gaps(index: number): number[] {
 /** The friends that chapters end with, in order (Chompy joins on the first brush, so he is not one). */
 const CHAPTER_FRIENDS = CREATURES.slice(1);
 
+/** Number of chapters that end with a hand-made friend. After these, chapters end with a generic pack. */
+export const FRIEND_CHAPTER_COUNT = CHAPTER_FRIENDS.length;
+
+/** The last step of the final friend chapter: the end of the designed content. */
+export function lastDesignedStep(): number {
+  return chapterAt(FRIEND_CHAPTER_COUNT - 1).endStep;
+}
+
 /** Chapter `index` (0-based) with every stop in it. Pure and cheap, so it can be asked for any chapter. */
 export function chapterAt(index: number): Chapter {
   let startStep = 1;

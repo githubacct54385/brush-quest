@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'preact/hooks';
 import { CreatureArt } from '../art/CreatureArt';
 import { AccessoryIcon, StickerIcon } from '../art/Collectibles';
 import { ACCESSORY_KINDS, COLORS, STICKER_SHAPES } from '../core/collectibles';
-import { chapterAt, chapterOfStep, type Chapter, type Stop, type TrackState } from '../core/track';
+import { FRIEND_CHAPTER_COUNT, chapterAt, chapterOfStep, lastDesignedStep, type Chapter, type Stop, type TrackState } from '../core/track';
 
 /** Placeholder look for each kind of stop. Themed art comes later. */
 function StopIcon({ stop, reached }: { stop: Stop; reached: boolean }) {
@@ -31,7 +31,7 @@ function ChapterBlock({ chapter, steps }: { chapter: Chapter; steps: number }) {
           const here = day === steps;
           const cls = ['track-node', stop ? 'has-stop' : '', stop?.big ? 'big-stop' : '', reached ? 'reached' : '', here ? 'here' : ''].filter(Boolean).join(' ');
           return (
-            <li key={day} class={cls} data-here={here ? 'true' : undefined} aria-label={`Day ${day}${stop ? `: ${stopLabel(stop)}` : ''}${reached ? ', done' : ''}${here ? ', you are here' : ''}`}>
+            <li key={day} class={cls} data-here={here ? 'true' : undefined} data-last-friend={chapter.index === FRIEND_CHAPTER_COUNT - 1 && stop?.big ? 'true' : undefined} aria-label={`Day ${day}${stop ? `: ${stopLabel(stop)}` : ''}${reached ? ', done' : ''}${here ? ', you are here' : ''}`}>
               <span class="track-day">{day}</span>
               {stop && (
                 <span class="track-prize" aria-hidden="true">
@@ -47,22 +47,41 @@ function ChapterBlock({ chapter, steps }: { chapter: Chapter; steps: number }) {
   );
 }
 
-/** The scrolling rewards track. It opens scrolled to where he is. */
+/** How many chapters the strip draws: every designed one, one pack chapter after them, and always a couple ahead of him. */
+export function chaptersToShow(currentChapterIndex: number): number {
+  return Math.max(FRIEND_CHAPTER_COUNT + 1, currentChapterIndex + 3);
+}
+
+/** The scrolling rewards track. It shows the whole designed track, and opens scrolled to where he is. */
 export function TrackStrip({ track }: { track: TrackState }) {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const here = box.current?.querySelector('[data-here="true"]') ?? box.current?.querySelector('.track-node:not(.reached)');
     here?.scrollIntoView({ inline: 'center', block: 'nearest' });
   }, []);
-  const last = track.chapter.index + 2;
-  const chapters = Array.from({ length: last + 1 }, (_, i) => chapterAt(i));
+  const jump = (selector: string) => box.current?.querySelector(selector)?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+  const chapters = Array.from({ length: chaptersToShow(track.chapter.index) }, (_, i) => chapterAt(i));
   return (
-    <div class="track" ref={box} tabIndex={0} role="region" aria-label="Rewards track, scroll sideways">
-      <ol class="track-chapters">
-        {chapters.map((c) => (
-          <ChapterBlock key={c.index} chapter={c} steps={track.steps} />
-        ))}
-      </ol>
+    <div>
+      <div class="row track-jump">
+        <button class="chip" onClick={() => jump('[data-here="true"], .track-node:not(.reached)')}>
+          Where I am
+        </button>
+        <button class="chip" onClick={() => jump('[data-last-friend="true"]')}>
+          Last friend (day {lastDesignedStep()})
+        </button>
+      </div>
+      <div class="track" ref={box} tabIndex={0} role="region" aria-label="Rewards track, scroll sideways">
+        <ol class="track-chapters">
+          {chapters.map((c) => (
+            <ChapterBlock key={c.index} chapter={c} steps={track.steps} />
+          ))}
+          <li class="track-chapter track-more">
+            <h3>And it keeps going</h3>
+            <p>A new pack of a sticker and an accessory every 15 days, forever.</p>
+          </li>
+        </ol>
+      </div>
     </div>
   );
 }

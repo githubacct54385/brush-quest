@@ -1800,3 +1800,14 @@ html[data-motion='reduce'] .track-slide {
   vertical-align: middle;
   margin-right: 8px;
 }
+
+/* Whole-track view */
+.track-jump {
+  margin: 4px 0;
+}
+.track-more {
+  min-width: 200px;
+  align-self: center;
+  padding: 12px;
+  text-align: center;
+}
