@@ -114,15 +114,9 @@ export interface WashDay {
 }
 
 /** The last `count` days, newest first, ending today. */
-export function washHistory(entries: readonly WashEntry[], today: DateKey, count = 14): WashDay[] {
+export function washHistory(entries: readonly WashEntry[], today: DateKey, count = 7): WashDay[] {
   return Array.from({ length: count }, (_, i) => {
     const date = addDays(today, -i);
     return { date, night: washOn(entries, date, 'night'), morning: washOn(entries, date, 'morning'), morningStatus: morningStatus(entries, date) };
   });
-}
-
-/** Days in the last 7 (including today) with a bath or shower. */
-export function washDaysThisWeek(entries: readonly WashEntry[], today: DateKey): number {
-  const from = addDays(today, -6);
-  return new Set(entries.filter((e) => isWashed(e.kind) && e.date >= from && e.date <= today).map((e) => e.date)).size;
 }

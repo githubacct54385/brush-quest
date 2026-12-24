@@ -121,10 +121,10 @@ Brushing is active: he watches the screen and gets motivated while he brushes. B
 ## Bath and shower
 Its own tile on the home screen, next to Brush and Bathroom. A record for the parent to tap through. No rewards, it is a basic routine.
 - The tile shows at a glance: green "All up to date", amber "Bath or shower needed", pale "Planned for later", or "Tap to log" before anything is logged.
-- Tapping it opens four choices: "Yes, one was done" (pick bath or shower, then last night, this morning or tonight), "He is doing one now" (pick bath or shower, saved to the current time of day), "I'll do it in the morning", and "No, I'll do it tomorrow".
+- Tapping it shows the status and "Just had one" (pick bath or shower, saved to the current half of the day; a link saves it to last night or this morning instead). "He'll do it tomorrow" shows only when one is needed right now.
 - **A night bath or shower covers the next morning.** If he skipped the night and nothing is logged for the morning, the tile shows that one is needed.
 - A "later" choice stops the tile saying "needed" for today and shows "planned for later". It does not cover the next morning.
-- Below the choices: the last 14 days, night and morning, with "covered by the night before" where it applies, a count of days washed in the last 7, and a Remove button on each entry to undo a mistake.
+- Below the choices: the last 7 days in one row, each with a morning and an evening icon (tub, showerhead, or empty). Tap a day to see its entries and remove a mistake. The page fits a phone screen, so Back is in reach without a long scroll.
 - Not behind the Grown-ups gate. Stored on the device only (`brush-quest:wash`), removed by "Delete all data". Not part of the brushing backup file yet.
 
 ## Creature collection

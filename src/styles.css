@@ -1168,7 +1168,54 @@ html[data-motion='reduce'] .confetti {
   border-color: #e8d28a;
   color: #7a5b00;
 }
-.wash-day {
+/* Bath and shower: the last week as one row of seven days. */
+.wash h2 {
+  margin: 16px 0 6px;
+  font-size: 1.1rem;
+}
+.wash-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+}
+.wash-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 0;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background: #e8f1f6;
+  color: #0b3a4d;
+  font: inherit;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+.wash-cell-today {
+  border-color: #0b7f8f;
+  font-weight: 700;
+}
+.wash-cell[aria-expanded='true'] {
+  background: #c5e4ee;
+}
+.wash-icon {
+  width: 28px;
+  height: 28px;
+}
+.wash-key {
+  margin: 6px 0;
+  font-size: 0.8rem;
+}
+.wash-key .wash-icon {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+}
+.wash-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   margin: 6px 0;
 }
 
