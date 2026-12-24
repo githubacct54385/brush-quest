@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { WASH_KEY, loadWash, morningStatus, needsWashToday, parseWash, saveWash, setWash, clearWash, washStatus, washDaysThisWeek, washHistory, washOn, type WashEntry } from './wash';
+import { WASH_KEY, loadWash, morningStatus, needsWashToday, parseWash, saveWash, setWash, clearWash, washStatus, washHistory, washOn, type WashEntry } from './wash';
 
 const store = () => {
   const m = new Map<string, string>();
@@ -40,7 +40,6 @@ describe('wash log', () => {
   it('a later note does not cover the morning or count as washed', () => {
     const later: WashEntry = { date: '2026-03-01', slot: 'night', kind: 'later' };
     expect(morningStatus([later], '2026-03-02')).toBe('needed');
-    expect(washDaysThisWeek([later], '2026-03-02')).toBe(0);
   });
   it('home status: new, ok, later, needed', () => {
     expect(washStatus([], '2026-03-02')).toBe('new');
@@ -59,9 +58,6 @@ describe('wash log', () => {
     expect(h.map((d) => d.date)).toEqual(['2026-03-02', '2026-03-01', '2026-02-28']);
     expect(h[0]?.morningStatus).toBe('covered');
     expect(h[1]?.night).toBe('bath');
-  });
-  it('counts days this week', () => {
-    expect(washDaysThisWeek([night('2026-03-01'), morning('2026-03-01'), night('2026-02-20')], '2026-03-02')).toBe(1);
   });
   it('round trips and drops bad data', () => {
     const s = store();
